@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * 完成状态验收：注入一个满足全部六项条件的存档，验证
+ * 完成状态验收：注入一个满足全部六项条件的存档（introSeen=true），验证
+ * - 首页显示「继续调查」
  * - 顶栏进度显示 6/6
  * - 结案面板出现「认识网络已建立」
  * - 调查墙上假设与关系边正常渲染
@@ -23,8 +24,14 @@ test('完成状态：六项条件全部达成时结案面板成立', async ({ pa
 
   await page.goto('/');
 
-  // 开场引导已看过
+  // 首页：已有进度 → 继续调查
+  await expect(page.getByTestId('home-page')).toBeVisible();
+  await expect(page.getByTestId('begin-investigation')).toContainText('CONTINUE INVESTIGATION');
+  await page.getByTestId('begin-investigation').click();
+
+  // 开局引导已看过，直接进入工作区
   await expect(page.getByTestId('onboarding')).toBeHidden();
+  await expect(page.getByTestId('archive-room')).toBeVisible({ timeout: 20_000 });
 
   // 顶栏进度 6/6
   await expect(page.getByRole('button', { name: /认识网络/ })).toContainText('6');
@@ -49,5 +56,5 @@ test('完成状态：六项条件全部达成时结案面板成立', async ({ pa
   ]) {
     await expect(page.getByTestId(`criterion-${id}`)).toContainText('已达成');
   }
-  await page.screenshot({ path: 'shots/08-ending-complete.png' });
+  await page.screenshot({ path: 'shots/17-ending-complete.png' });
 });

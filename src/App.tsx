@@ -11,6 +11,7 @@ import './styles/app.css';
 
 // 各工作区按需加载：档案室先来，调查墙（React Flow 体积较大）等切到页签时再下载。
 // 离线运行时这些 chunk 都是本地文件，不产生网络请求。
+const HomePage = lazy(() => import('./components/home/HomePage'));
 const ArchiveRoom = lazy(() => import('./components/archive/ArchiveRoom'));
 const IndexHub = lazy(() => import('./components/indices/IndexHub'));
 const InvestigationBoard = lazy(() => import('./components/board/InvestigationBoard'));
@@ -22,7 +23,11 @@ const loading = (
   </div>
 );
 
+type View = 'home' | 'game';
+
 export function App() {
+  const [view, setView] = useState<View>('home');
+  const [initialArchiveId, setInitialArchiveId] = useState<string | undefined>(undefined);
   const [tab, setTab] = useState<TabId>('archive');
   // 首次访问才挂载面板：调查墙（React Flow）必须在可见状态下初始化，之后保留挂载以保住视口。
   const [visited, setVisited] = useState<Set<TabId>>(() => new Set<TabId>(['archive']));
@@ -55,6 +60,60 @@ export function App() {
     log: log.length,
   };
 
+  /** 首页 → 游戏。保留已有存档，仅在指定档案时把该档案设为初始打开项。 */
+  const enterGame = (options?: { archiveId?: string }) => {
+    setInitialArchiveId(options?.archiveId);
+    if (options?.archiveId) {
+      setVisited((prev) => (prev.has('archive') ? prev : new Set(prev).add('archive')));
+      setTab('archive');
+    }
+    setView('game');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const goHome = () => {
+    setView('home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  if (view === 'home') {
+    const hasProgress =
+      readArchiveIds.length > 0 ||
+      extractedEvidenceIds.length > 0 ||
+      Object.keys(hypotheses).length > 0 ||
+      Object.keys(items).length > 0;
+    return (
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: '100vh',
+              background: '#14120f',
+              color: '#c9c2b4',
+              display: 'grid',
+              placeItems: 'center',
+              fontFamily: 'Georgia, serif',
+              letterSpacing: '0.2em',
+            }}
+          >
+            物质的语言 · THE LANGUAGE OF MATTER
+          </div>
+        }
+      >
+        <HomePage
+          onEnterGame={enterGame}
+          progress={{
+            hasProgress,
+            readCount: readArchiveIds.length,
+            extractedCount: extractedEvidenceIds.length,
+            hypothesisCount: Object.keys(hypotheses).length,
+            boardCount: Object.keys(items).length,
+          }}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="app">
       <TopBar
@@ -63,6 +122,7 @@ export function App() {
         report={report}
         onOpenEnding={() => setEndingOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
+        onGoHome={goHome}
         counts={counts}
       />
 
@@ -71,7 +131,7 @@ export function App() {
           <div className="app__panel" role="tabpanel" hidden={tab !== 'archive'}>
             <ErrorBoundary>
               <Suspense fallback={loading}>
-                <ArchiveRoom />
+                <ArchiveRoom initialArchiveId={initialArchiveId} />
               </Suspense>
             </ErrorBoundary>
           </div>

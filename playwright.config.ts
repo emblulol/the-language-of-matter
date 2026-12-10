@@ -17,7 +17,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
-    trace: 'retain-on-failure',
+    // 该工作目录位于 OneDrive 同步盘，trace 产物偶发 ENOENT，关闭 trace 保证 CI/本地稳定。
+    trace: 'off',
     screenshot: 'only-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } }],

@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { enterGame } from './helpers';
 
 /**
- * 一次完整的调查旅程：开场 → 读档案 → 提取证据 → 钉到调查墙 → 建立假设 → 查看认识网络。
+ * 一次完整的调查旅程：首页 → 开场 → 读档案 → 提取证据 → 钉到调查墙 → 建立假设 → 查看认识网络。
  * 使用任务契约中约定的 data-testid。
  */
-test('第一章 Demo：从档案到调查墙的完整旅程', async ({ page }) => {
+test('第一章 Demo：从首页进入，走完一次完整调查旅程', async ({ page }) => {
   const consoleErrors: string[] = [];
   page.on('pageerror', (error) => consoleErrors.push(String(error)));
   page.on('console', (message) => {
@@ -12,13 +13,7 @@ test('第一章 Demo：从档案到调查墙的完整旅程', async ({ page }) =
   });
 
   await page.goto('/');
-
-  // 开场引导
-  const onboarding = page.getByTestId('onboarding');
-  await expect(onboarding).toBeVisible();
-  await page.getByTestId('initial-impression').fill('燃烧也许是物质与空气发生了某种结合。');
-  await page.getByTestId('onboarding-start').click();
-  await expect(onboarding).toBeHidden();
+  await enterGame(page);
 
   // 档案室：默认应选中一份档案
   await expect(page.getByTestId('archive-room')).toBeVisible();
@@ -71,15 +66,29 @@ test('第一章 Demo：从档案到调查墙的完整旅程', async ({ page }) =
   expect(consoleErrors, `页面报错：${consoleErrors.join('\n')}`).toEqual([]);
 });
 
-test('刷新后存档仍然存在', async ({ page }) => {
+test('刷新后回到首页，已有存档不丢失', async ({ page }) => {
   await page.goto('/');
-  await page.getByTestId('onboarding-start').click();
+  await enterGame(page);
+
   await page.getByTestId('archive-item-priestley-1775').click();
   await page.getByTestId('extract-ev-priestley-candle-bright').click();
+  await page.getByTestId('pin-ev-priestley-candle-bright').click();
 
   await page.reload();
-  await expect(page.getByTestId('archive-room')).toBeVisible();
-  await expect(page.getByTestId('onboarding')).toBeHidden();
-  await page.getByTestId('archive-item-priestley-1775').click();
-  await expect(page.getByTestId('pin-ev-priestley-candle-bright')).toBeVisible();
+
+  // 首页会重新出现，并显示「继续调查」与已有进度
+  await expect(page.getByTestId('home-page')).toBeVisible();
+  await expect(page.getByTestId('begin-investigation')).toContainText('CONTINUE');
+  await expect(page.getByTestId('chapter-progress')).toContainText('1');
+
+  // 进入游戏后证据仍在墙上
+  await page.getByTestId('begin-investigation').click();
+  await expect(page.getByTestId('archive-room')).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('tab', { name: /调查墙/ }).click();
+  await expect(page.getByTestId('evidence-node-ev-priestley-candle-bright')).toBeVisible();
+
+  // 顶栏可以回到首页，且存档仍在
+  await page.getByTestId('go-home').click();
+  await expect(page.getByTestId('home-page')).toBeVisible();
+  await expect(page.getByTestId('begin-investigation')).toContainText('CONTINUE');
 });

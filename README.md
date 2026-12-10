@@ -11,7 +11,7 @@
 - 平台：PC（浏览器，离线可运行），推荐 1440×900 及以上
 - 技术：React 18 + TypeScript + Vite + React Flow
 
-![档案室](docs/screenshots/archive.png)
+![首页](docs/screenshots/home-hero.png)
 
 ---
 
@@ -42,6 +42,19 @@ npm run preview    # http://127.0.0.1:4173
 ```
 
 构建产物不依赖任何 CDN、远程字体或网络请求；所有内容、样式、脚本都在 `dist/` 内。
+
+## 首页：进入一个尚未被理解的世界
+
+游戏首页不是简单的主菜单，而是一段可以滚动的序言（设计文档见 [`docs/HOMEPAGE_DESIGN.md`](docs/HOMEPAGE_DESIGN.md)）：
+
+1. **Hero** —— *Before things had names.* 在物质拥有名字之前，世界已经存在。
+2. **未知的物质** —— 四份只能观察到、尚无法解释的样本（能支持燃烧的气体、加热后变重的灰、被碱吸收的空气、会燃烧的轻空气）。每张卡片打开观察面板，里面是真实档案证据，以及一个尚未解决的问题。
+3. **知识的历史** —— 从四元素到原子内部，六个阶段强调「人类如何重新回答『物质是什么』」，而不是发现清单。
+4. **第一章 · 失踪的空气** —— 已保存的进度会显示为「继续调查」，不会覆盖存档；点击进入游戏内部的档案室与调查墙。
+
+首页的每一张图片都是 Wikimedia Commons 上的公有领域 / CC BY 4.0 历史素材（18 世纪实验室版画、炼金术手稿、拉瓦锡肖像、门捷列夫周期表、1783 年氢气球版画等），出处、作者、许可与修改记录见 [`public/assets/archive/image-manifest.json`](public/assets/archive/image-manifest.json)；页面底部有完整致谢。
+
+![未知的物质](docs/screenshots/home-unknown.png)
 
 ## 怎么玩
 
@@ -93,10 +106,12 @@ npm run preview    # http://127.0.0.1:4173
 
 ## 设计文档与实现范围
 
-原始设计文档见 [`docs/CHEMISTRY_GAME_DESIGN.md`](docs/CHEMISTRY_GAME_DESIGN.md)，开发说明见 [`docs/DEV.md`](docs/DEV.md)。
+原始设计文档见 [`docs/CHEMISTRY_GAME_DESIGN.md`](docs/CHEMISTRY_GAME_DESIGN.md)，首页改版方案见 [`docs/HOMEPAGE_DESIGN.md`](docs/HOMEPAGE_DESIGN.md)，开发说明见 [`docs/DEV.md`](docs/DEV.md)。
 
 | 设计阶段 | 状态 |
 |---|---|
+| 首页改版 P0：Hero、顶部导航、滚动导航、未知物质卡片与详情、第一章入口、跳转保留存档 | ✅ 已完成 |
+| 首页改版 P1：历史时间线与阶段详情、滚动显现、移动端布局、返回顶部、已浏览状态 | ✅ 已完成 |
 | P0 核心循环、非线性调查规则、证据分类、假设系统 | ✅ 已完成 |
 | P1 调查墙 Demo：无限画布、卡片、拖动、连接、批注、多假设、本地保存 | ✅ 已完成 |
 | P2 第一章《失踪的空气》：舍勒 / 普利斯特里 / 拉瓦锡 / 燃素说 / 定量证据 | ✅ 已完成 |
@@ -123,29 +138,41 @@ git push -u origin main
 
 构建使用相对路径（`vite.config.ts` 中 `base: './'`），因此部署在 `/<仓库名>/` 子路径下也能正确加载 CSS、字体与按需加载的 JS chunk；无需配置路由或服务端。
 
-> 已验证：线上 Pages 页面能完整走通「开场 → 读档案 → 提取证据 → 钉到调查墙 → 切索引/调查墙（懒加载 chunk）→ 刷新后存档仍在」，浏览器 console 无错误。
+> 已验证：线上 Pages 页面能完整走通「首页 → 未知物质/时间线/第一章入口 → 开场 → 读档案 → 提取证据 → 钉到调查墙 → 刷新后存档仍在」，浏览器 console 无错误。
 
 ## 测试
 
 ```bash
-npm test        # Vitest：内容一致性、存档状态机、六项完成条件、各面板交互（71 用例）
-npm run e2e     # Playwright：真实浏览器完整调查旅程 + 刷新存档 + 完成状态（3 个断言用例）
-npm run shots   # 生成 shots/*.png 视觉快照（5 张）
+npm test        # Vitest：内容与首页数据一致性、存档状态机、完成条件、各面板与首页交互（103 用例）
+npm run e2e     # Playwright：首页导航/样本/时间线/第一章入口、完整调查旅程、刷新存档、完成状态（8 个断言用例）
+npm run shots   # 生成 shots/*.png 视觉快照（16 张，含移动端；npm run e2e 会额外产出完成状态截图）
 ```
 
 `e2e` 会自动构建并用 `vite preview`（127.0.0.1:4173）加载真实产物；首次运行需要 `npx playwright install chromium`。
+
+## 图片素材与「科学史真实性」
+
+首页使用了 13 张真实历史图片，全部来自 Wikimedia Commons，优先选用 Public Domain 与 CC BY 4.0：
+
+- 18 世纪巴黎化学实验室版画（Wellcome Collection，CC BY 4.0）
+- 四元素手稿图、炼金术实验室版画、《怀疑的化学家》扉页、狄德罗《百科全书》化学图版
+- 普利斯特里实验装置、拉瓦锡肖像与呼吸实验图、莫斯矿物学晶体图版
+- 门捷列夫 1871 年周期表、汤姆孙原子模型、1783 年氢气球版画、普利斯特里手书信件
+
+每张图的标题、作者、收藏机构、原始链接、许可、下载日期与修改方式记录在 `public/assets/archive/image-manifest.json`；重新生成素材可运行 `python tools/build_assets.py`（需要 Pillow）。页脚也逐条列出致谢，CC BY 4.0 素材附许可链接。
 
 ## 目录结构
 
 ```text
 src/
 ├── types/index.ts        数据结构契约
-├── store/gameStore.ts    玩家状态（zustand + localStorage）
-├── data/                 只读内容：加载、索引、严格一致性校验
-├── lib/                  标签、派生选择器、完成条件、检索
-└── components/           shell / ui / archive / board / indices / log / onboarding / ending
-e2e/                      Playwright 调查旅程与完成状态验收
-docs/                     设计文档、开发说明、截图
+├── store/gameStore.ts    玩家状态（zustand + localStorage，含首页浏览状态）
+├── data/                 只读内容：档案语料 + 首页数据（src/data/home.ts）
+├── lib/                  标签、派生选择器、完成条件、检索、首页滚动 hooks
+└── components/           home / shell / ui / archive / board / indices / log / onboarding / ending
+public/assets/            首页历史图片 + 版权清单（tools/build_assets.py 生成）
+e2e/                      Playwright 首页与调查旅程验收
+docs/                     设计文档、首页方案、开发说明、截图
 ```
 
 ## 已知限制
@@ -154,7 +181,8 @@ docs/                     设计文档、开发说明、截图
 - 调查墙不支持自动布局与「证据袋」总览（证据从档案提取后直接上墙）。
 - 假设只能放弃、不能删除（保留修正历史，符合「允许错误假设」原则）。
 - 单槽位本地存档，无导出 / 云同步。
-- 移动端与小屏未做专门适配（<1180px 时证据栏变为抽屉）。
+- 游戏内部工作区按 PC 优先设计（<1180px 时证据栏变为抽屉）；首页已适配移动端窄屏。
+- 首页图片总量约 2.7 MB（13 张 webp），首屏 Hero 约 460 KB；低带宽下首次打开会有轻微等待。
 
 ## 许可
 

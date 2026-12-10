@@ -22,6 +22,8 @@ export interface TopBarProps {
     hypotheses: number;
     log: number;
   };
+  /** 返回游戏首页（设计文档：首页与内部工作区分层） */
+  onGoHome?: () => void;
 }
 
 export function TopBar({
@@ -30,6 +32,7 @@ export function TopBar({
   report,
   onOpenEnding,
   onOpenHelp,
+  onGoHome,
   counts,
 }: TopBarProps) {
   const percent = Math.round((report.metCount / report.total) * 100);
@@ -51,6 +54,17 @@ export function TopBar({
           <h1 className="topbar__title">物质的语言</h1>
           <p className="topbar__chapter">{content.chapter.title}</p>
         </div>
+        {onGoHome && (
+          <button
+            type="button"
+            className="topbar__home"
+            onClick={onGoHome}
+            title="返回游戏首页"
+            data-testid="go-home"
+          >
+            ← 首页
+          </button>
+        )}
       </div>
 
       <nav className="topbar__tabs" role="tablist" aria-label="工作区">

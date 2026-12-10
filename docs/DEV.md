@@ -33,6 +33,7 @@ src/
 │   ├── search.ts            # 跨档案检索
 │   └── id.ts
 ├── components/
+│   ├── home/                # 游戏首页（Hero / 未知物质 / 历史旅程 / 第一章入口 / 页脚）
 │   ├── shell/               # 顶栏、帮助、错误边界
 │   ├── ui/atoms.tsx         # 共享原子组件
 │   ├── archive/             # 档案室
@@ -41,9 +42,41 @@ src/
 │   ├── log/                 # 思想日志
 │   ├── onboarding/          # 开场引导
 │   └── ending/              # 认识网络（结案）面板
-└── styles/                  # theme / ui / app 全局样式
+├── styles/                  # theme / ui / app / home 全局样式
+├── public/assets/           # 首页历史图片 + 版权清单（构建时不打包为模块）
+├── tools/build_assets.py    # 图片下载/压缩/版权清单生成脚本
 e2e/                         # Playwright 旅程与截图
 ```
+
+## 首页（`components/home/`）
+
+对应设计文档 [`HOMEPAGE_DESIGN.md`](./HOMEPAGE_DESIGN.md)。首页与游戏工作区是同一 SPA 的两个视图：
+
+```text
+App（view = 'home' | 'game'）
+├── HomePage（lazy）
+│   ├── HomeHeader          固定导航 / scrollspy / <900px 折叠菜单
+│   ├── HomeHero            id=hero，100svh，历史实验室版画
+│   ├── SpecimensSection    id=unknown，4 个样本 + SpecimenPanel
+│   ├── TimelineSection     id=timeline，6 个阶段 + TimelineDetail
+│   ├── FeaturedInvestigation id=investigation，第一章入口 + 存档进度
+│   ├── HomeFooter          id=about，理念、项目、图片致谢、返回顶部
+│   └── HomeTransition      进入游戏前的 620ms 过渡层
+└── GameShell（archive / indices / board / log）
+```
+
+- **数据**：`src/data/home.ts`（`HOME_IMAGES` / `SPECIMENS` / `TIMELINE_STAGES` / `CHAPTER_PREVIEW` / `HOME_SECTIONS`）。
+  样本引用的证据与档案都是游戏内真实 id，由 `src/test/home.test.ts` 校验。
+- **交互**：`src/lib/homeHooks.ts`（`useReveal` / `useScrollSpy` / `useScrolled` / `useScrollToSection` / `usePrefersReducedMotion`）。
+- **图片**：`public/assets/**` + `public/assets/archive/image-manifest.json`；重新生成运行
+  `python tools/build_assets.py`（Pillow；只做缩放与 WebP 压缩，不统一加滤镜）。
+  使用 `import.meta.env.BASE_URL` 拼接路径，保证 GitHub Pages 子路径部署可用。
+- **存档边界**：首页只读存档（`HomeProgress` 由 App 计算并传入），浏览首页不会写入调查进度；
+  `seenSpecimens` / `seenStages` 是独立的首页浏览状态，与 `readArchiveIds` / `items` / `hypotheses` 分开。
+
+新增首页区域时：在 `HOME_SECTIONS` 注册 id → 在 `HomePage` 里插入组件 → 组件用 `.home-section` / `.home-container`
+与 `--home-*` token，nav 会自动通过 scrollspy 高亮。首页区块样式放各自的 `src/components/home/*.css`，不要改 `home.css` 的共享 token 语义。
+
 
 ## 数据流
 
@@ -113,12 +146,15 @@ Chapter    { id, title, subtitle, premise, intro, questionClusters[], closingNot
 ## 测试
 
 ```bash
-npm test                 # Vitest：内容校验、store、完成条件、各面板
+npm test                 # Vitest：内容/首页数据校验、store、完成条件、各面板与首页组件（103 用例）
 npm run typecheck        # tsc 类型检查
 npm run build            # 生产构建
-npm run e2e              # Playwright：真实浏览器完整旅程（需先安装 chromium）
-npm run shots            # 生成 shots/*.png 视觉快照
+npm run e2e              # Playwright：首页 + 完整调查旅程 + 刷新存档 + 完成状态（需先安装 chromium）
+npm run shots            # 生成 shots/*.png 视觉快照（16 张，含移动端）
 ```
+
+首页相关测试分布在两处：`src/test/home.test.ts`（数据/素材/版权清单完整性）与
+`src/components/home/*.test.tsx`（Header/Hero/Footer、样本区、时间线、第一章入口的交互与可访问性）。
 
 ## 已知限制 / 下一步（对应设计文档 P3–P4）
 
@@ -126,3 +162,4 @@ npm run shots            # 生成 shots/*.png 视觉快照
 - 调查墙支持自由布局与八种关系，但没有自动布局、无「证据袋」全局面板（证据通过档案提取后直接上墙）。
 - 玩家不能删除已建立的假设节点，只能放弃（保留历史，符合 §14.5 允许错误假设）。
 - 存档为本地单槽位，没有导出/导入与云同步。
+- 首页图片来源为第三方公有领域/CC BY 素材，替换素材时必须同步更新 `image-manifest.json` 与页脚致谢。

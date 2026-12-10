@@ -1,0 +1,228 @@
+{
+  "note": "首页图片素材清单。所有图片来自 Wikimedia Commons，许可为 Public Domain 或 CC BY 4.0。",
+  "generatedBy": "tools/build_assets.py",
+  "retrieved": "2026-12-10",
+  "assets": [
+    {
+      "id": "IMG-01",
+      "filename": "hero/hero-laboratory.webp",
+      "title": "Chemical laboratory, Paris, 1760",
+      "creator": "Unknown (Wellcome Collection)",
+      "institution": "Wellcome Collection",
+      "source": "https://commons.wikimedia.org/wiki/File:Chemical%20laboratory%2C%20Paris.%201760%20Wellcome%20M0009406.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1680px",
+        "转换为 WebP（quality 78）"
+      ],
+      "usage": "首页 Hero 背景",
+      "alt": "1760 年巴黎化学实验室图，可见炉具、玻璃器皿与实验设备"
+    },
+    {
+      "id": "IMG-02",
+      "filename": "history/four-elements.webp",
+      "title": "Byrhtferth's diagram of the four elements",
+      "creator": "Unknown (Byrhtferth, 11th century manuscript)",
+      "institution": "St John's College Library, Oxford (ms. 17)",
+      "source": "https://commons.wikimedia.org/wiki/File:Byrthferth%20enchiridion.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 900px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 古代：四元素说",
+      "alt": "中世纪手稿中的四元素与宇宙秩序图"
+    },
+    {
+      "id": "IMG-03",
+      "filename": "history/alchemy.webp",
+      "title": "Alchemist's laboratory (Amphitheatrum sapientiae aeternae)",
+      "creator": "Hans Vredeman de Vries",
+      "institution": "Heinrich Khunrath, Amphitheatrum sapientiae aeternae (1609)",
+      "source": "https://commons.wikimedia.org/wiki/File:Amphitheatrum%20sapientiae%20aeternae%20-%20Alchemist%27s%20Laboratory.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1000px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 中世纪：炼金术",
+      "alt": "炼金术士的圆形实验室版画，环绕着蒸馏器、炉具与象征符号"
+    },
+    {
+      "id": "IMG-04",
+      "filename": "history/boyle-title.webp",
+      "title": "The Sceptical Chymist, title page (1661)",
+      "creator": "Robert Boyle",
+      "institution": "Science History Institute",
+      "source": "https://commons.wikimedia.org/wiki/File:Sceptical%20chymist%201661%20Boyle%20Title%20page%20AQ18%20%283%29.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 900px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 17 世纪：实验科学",
+      "alt": "1661 年《怀疑的化学家》扉页"
+    },
+    {
+      "id": "IMG-05",
+      "filename": "investigations/lavoisier-experiment.webp",
+      "title": "Lavoisier's experiment on human respiration",
+      "creator": "Unknown (after Lavoisier's laboratory illustrations)",
+      "institution": "Public domain reproduction",
+      "source": "https://commons.wikimedia.org/wiki/File:Lavoisier%20humanexp.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 900px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 18 世纪 + 样本 003",
+      "alt": "拉瓦锡关于人体呼吸的实验装置插图"
+    },
+    {
+      "id": "IMG-06",
+      "filename": "history/periodic-table-1871.webp",
+      "title": "Mendeleev's periodic table from Osnovy Khimii (1869–1871)",
+      "creator": "Dmitry Ivanovich Mendeleyev",
+      "institution": "Science History Institute",
+      "source": "https://commons.wikimedia.org/wiki/File:Dmitry%20Mendeleyev%20Osnovy%20Khimii%201869-1871%20first%20periodic%20table.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1200px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 19 世纪：元素周期律",
+      "alt": "门捷列夫《化学原理》中的早期元素周期表"
+    },
+    {
+      "id": "IMG-07",
+      "filename": "history/thomson-atom.webp",
+      "title": "Thomson's atom model electron arrangements (1904)",
+      "creator": "J. J. Thomson",
+      "institution": "Public domain reproduction",
+      "source": "https://commons.wikimedia.org/wiki/File:Thomson%20atom%20electron%20arrangements.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 700px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "历史旅程 · 20 世纪：原子内部",
+      "alt": "汤姆孙 1904 年提出的原子模型电子排布示意图"
+    },
+    {
+      "id": "IMG-08",
+      "filename": "investigations/priestley-apparatus.webp",
+      "title": "Apparatus for impregnating water with fixed air, 1772",
+      "creator": "Joseph Priestley",
+      "institution": "Wellcome Collection",
+      "source": "https://commons.wikimedia.org/wiki/File:Apparatus%20for%20impregnating%20water%20with%20fixed%20air%2C%20Joseph%20Priestley%2C%201772.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 880px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "样本 001 + 第一章视觉",
+      "alt": "普利斯特里 1772 年用于把固定空气压入水的实验装置版画"
+    },
+    {
+      "id": "IMG-09",
+      "filename": "investigations/lavoisier-portrait.webp",
+      "title": "Portrait of Antoine-Laurent Lavoisier",
+      "creator": "Jacques-Louis David",
+      "institution": "Metropolitan Museum of Art (portrait detail)",
+      "source": "https://commons.wikimedia.org/wiki/File:David%20-%20Portrait%20of%20Monsieur%20Lavoisier%20%28cropped%29.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 800px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "第一章入口 / 人物",
+      "alt": "大卫绘制的拉瓦锡肖像（局部）"
+    },
+    {
+      "id": "IMG-10",
+      "filename": "archive/encyclopedie-plate.webp",
+      "title": "Plate XVIII: Chymie, Encyclopédie (Recueil de planches)",
+      "creator": "Denis Diderot & Jean le Rond d'Alembert (after Goussier)",
+      "institution": "Science History Institute",
+      "source": "https://commons.wikimedia.org/wiki/File:Plate%20xviii%20chymie%20cn69m494r%20dr26xz05s%20dl%20full%20size.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1000px",
+        "转换为 WebP（quality 78）"
+      ],
+      "usage": "样本 004 + 档案质感",
+      "alt": "狄德罗《百科全书》化学图版：实验室器具与操作"
+    },
+    {
+      "id": "IMG-11",
+      "filename": "materials/minerals.webp",
+      "title": "Crystal structures, Mohs' Treatise on Mineralogy (1825)",
+      "creator": "William Miller (after Friedrich Mohs)",
+      "institution": "Treatise on Mineralogy, Edinburgh, 1825",
+      "source": "https://commons.wikimedia.org/wiki/File:Mohs%20mineralogy%20vol%201%20plate%201.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1100px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "样本 002",
+      "alt": "1825 年矿物学著作中的晶体结构铜版画"
+    },
+    {
+      "id": "IMG-12",
+      "filename": "archive/manuscript-priestley-letter.webp",
+      "title": "Letter from Joseph Priestley to Rev. John Seddon, 1762",
+      "creator": "Joseph Priestley",
+      "institution": "National Portrait Gallery (NPGallery)",
+      "source": "https://commons.wikimedia.org/wiki/File:Joseph%20Priestley%20to%20Reverend%20John%20Seddon%2C%2026%20April%201762%20%2839cc0cd2-0dea-457e-943b-e106bf3413a0%29.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1000px",
+        "转换为 WebP（quality 82）"
+      ],
+      "usage": "样本 004 / 档案纸面质感",
+      "alt": "普利斯特里 1762 年手书信件"
+    },
+    {
+      "id": "IMG-13",
+      "filename": "investigations/hydrogen-balloon.webp",
+      "title": "Hydrogen balloon of Jacques Charles, 1783 (coloured engraving)",
+      "creator": "Martial Deny (engraver), Claude-Louis Desrais (draughtsman)",
+      "institution": "Bibliothèque nationale de France (Gallica)",
+      "source": "https://commons.wikimedia.org/wiki/File:Globe%20a%C3%A9rostatique%2C%20d%C3%A9di%C3%A9%20%C3%A0%20Monsieur%20Charles%20-%20estampe%20-%20btv1b84103649.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "retrieved": "2026-12-10",
+      "modifications": [
+        "缩放至最大宽度 1100px",
+        "转换为 WebP（quality 80）"
+      ],
+      "usage": "样本 004：会燃烧的空气",
+      "alt": "1783 年雅克·夏尔氢气球升空的彩色版画"
+    }
+  ]
+}

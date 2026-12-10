@@ -38,6 +38,10 @@ export interface GameData {
   log: ThoughtLogEntry[];
   /** 是否已看过开场说明 */
   introSeen: boolean;
+  /** 首页已查看的未知物质样本（设计文档 §12：已查看的首页内容，可选保存） */
+  seenSpecimens: string[];
+  /** 首页已展开的历史阶段 */
+  seenStages: string[];
   /** 玩家在存档里写下的第一印象（结尾对照用） */
   initialImpression: string;
   startedAt: number | null;
@@ -68,6 +72,9 @@ export interface GameActions {
   deleteNote: (id: string) => void;
   addLog: (kind: ThoughtLogKind, text: string, refs?: string[]) => void;
   deleteLogEntry: (id: string) => void;
+  /** 首页交互：记录已查看的样本 / 历史阶段（不影响调查进度） */
+  markSpecimenSeen: (specimenId: string) => void;
+  markStageSeen: (stageId: string) => void;
   setIntroSeen: (seen: boolean) => void;
   setInitialImpression: (text: string) => void;
   /** 清空全部玩家状态（保留内容数据） */
@@ -86,6 +93,8 @@ function initialData(): GameData {
     notes: {},
     log: [],
     introSeen: false,
+    seenSpecimens: [],
+    seenStages: [],
     initialImpression: '',
     startedAt: null,
     updatedAt: null,
@@ -450,6 +459,18 @@ export const useGameStore = create<GameStore>()(
         set((s) => ({ log: s.log.filter((e) => e.id !== id), ...touch(s) }));
       },
 
+      markSpecimenSeen: (specimenId) => {
+        const { seenSpecimens } = get();
+        if (seenSpecimens.includes(specimenId)) return;
+        set((s) => ({ seenSpecimens: [...seenSpecimens, specimenId], ...touch(s) }));
+      },
+
+      markStageSeen: (stageId) => {
+        const { seenStages } = get();
+        if (seenStages.includes(stageId)) return;
+        set((s) => ({ seenStages: [...seenStages, stageId], ...touch(s) }));
+      },
+
       setIntroSeen: (seen) => {
         set((s) => ({ introSeen: seen, startedAt: s.startedAt ?? now() }));
       },
@@ -474,6 +495,8 @@ export const useGameStore = create<GameStore>()(
         hypotheses: state.hypotheses,
         notes: state.notes,
         log: state.log,
+        seenSpecimens: state.seenSpecimens,
+        seenStages: state.seenStages,
         introSeen: state.introSeen,
         initialImpression: state.initialImpression,
         startedAt: state.startedAt,

@@ -1,0 +1,626 @@
+/**
+ * 首页「未知的物质」样本区与样本详情面板。
+ *
+ * 视觉沿用 home.css 的 --home-* token：深炭灰底、低饱和旧纸白、黄铜细线。
+ * 面板是首页的深色观察面板，不复用游戏内的亮色 .modal 样式。
+ * 图片保持原始质感，不加统一 sepia 滤镜；悬停缩放 250ms，减少动态时禁用。
+ */
+
+/* ---------- 区域标题 ---------- */
+
+.specimens-head {
+  max-width: 68ch;
+  margin-bottom: clamp(26px, 4vw, 44px);
+}
+
+.specimens-head .home-h2 {
+  margin-bottom: 12px;
+}
+
+/* ---------- 卡片网格 ---------- */
+
+.specimens-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+@media (min-width: 900px) {
+  .specimens-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .specimens-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 样本卡片 ---------- */
+
+.specimen-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+  background: #1b1813;
+  border: 1px solid var(--home-line);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.specimen-card:hover {
+  border-color: var(--home-line-strong);
+  background: var(--home-bg-3);
+}
+
+.specimen-card:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 2px;
+}
+
+.specimen-card__figure {
+  margin: 0;
+  height: clamp(150px, 18vw, 190px);
+  background: var(--home-bg);
+  border-bottom: 1px solid var(--home-line);
+  overflow: hidden;
+}
+
+.specimen-card__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 250ms ease;
+}
+
+.specimen-card:hover .specimen-card__figure img,
+.specimen-card:focus-visible .specimen-card__figure img {
+  transform: scale(1.04);
+}
+
+.specimen-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 18px;
+}
+
+.specimen-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 18px;
+}
+
+.specimen-card__code {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--home-brass);
+}
+
+.specimen-card__seen {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  font-family: var(--home-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--home-verdigris);
+  border: 1px solid var(--home-verdigris-dim);
+}
+
+.specimen-card__name {
+  margin: 0;
+  font-family: var(--home-font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--home-paper);
+}
+
+.specimen-card__en {
+  margin: -6px 0 0;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-text-dim);
+}
+
+.specimen-card__observation {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--home-text);
+}
+
+.specimen-card__question {
+  margin: 2px 0 0;
+  font-family: var(--home-font-display);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--home-paper);
+}
+
+.specimen-card__hint {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--home-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--home-brass);
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+
+.specimen-card:hover .specimen-card__hint,
+.specimen-card:focus-visible .specimen-card__hint {
+  opacity: 1;
+}
+
+/* ---------- 详情面板（模态） ---------- */
+
+.specimen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 40px);
+  background: rgba(9, 8, 6, 0.8);
+  backdrop-filter: blur(3px);
+  animation: specimen-fade-in 300ms ease both;
+}
+
+/* 面板通过 portal 挂在 .home 根节点下：压过 `.home > *` 的层叠设置 */
+.home > .specimen-modal {
+  position: fixed;
+  z-index: 1000;
+}
+
+.specimen-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-height: min(880px, 92vh);
+  background: var(--home-bg-2);
+  border: 1px solid var(--home-line-strong);
+  border-radius: 0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  animation: specimen-rise-in 300ms ease both;
+  outline: none;
+}
+
+.specimen-panel__bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--home-line);
+  background: var(--home-bg-2);
+}
+
+.specimen-panel__code {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-brass);
+}
+
+.specimen-panel__era {
+  color: var(--home-text-dim);
+}
+
+.specimen-panel__title {
+  margin: 6px 0 4px;
+  font-family: var(--home-font-display);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--home-paper);
+}
+
+.specimen-panel__en {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--home-text-dim);
+}
+
+.specimen-panel__close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--home-text);
+  background: transparent;
+  border: 1px solid var(--home-line-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.specimen-panel__close:hover {
+  color: var(--home-paper);
+  border-color: var(--home-brass);
+  background: rgba(176, 141, 87, 0.1);
+}
+
+.specimen-panel__close:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 2px;
+}
+
+.specimen-panel__body {
+  display: grid;
+  gap: 20px;
+  padding: 20px 22px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.specimen-panel__figure {
+  height: clamp(170px, 24vw, 290px);
+}
+
+/* ---------- 面板内容块 ---------- */
+
+.specimen-panel__cols {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 860px) {
+  .specimen-panel__cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+.specimen-panel__col {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.specimen-block {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.specimen-block__label {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--home-brass);
+}
+
+.specimen-block__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--home-text);
+}
+
+.specimen-block__note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--home-text-faint);
+}
+
+.specimen-question {
+  margin: 0;
+  font-family: var(--home-font-display);
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--home-paper);
+}
+
+.specimen-notes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.35em;
+}
+
+.specimen-notes li {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--home-text);
+}
+
+.specimen-notes li::marker {
+  font-family: var(--home-font-mono);
+  font-size: 11px;
+  color: var(--home-brass-dim);
+}
+
+/* ---------- 证据条目 ---------- */
+
+.specimen-evidences {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.specimen-evidence {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(201, 194, 180, 0.03);
+  border: 1px solid var(--home-line);
+  border-left: 2px solid var(--home-brass-dim);
+}
+
+.specimen-evidence__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.specimen-evidence__label {
+  margin: 0;
+  font-family: var(--home-font-display);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--home-paper);
+}
+
+.specimen-evidence__statement {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--home-text);
+}
+
+.specimen-evidence__quote {
+  margin: 0;
+  padding: 8px 0 8px 14px;
+  border-left: 1px solid var(--home-line-strong);
+  font-family: var(--home-font-display);
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--home-paper);
+}
+
+.specimen-evidence__quote::before {
+  content: '「';
+  color: var(--home-brass);
+}
+
+.specimen-evidence__quote::after {
+  content: '」';
+  color: var(--home-brass);
+}
+
+.specimen-evidence__source {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--home-text-faint);
+}
+
+.specimen-evidence__open {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 0 0 2px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--home-verdigris);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+
+.specimen-evidence__open:hover {
+  color: #83b3a6;
+  border-bottom-color: currentColor;
+}
+
+.specimen-evidence__open:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+
+/* 深色面板里的证据类型徽章：覆盖游戏内亮色底，保证对比度 */
+.specimen-panel .kind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--home-line-strong);
+  border-radius: 0;
+  background: rgba(201, 194, 180, 0.06);
+  color: var(--home-text);
+}
+
+.specimen-panel .kind-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.specimen-panel .kind--observation {
+  color: #9fb9c8;
+  border-color: rgba(159, 185, 200, 0.38);
+  background: rgba(74, 100, 114, 0.18);
+}
+
+.specimen-panel .kind--preparation {
+  color: #c2ad8a;
+  border-color: rgba(194, 173, 138, 0.38);
+  background: rgba(107, 90, 62, 0.18);
+}
+
+.specimen-panel .kind--identification {
+  color: #9cc4a9;
+  border-color: rgba(156, 196, 169, 0.38);
+  background: rgba(63, 107, 79, 0.18);
+}
+
+.specimen-panel .kind--theory {
+  color: #bda6cf;
+  border-color: rgba(189, 166, 207, 0.38);
+  background: rgba(122, 91, 143, 0.18);
+}
+
+.specimen-panel .kind--quantity {
+  color: #d3b26f;
+  border-color: rgba(211, 178, 111, 0.38);
+  background: rgba(138, 106, 47, 0.2);
+}
+
+.specimen-panel .kind--community {
+  color: #cf9186;
+  border-color: rgba(207, 145, 134, 0.38);
+  background: rgba(140, 47, 36, 0.18);
+}
+
+/* ---------- 面板页脚 ---------- */
+
+.specimen-panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--home-line);
+}
+
+.specimen-panel__footer .home-btn {
+  border-radius: 0;
+}
+
+/* ---------- 移动端：面板全屏 ---------- */
+
+@media (max-width: 720px) {
+  .specimen-modal {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .specimen-panel {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .specimen-panel__bar {
+    padding: 14px 16px 12px;
+  }
+
+  .specimen-panel__body {
+    padding: 16px 16px 24px;
+  }
+
+  .specimen-panel__figure {
+    height: 180px;
+  }
+
+  .specimen-panel__footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .specimen-panel__footer .home-btn {
+    width: 100%;
+  }
+
+  .specimen-card__hint {
+    opacity: 0.7;
+  }
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen-card,
+  .specimen-card__hint,
+  .specimen-panel__close,
+  .specimen-evidence__open {
+    transition: none;
+  }
+
+  .specimen-card__figure img {
+    transition: none;
+  }
+
+  .specimen-card:hover .specimen-card__figure img,
+  .specimen-card:focus-visible .specimen-card__figure img {
+    transform: none;
+  }
+
+  .specimen-modal,
+  .specimen-panel {
+    animation: none;
+  }
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes specimen-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes specimen-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

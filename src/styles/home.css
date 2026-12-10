@@ -1,0 +1,351 @@
+/**
+ * 首页视觉系统：历史档案馆 × 科学调查 × 未知语言。
+ * 配色按设计文档 §3.2：深炭灰主背景、旧纸白次级、低饱和灰白正文、
+ * 氧化铜绿强调、暗红次强调、少量黄铜装饰。
+ */
+
+.home {
+  --home-bg: #14120f;
+  --home-bg-2: #1b1813;
+  --home-bg-3: #221e18;
+  --home-paper: #e8dfce;
+  --home-ink: #201b14;
+  --home-text: #c9c2b4;
+  --home-text-dim: #8b8476;
+  --home-text-faint: #5f594e;
+  --home-verdigris: #5e9184;
+  --home-verdigris-dim: #3f6b62;
+  --home-crimson: #8a3a30;
+  --home-brass: #b08d57;
+  --home-brass-dim: #7d6540;
+  --home-line: rgba(201, 194, 180, 0.16);
+  --home-line-strong: rgba(201, 194, 180, 0.32);
+
+  --home-font-display: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun',
+    Georgia, serif;
+  --home-font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    system-ui, sans-serif;
+  --home-font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--home-bg);
+  color: var(--home-text);
+  font-family: var(--home-font-body);
+  overflow-x: hidden;
+}
+
+/* 纸面颗粒：用极轻的渐变模拟旧纸与胶片，不覆盖图片本身的质感 */
+.home::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(circle at 20% 10%, rgba(176, 141, 87, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(94, 145, 132, 0.05), transparent 50%),
+    repeating-linear-gradient(
+      96deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 3px
+    );
+}
+
+.home > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-container {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+.home-section {
+  padding-block: clamp(64px, 11vh, 132px);
+  border-top: 1px solid var(--home-line);
+  scroll-margin-top: 84px;
+}
+
+/* ---------- 排版 ---------- */
+
+.home-eyebrow {
+  font-family: var(--home-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--home-brass);
+  margin: 0 0 14px;
+}
+
+.home-display {
+  font-family: var(--home-font-display);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--home-paper);
+  margin: 0;
+}
+
+.home-h2 {
+  font-family: var(--home-font-display);
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--home-paper);
+  margin: 0 0 10px;
+}
+
+.home-lead {
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.9;
+  color: var(--home-text);
+  max-width: 64ch;
+  margin: 0;
+}
+
+.home-serif {
+  font-family: var(--home-font-display);
+}
+
+.home-mono {
+  font-family: var(--home-font-mono);
+}
+
+.home-dim {
+  color: var(--home-text-dim);
+}
+
+.home-rule {
+  height: 1px;
+  border: 0;
+  background: var(--home-line);
+  margin-block: 28px;
+}
+
+/* ---------- 按钮与链接 ---------- */
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 22px;
+  font-family: var(--home-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-paper);
+  background: transparent;
+  border: 1px solid var(--home-line-strong);
+  cursor: pointer;
+  transition: border-color 220ms ease, background 220ms ease, color 220ms ease;
+  text-decoration: none;
+}
+.home-btn:hover {
+  border-color: var(--home-brass);
+  color: #f3ecdd;
+  background: rgba(176, 141, 87, 0.1);
+}
+.home-btn:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+.home-btn--primary {
+  color: #12100d;
+  background: var(--home-brass);
+  border-color: var(--home-brass);
+  font-weight: 700;
+}
+.home-btn--primary:hover {
+  background: #c4a26b;
+  border-color: #c4a26b;
+  color: #12100d;
+}
+.home-btn--ghost {
+  border-color: transparent;
+  color: var(--home-text-dim);
+}
+.home-btn--ghost:hover {
+  color: var(--home-paper);
+  background: rgba(201, 194, 180, 0.06);
+}
+.home-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--home-verdigris);
+  font-family: var(--home-font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.home-link:hover {
+  color: #83b3a6;
+  border-bottom-color: currentColor;
+}
+
+/* ---------- 图片框 ---------- */
+
+.home-figure {
+  position: relative;
+  margin: 0;
+  background: var(--home-bg-2);
+  border: 1px solid var(--home-line);
+  overflow: hidden;
+}
+.home-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-figure--paper {
+  padding: 10px;
+  background: var(--home-paper);
+  border-color: rgba(32, 27, 20, 0.4);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.home-figure--paper img {
+  border: 1px solid rgba(32, 27, 20, 0.18);
+}
+
+.home-caption {
+  margin: 10px 0 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--home-text-faint);
+}
+
+/* ---------- 滚动显现 ---------- */
+
+.home-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.home-reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+.home-reveal--delay-1 {
+  transition-delay: 90ms;
+}
+.home-reveal--delay-2 {
+  transition-delay: 180ms;
+}
+.home-reveal--delay-3 {
+  transition-delay: 270ms;
+}
+
+/* ---------- 返回顶部 ---------- */
+
+.home-to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  color: var(--home-text);
+  background: rgba(20, 18, 15, 0.82);
+  border: 1px solid var(--home-line-strong);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+.home-to-top:hover {
+  color: var(--home-paper);
+  border-color: var(--home-brass);
+}
+
+/* ---------- 无障碍与减少动态 ---------- */
+
+.home-skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--home-paper);
+  color: var(--home-ink);
+  font-family: var(--home-font-mono);
+  font-size: 12px;
+  transition: top 160ms ease;
+}
+.home-skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home,
+  .home * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .home-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 进入第一章的过渡层 ---------- */
+
+.home-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  background: #0e0c0a;
+  animation: home-transition-in 620ms ease forwards;
+}
+.home-transition__inner {
+  text-align: center;
+  padding: 24px;
+}
+.home-transition__title {
+  font-family: var(--home-font-display);
+  font-size: clamp(34px, 5vw, 64px);
+  letter-spacing: 0.16em;
+  color: var(--home-paper);
+  margin: 8px 0 18px;
+}
+.home-transition__hint {
+  font-family: var(--home-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--home-text-dim);
+  margin: 0;
+}
+
+@keyframes home-transition-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

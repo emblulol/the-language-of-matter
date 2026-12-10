@@ -33,7 +33,12 @@ import {
 } from './shared';
 import './archive.css';
 
-export function ArchiveRoom() {
+export interface ArchiveRoomProps {
+  /** 从首页进入时希望直接打开的档案（例如从「未知物质」样本点进来） */
+  initialArchiveId?: string;
+}
+
+export function ArchiveRoom({ initialArchiveId }: ArchiveRoomProps = {}) {
   const readArchiveIds = useGameStore((state) => state.readArchiveIds);
   const extractedEvidenceIds = useGameStore((state) => state.extractedEvidenceIds);
   const items = useGameStore((state) => state.items);
@@ -42,10 +47,11 @@ export function ArchiveRoom() {
   const pinEvidence = useGameStore((state) => state.pinEvidence);
 
   const [filters, setFilters] = useState<ArchiveFilters>(INITIAL_FILTERS);
-  // 默认选中第一份未读档案；全部读完时退回第一份
-  const [selectedId, setSelectedId] = useState<string | null>(() =>
-    defaultArchiveId(content.archives, new Set(useGameStore.getState().readArchiveIds)),
-  );
+  // 默认选中第一份未读档案；若从首页指定了档案，则优先打开它。
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    if (initialArchiveId && archiveById(initialArchiveId)) return initialArchiveId;
+    return defaultArchiveId(content.archives, new Set(useGameStore.getState().readArchiveIds));
+  });
   const [detail, setDetail] = useState<ArchiveDetail | null>(null);
   const [focusEvidenceId, setFocusEvidenceId] = useState<string | null>(null);
   const [railOpen, setRailOpen] = useState(false);

@@ -1,0 +1,556 @@
+/**
+ * 首页 Header / Hero / Footer 专属样式（设计文档 §2.1、§2.2、§2.6、§9.2、§9.6、§10.1、§10.5）。
+ *
+ * 只扩展 src/styles/home.css 的 --home-* token 与共享类（.home-container / .home-eyebrow /
+ * .home-display / .home-btn / .home-link / .home-caption），不覆盖共享类的语义。
+ * 视觉：深炭灰档案室；黄铜只做细节点缀；不做粒子 / 视差 / 大面积高饱和色。
+ */
+
+/* ==========================================================================
+   Header —— 固定顶部导航（§10.1）
+   ========================================================================== */
+
+/* Header 是 .home 的直接子元素，而 home.css 里有 `.home > * { position: relative; z-index: 1 }`。
+   这里用 `.home .home-header`（0,2,0）提高特异性，避免被那条规则覆盖成 static/relative。 */
+.home-header,
+.home .home-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 260ms ease, border-color 260ms ease;
+}
+
+/* 滚动后：半透明深色毛玻璃 */
+.home-header--scrolled,
+.home .home-header--scrolled {
+  background: rgba(20, 18, 15, 0.82);
+  border-bottom-color: var(--home-line);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+}
+
+.home-header__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  min-height: 64px;
+}
+
+/* 品牌：中文名 + 英文小字，点击回到 Hero（§10.1 第一项） */
+.home-header__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--home-paper);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-header__brand-cn {
+  font-family: var(--home-font-display);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+}
+.home-header__brand-en {
+  font-family: var(--home-font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.3em;
+  color: var(--home-brass);
+}
+.home-header__brand:hover .home-header__brand-cn {
+  color: #f3ecdd;
+}
+.home-header__brand:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 4px;
+}
+
+.home-header__nav {
+  margin-left: auto;
+}
+
+.home-header__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-header__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-text-dim);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.home-header__link:hover {
+  color: var(--home-paper);
+}
+.home-header__link:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 4px;
+  color: var(--home-paper);
+}
+/* 下划细线作为「当前区域」强调，不用色块 */
+.home-header__link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: var(--home-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms ease;
+}
+.home-header__link:hover::after {
+  transform: scaleX(1);
+}
+.home-header__link--active {
+  color: var(--home-paper);
+}
+.home-header__link--active::after {
+  transform: scaleX(1);
+}
+
+/* 移动端折叠按钮：桌面隐藏 */
+.home-header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 8px 12px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--home-text);
+  background: transparent;
+  border: 1px solid var(--home-line);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.home-header__toggle:hover {
+  color: var(--home-paper);
+  border-color: var(--home-line-strong);
+}
+.home-header__toggle:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+
+/* 900–1119px：隐藏英文品牌小字，给五项导航留出空间，避免横向溢出 */
+@media (min-width: 900px) and (max-width: 1119px) {
+  .home-header__brand-en {
+    display: none;
+  }
+}
+
+/* <900px：收成紧凑折叠面板（不是全屏弹窗，见 §10.1 / §13） */
+@media (max-width: 899px) {  .home-header__toggle {
+    display: inline-flex;
+  }
+  .home-header__brand-en {
+    display: none;
+  }
+
+  .home-header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    margin-left: 0;
+    max-height: calc(100svh - 64px);
+    overflow-y: auto;
+    padding: 6px clamp(20px, 5vw, 48px) 18px;
+    background: rgba(20, 18, 15, 0.96);
+    border-bottom: 1px solid var(--home-line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .home-header__nav--open {
+    display: block;
+  }
+
+  .home-header__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .home-header__link {
+    min-height: 48px; /* 触控面积 §13 */
+    justify-content: space-between;
+    border-bottom: 1px solid var(--home-line);
+  }
+  .home-header__link:last-child {
+    border-bottom: 0;
+  }
+  .home-header__link::after {
+    display: none;
+  }
+  .home-header__link--active {
+    color: var(--home-brass);
+  }
+}
+
+/* ==========================================================================
+   Hero —— 世界先于我们的理解而存在（§2.2 / §9.2）
+   ========================================================================== */
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh; /* 移动端地址栏收起时也铺满 */
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 0;
+  background: var(--home-bg);
+  scroll-margin-top: 0;
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.home-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  opacity: 0;
+  filter: saturate(0.62) contrast(1.04) brightness(0.94);
+  animation: home-hero-image-in 1200ms ease 80ms forwards;
+}
+
+/* 深色遮罩：上弱下强，保证标题与副标题可读，同时保留版画纹理 */
+.home-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 18, 15, 0.9) 0%,
+      rgba(20, 18, 15, 0.52) 26%,
+      rgba(20, 18, 15, 0.66) 48%,
+      rgba(20, 18, 15, 0.87) 68%,
+      rgba(20, 18, 15, 0.95) 84%,
+      var(--home-bg) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(20, 18, 15, 0.62) 0%,
+      rgba(20, 18, 15, 0.16) 54%,
+      rgba(20, 18, 15, 0.34) 100%
+    ),
+    radial-gradient(circle at 70% 34%, rgba(20, 18, 15, 0) 0%, rgba(20, 18, 15, 0.42) 100%);
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+  padding-block: clamp(120px, 18vh, 190px) clamp(56px, 9vh, 96px);
+}
+
+/* 标题与中文副标题共用一个容器，e2e 的 hero-title 契约据此包裹两者 */
+.home-hero__headings {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero__eyebrow {
+  animation: home-hero-rise 700ms ease 120ms both;
+}
+
+.home-hero__title {
+  max-width: 16ch; /* 最多两行：Before things / had names. */
+  font-size: clamp(40px, 8.2vw, 104px);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  animation: home-hero-rise 700ms ease 200ms both;
+}
+
+.home-hero__subtitle {
+  max-width: 34ch;
+  margin: clamp(18px, 3vh, 28px) 0 0;
+  font-family: var(--home-font-display);
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.8;
+  letter-spacing: 0.16em;
+  color: var(--home-text);
+  animation: home-hero-rise 700ms ease 320ms both;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  margin-top: clamp(30px, 5vh, 48px);
+  animation: home-hero-rise 700ms ease 440ms both;
+}
+
+/* 次级提示：文字按钮，避免与主按钮争夺注意力 */
+.home-hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 2px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  color: var(--home-text-dim);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.home-hero__scroll:hover {
+  color: var(--home-paper);
+  border-bottom-color: var(--home-line-strong);
+}
+.home-hero__scroll:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 4px;
+  color: var(--home-paper);
+}
+.home-hero__scroll-arrow {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--home-brass);
+}
+
+/* 图片出处：底部小字，不抢视线 */
+.home-hero__credit {
+  margin: clamp(40px, 8vh, 76px) 0 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--home-text-dim);
+  animation: home-hero-image-in 1200ms ease 600ms both;
+}
+
+@keyframes home-hero-image-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes home-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Footer —— 理念、项目、致谢、版本、返回顶部（§2.6 / §9.6）
+   ========================================================================== */
+
+.home-footer {
+  border-top: 1px solid var(--home-line);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.home-footer__inner {
+  display: grid;
+  gap: clamp(28px, 4.5vw, 44px);
+}
+
+.home-footer__title {
+  margin: 0;
+}
+
+.home-footer__en {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+  color: var(--home-text-dim);
+}
+
+.home-footer__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+}
+@media (min-width: 860px) {
+  .home-footer__cols {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.home-footer__h3 {
+  margin: 0 0 16px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--home-brass);
+}
+
+.home-footer__philosophy {
+  max-width: 56ch;
+}
+.home-footer__philosophy + .home-footer__philosophy {
+  margin-top: 14px;
+}
+
+.home-footer__project {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.home-footer__project p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--home-text);
+}
+.home-footer__stack {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.home-footer__project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 4px;
+}
+
+/* 图片致谢：小字列表（§2.6 版权与图片来源） */
+.home-footer__credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .home-footer__credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-footer__credit {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--home-line);
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--home-text-faint);
+}
+.home-footer__credit-title {
+  display: block;
+  color: var(--home-text-dim);
+}
+.home-footer__credit-meta {
+  display: block;
+}
+.home-footer__license-link {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--home-verdigris);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.home-footer__license-link:hover {
+  color: #83b3a6;
+  border-bottom-color: currentColor;
+}
+.home-footer__license-link:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+
+.home-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: clamp(20px, 3vh, 30px);
+  border-top: 1px solid var(--home-line);
+}
+.home-footer__version {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: var(--home-text-faint);
+}
+.home-footer__to-top {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+/* ==========================================================================
+   减少动态（§11）：所有显现动画与过渡改为即时
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-header,
+  .home-header__link,
+  .home-header__link::after,
+  .home-header__toggle,
+  .home-btn,
+  .home-hero__scroll,
+  .home-footer__license-link {
+    transition: none;
+  }
+
+  .home-hero__image,
+  .home-hero__eyebrow,
+  .home-hero__title,
+  .home-hero__subtitle,
+  .home-hero__actions,
+  .home-hero__credit {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

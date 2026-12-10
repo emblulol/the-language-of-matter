@@ -1,0 +1,508 @@
+/**
+ * 历史旅程 · 时间线与阶段档案（设计文档 §2.4 / §9.4 / §10.3）。
+ *
+ * 颜色、字体与共享类（.home-section/.home-eyebrow/.home-lead/.home-figure/
+ * .home-btn/.home-reveal 等）来自 src/styles/home.css；本文件只新增前缀为
+ * home-timeline 的类，避免与索引页已有的 .timeline* 样式冲突。
+ *
+ * 桌面：6 个节点沿一条细线横向排列，菱形档案标记 + 节点卡片。
+ * <900px：改为左侧竖线 + 纵向节点列表（设计文档 §13 移动端建议 4）。
+ */
+
+/* ============================== 区域与标题 ============================== */
+
+.home-timeline {
+  position: relative;
+}
+
+.home-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(34px, 5vw, 58px);
+}
+
+.home-timeline__intro {
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.home-timeline__hint {
+  flex: none;
+  margin: 0 0 3px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--home-line);
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--home-text-faint);
+}
+
+/* ============================== 横向时间轴 ============================== */
+
+.home-timeline__track {
+  --home-timeline-gap: clamp(8px, 1.4vw, 20px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--home-timeline-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-timeline__item {
+  position: relative;
+  padding-top: 38px;
+}
+
+/* 菱形档案标记：默认是暗黄铜描边，激活时实心黄铜 */
+.home-timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 1px;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  background: var(--home-bg);
+  border: 1px solid var(--home-brass-dim);
+  transform: rotate(45deg);
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+/* 连接到下一个节点的细线：从本节点菱形中心画到下一节点菱形中心 */
+.home-timeline__item::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 5.5px;
+  z-index: 0;
+  width: calc(100% + var(--home-timeline-gap));
+  height: 1px;
+  background: var(--home-line);
+}
+
+.home-timeline__item:last-child::after {
+  display: none;
+}
+
+.home-timeline__item--active::before {
+  background: var(--home-brass);
+  border-color: var(--home-brass);
+  box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.16);
+}
+
+.home-timeline__node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 13px 14px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: rgba(232, 223, 206, 0.015);
+  border: 1px solid var(--home-line);
+  cursor: pointer;
+  transition: background 220ms ease, border-color 220ms ease;
+}
+
+.home-timeline__node:hover {
+  border-color: var(--home-line-strong);
+  background: rgba(232, 223, 206, 0.045);
+}
+
+.home-timeline__node:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+
+.home-timeline__item--active .home-timeline__node {
+  border-color: var(--home-brass-dim);
+  background: linear-gradient(180deg, rgba(176, 141, 87, 0.14), rgba(176, 141, 87, 0.05));
+  box-shadow: inset 0 1px 0 rgba(176, 141, 87, 0.35);
+}
+
+.home-timeline__years {
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  color: var(--home-text-faint);
+  transition: color 220ms ease;
+}
+
+.home-timeline__label {
+  font-family: var(--home-font-display);
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  color: var(--home-brass-dim);
+  transition: color 220ms ease;
+}
+
+.home-timeline__title {
+  font-family: var(--home-font-display);
+  font-size: clamp(13.5px, 1.15vw, 16.5px);
+  line-height: 1.5;
+  color: var(--home-text);
+  transition: color 220ms ease;
+}
+
+.home-timeline__question {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--home-text-faint);
+  transition: color 220ms ease;
+}
+
+.home-timeline__item--active .home-timeline__years {
+  color: var(--home-brass);
+}
+
+.home-timeline__item--active .home-timeline__label {
+  color: var(--home-brass);
+}
+
+.home-timeline__item--active .home-timeline__title {
+  color: var(--home-paper);
+}
+
+.home-timeline__item--active .home-timeline__question {
+  color: var(--home-text-dim);
+}
+
+/* 未展开时的一行提示 */
+.home-timeline__prompt {
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  padding-top: 18px;
+  border-top: 1px dashed var(--home-line);
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--home-text-faint);
+}
+
+/* ============================== 阶段档案卡 ============================== */
+
+.home-timeline-detail {
+  position: relative;
+  margin-top: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--home-line-strong);
+  background: linear-gradient(180deg, rgba(34, 30, 24, 0.96), rgba(27, 24, 19, 0.98));
+  animation: home-timeline-detail-in 320ms ease both;
+}
+
+/* 左上角的黄铜标条：像档案卡上的标签 */
+.home-timeline-detail::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 44px;
+  height: 2px;
+  background: var(--home-brass);
+}
+
+.home-timeline-detail--instant {
+  animation: none;
+}
+
+@keyframes home-timeline-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.home-timeline-detail__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px clamp(16px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--home-line);
+  background: rgba(20, 18, 15, 0.4);
+}
+
+.home-timeline-detail__file {
+  margin: 0;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--home-brass);
+}
+
+.home-timeline-detail__bar-sep {
+  margin-inline: 10px;
+  color: var(--home-text-faint);
+}
+
+.home-timeline-detail__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 2px;
+  background: none;
+  border: 0;
+  color: var(--home-text-dim);
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.home-timeline-detail__close:hover {
+  color: var(--home-paper);
+}
+
+.home-timeline-detail__close:focus-visible {
+  outline: 2px solid var(--home-brass);
+  outline-offset: 3px;
+}
+
+.home-timeline-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(22px, 3.4vw, 48px);
+  padding: clamp(18px, 2.6vw, 34px);
+}
+
+.home-timeline-detail__media {
+  min-width: 0;
+}
+
+.home-timeline-detail__figure {
+  margin: 0;
+}
+
+.home-timeline-detail__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.home-timeline-detail__caption {
+  overflow-wrap: anywhere;
+}
+
+.home-timeline-detail__body {
+  min-width: 0;
+}
+
+.home-timeline-detail__era {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-family: var(--home-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--home-text-dim);
+}
+
+.home-timeline-detail__label {
+  color: var(--home-brass);
+  letter-spacing: 0.3em;
+}
+
+.home-timeline-detail__title {
+  margin: 0 0 14px;
+  font-family: var(--home-font-display);
+  font-size: clamp(23px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--home-paper);
+}
+
+.home-timeline-detail__question {
+  margin: 0 0 18px;
+  padding-left: 16px;
+  border-left: 2px solid var(--home-brass);
+  font-family: var(--home-font-display);
+  font-size: clamp(17px, 1.7vw, 22px);
+  line-height: 1.5;
+  color: var(--home-paper);
+}
+
+.home-timeline-detail__summary {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--home-paper);
+}
+
+.home-timeline-detail__text {
+  max-width: 62ch;
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--home-text);
+}
+
+.home-timeline-detail__people {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-timeline-detail__people-label {
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--home-text-faint);
+}
+
+.home-timeline-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-timeline-person {
+  padding: 5px 11px;
+  border: 1px solid var(--home-line-strong);
+  background: rgba(232, 223, 206, 0.03);
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--home-text);
+}
+
+.home-timeline-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.home-timeline-detail__actions .home-btn:disabled {
+  cursor: not-allowed;
+  border-color: var(--home-line);
+  color: var(--home-text-faint);
+}
+
+.home-timeline-detail__action-hint {
+  font-family: var(--home-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--home-text-faint);
+}
+
+/* ============================== 移动端：纵向时间线 ============================== */
+
+@media (max-width: 899px) {
+  .home-timeline__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-timeline__hint {
+    margin: 0;
+  }
+
+  .home-timeline__track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .home-timeline__item {
+    padding-top: 0;
+    padding-left: 30px;
+  }
+
+  .home-timeline__item + .home-timeline__item {
+    margin-top: 10px;
+  }
+
+  /* 左侧竖线：从本节点菱形中心连到下一节点菱形中心（10px 为节点间距） */
+  .home-timeline__item::after {
+    top: 24.5px;
+    bottom: -34.5px;
+    left: 5px;
+    width: 1px;
+    height: auto;
+  }
+
+  .home-timeline__item::before {
+    top: 20px;
+  }
+
+  .home-timeline__node {
+    padding: 13px 15px 15px;
+  }
+
+  .home-timeline__title {
+    font-size: 16px;
+  }
+
+  .home-timeline__question {
+    font-size: 12px;
+  }
+
+  .home-timeline-detail__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-timeline-detail__figure img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-timeline__node {
+    gap: 6px;
+    padding: 12px 13px 14px;
+  }
+
+  .home-timeline-detail__bar {
+    align-items: flex-start;
+  }
+
+  .home-timeline-detail__actions .home-btn {
+    width: 100%;
+  }
+}
+
+/* 减少动态：动画/过渡由 home.css 的全局规则统一关闭，这里再确保档案卡不位移 */
+@media (prefers-reduced-motion: reduce) {
+  .home-timeline-detail {
+    animation: none;
+  }
+
+  .home-timeline__node,
+  .home-timeline__item::before,
+  .home-timeline__years,
+  .home-timeline__label,
+  .home-timeline__title,
+  .home-timeline__question {
+    transition: none;
+  }
+}
