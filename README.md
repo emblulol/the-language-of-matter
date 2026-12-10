@@ -1,7 +1,11 @@
 # 物质的语言 · The Language of Matter
 
+[![Deploy to GitHub Pages](https://github.com/emblulol/the-language-of-matter/actions/workflows/deploy.yml/badge.svg)](https://github.com/emblulol/the-language-of-matter/actions/workflows/deploy.yml)
+
 > 一部关于「人类如何学会理解物质」的非线性历史调查游戏。
 > **第一章 Demo：失踪的空气** —— 18 世纪，氧气、燃素与一场错误的解释。
+
+**🌐 在线试玩：<https://emblulol.github.io/the-language-of-matter/>**（无需安装，打开即玩；存档保存在你自己的浏览器里）
 
 - 类型：非线性调查 / 科学思想解密 / 历史叙事
 - 平台：PC（浏览器，离线可运行），推荐 1440×900 及以上
@@ -98,6 +102,28 @@ npm run preview    # http://127.0.0.1:4173
 | P2 第一章《失踪的空气》：舍勒 / 普利斯特里 / 拉瓦锡 / 燃素说 / 定量证据 | ✅ 已完成 |
 | P3 推理系统：观察与解释区分、多理论竞争、支持与反驳、未解决问题、理论修正历史 | ✅ 已实现主要部分（自动矛盾检测为后续） |
 | P4 扩展到炼金术、原子论、周期律、原子结构 | ⏳ 未开始（当前为单章节架构） |
+
+## 部署到 GitHub Pages
+
+本项目是纯静态网站，可直接免费托管在 GitHub Pages。仓库已内置工作流 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：推送到 `main` 后自动安装依赖 → 跑单元测试 → 构建 → 发布到 Pages。
+
+**当前线上地址：<https://emblulol.github.io/the-language-of-matter/>**（仓库：<https://github.com/emblulol/the-language-of-matter>）
+
+以后更新只需 `git push`，Pages 会自动重新部署。若要在自己的账号下另建站点：
+
+```bash
+# 1. 在 GitHub 新建一个空仓库（不要勾选初始化 README）
+# 2. 关联远端并推送
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
+```
+
+3. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；
+4. 等 Actions 完成，访问 `https://<你的用户名>.github.io/<仓库名>/`。
+
+构建使用相对路径（`vite.config.ts` 中 `base: './'`），因此部署在 `/<仓库名>/` 子路径下也能正确加载 CSS、字体与按需加载的 JS chunk；无需配置路由或服务端。
+
+> 已验证：线上 Pages 页面能完整走通「开场 → 读档案 → 提取证据 → 钉到调查墙 → 切索引/调查墙（懒加载 chunk）→ 刷新后存档仍在」，浏览器 console 无错误。
 
 ## 测试
 
