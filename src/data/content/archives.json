@@ -1,0 +1,147 @@
+[
+  {
+    "id": "scheele-fire-air-1777",
+    "title": "关于火与空气的化学论著（节选）",
+    "titleOriginal": "Chemische Abhandlung von der Luft und dem Feuer",
+    "year": 1777,
+    "yearLabel": "1777年（实验约作于1771–1772年）",
+    "authorId": "scheele",
+    "kind": "treatise",
+    "source": {
+      "citation": "Scheele, Chemische Abhandlung von der Luft und dem Feuer (Uppsala, 1777)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我把硝石与硫酸一同蒸馏，收集逸出的气体，发现蜡烛在该气体中燃烧得远比在普通空气中明亮。我又以多种方式制得同样的气体：加热氧化汞，或加热某些金属的煅灰。我称它为『火空气』，并相信它构成普通空气的一部分。\n\n然而，我使用的解释框架仍然是燃素说：我以为火空气之所以能支持燃烧，是因为它对燃素有特别的亲和力，能迅速吸收可燃物释放出的燃素。"
+    },
+    "context": "舍勒在1771—1772年间已经制得这种气体，但著作直到1777年才出版。他同时受制于燃素说的解释框架，因此没有把这种气体理解为一种独立的、在燃烧中与金属结合的成分。",
+    "summary": "舍勒以多种方法制得『火空气』，并把它放进燃素说的框架中解释。",
+    "place": "乌普萨拉",
+    "evidenceIds": [
+      "ev-scheele-prep-fire-air",
+      "ev-scheele-candle-bright",
+      "ev-scheele-fire-air-framework"
+    ],
+    "personIds": ["scheele"],
+    "experimentIds": ["exp-scheele-nitrate"],
+    "theoryIds": ["phlogiston", "dephlogisticated-air"],
+    "tags": ["火空气", "制备", "燃素说", "气体收集"]
+  },
+  {
+    "id": "priestley-1775",
+    "title": "对各类空气的实验与观察（第二卷，节选）",
+    "titleOriginal": "Experiments and Observations on Different Kinds of Air, Vol. II",
+    "year": 1775,
+    "yearLabel": "1774年8月实验，1775年出版",
+    "authorId": "priestley",
+    "kind": "treatise",
+    "source": {
+      "citation": "Priestley, Experiments and Observations on Different Kinds of Air, Vol. II (London, 1775)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "1774年8月1日，我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上。加热后，一种气体从汞灰中释出。我把蜡烛放入这种气体，它燃烧得异常明亮；把燃烧的木炭放进去，木炭也猛烈燃烧。\n\n我依据燃素说称之为『脱燃素空气』：既然它支持燃烧的能力如此之强，那一定是因为它已经除去了燃素，因而能贪婪地吸收可燃物放出的燃素。"
+    },
+    "context": "普利斯特里在1774年8月用聚光镜加热氧化汞，得到一种使蜡烛燃烧更亮的气体，这是氧气发现史上著名的实验。他终生坚持燃素说，把它称为脱燃素空气。同年10月他在巴黎与拉瓦锡会面并谈及这一实验。",
+    "summary": "普利斯特里以聚光镜加热氧化汞制得脱燃素空气，并用燃素说解释它。",
+    "place": "英国，威尔特郡",
+    "evidenceIds": [
+      "ev-priestley-mercury-oxide-heat",
+      "ev-priestley-candle-bright",
+      "ev-priestley-identify-by-burning",
+      "ev-priestley-dephlogisticated-claim"
+    ],
+    "personIds": ["priestley", "lavoisier"],
+    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "theoryIds": ["phlogiston", "dephlogisticated-air"],
+    "tags": ["脱燃素空气", "氧化汞", "聚光镜", "氧气发现"]
+  },
+  {
+    "id": "lavoisier-tin-1774",
+    "title": "关于金属煅烧的实验记录",
+    "year": 1774,
+    "yearLabel": "1774年11月",
+    "authorId": "lavoisier",
+    "kind": "lab_note",
+    "source": {
+      "citation": "Lavoisier, 实验记录与《关于金属煅烧的物理与化学研究》相关笔记（1774）",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据拉瓦锡笔记及论文意译",
+      "text": "我把已知质量的锡放入曲颈甑中，封闭后加热至金属表面形成煅灰。冷却后称量：密闭容器整体的质量没有变化；但打开容器时空气被吸入，说明部分空气已被消耗。金属煅灰的质量大于原来的金属，而减少的空气的质量与增加的质量大致相当。\n\n如果燃烧或煅烧时物质释放出燃素，那么质量为何反而增加？一个带有负质量的成分，是难以设想的。"
+    },
+    "context": "拉瓦锡把定量称量放在实验的核心位置。闭合容器总质量不变，说明增加的重量来自被吸收的空气而不是无中生有。这成为氧化理论最有力的证据之一。",
+    "summary": "拉瓦锡用密闭容器与天平表明：金属煅烧增重等于被吸收的空气之重。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-closed-mass",
+      "ev-lavoisier-calx-heavier",
+      "ev-lavoisier-phlogiston-difficulty"
+    ],
+    "personIds": ["lavoisier", "priestley"],
+    "experimentIds": ["exp-lavoisier-tin"],
+    "theoryIds": ["phlogiston", "oxygen-theory"],
+    "tags": ["定量", "质量守恒", "煅烧", "锡"]
+  },
+  {
+    "id": "stahl-phlogiston-1703",
+    "title": "贝歇尔学派标本（燃素说的系统表述）",
+    "titleOriginal": "Specimen Becherianum",
+    "year": 1703,
+    "yearLabel": "1703年",
+    "authorId": "stahl",
+    "kind": "treatise",
+    "source": {
+      "citation": "Stahl, Specimen Becherianum (1703)，燃素说的系统化表述",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据其论述意译",
+      "text": "一切可燃物中都含有一种共同的、可燃烧的成分，我称之为燃素。燃烧就是燃素从物体中逸出，与空气结合而消失。金属煅烧也是如此：金属失去燃素，变成煅灰；若把煅灰与木炭一同加热，燃素重新进入，金属便复原。\n\n这一说明能统一解释燃烧、煅烧、冶炼与呼吸等许多现象，因此是理解化学变化的可靠基础。"
+    },
+    "context": "燃素说是18世纪化学的主流框架，能统一解释大量现象。它的困难在于：金属煅烧后质量增加，而按该理论应当减少；此外密闭容器内空气体积的减少也难以说明。",
+    "summary": "施塔尔系统表述燃素说：燃烧是燃素逸出，煅烧是金属失去燃素。",
+    "place": "哈雷",
+    "evidenceIds": ["ev-stahl-combustible-principle", "ev-stahl-calx-metal-reverse"],
+    "personIds": ["stahl", "black"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"],
+    "tags": ["燃素", "煅灰", "冶炼", "理论"]
+  },
+  {
+    "id": "editor-phlogiston-primer",
+    "title": "编者说明：燃素说为什么曾经可信",
+    "year": null,
+    "yearLabel": "编者材料（无年代）",
+    "authorId": "editor",
+    "kind": "editorial",
+    "source": {
+      "citation": "游戏编者撰写的背景说明",
+      "license": "游戏原创",
+      "authenticity": "editorial"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者说明（游戏原创，非史料）",
+      "text": "读这些材料时请注意：燃素说并不是一种愚蠢的迷信。在18世纪，它能把燃烧、煅烧、金属冶炼、呼吸等多种现象放进同一个解释框架，还带有可操作的含义：煅灰加木炭能还原出金属，因为木炭富含燃素。\n\n它真正的问题出现在定量测量之后：如果燃烧是燃素离开物体，为什么金属煅烧后反而变重？这不是一个可以用修辞回避的问题。"
+    },
+    "context": "本条目是编者材料，用于提示玩家不要把历史理论简单地当作『错误』。请把它与史料本身区分开来。",
+    "summary": "燃素说有其解释吸引力；它的危机来自定量测量。",
+    "evidenceIds": ["ev-editor-theory-not-stupid"],
+    "personIds": ["stahl", "lavoisier"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"],
+    "tags": ["编者", "理论评价", "方法论"]
+  }
+]

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "ev-scheele-prep-fire-air",
+    "label": "硝石与硫酸制得『火空气』",
+    "statement": "把硝石与硫酸共同蒸馏可以收集到一种气体；加热氧化汞或某些金属煅灰也能得到同类气体。",
+    "kind": "preparation",
+    "archiveId": "scheele-fire-air-1777",
+    "quote": "我把硝石与硫酸一同蒸馏，收集逸出的气体……又以多种方式制得同样的气体：加热氧化汞，或加热某些金属的煅灰。",
+    "personIds": ["scheele"],
+    "experimentIds": ["exp-scheele-nitrate"],
+    "theoryIds": [],
+    "crossLinks": ["ev-priestley-mercury-oxide-heat"]
+  },
+  {
+    "id": "ev-scheele-candle-bright",
+    "label": "烛火在此气体中格外明亮",
+    "statement": "该气体中的蜡烛燃烧远比普通空气中明亮；木炭在其中也烧得更猛烈。",
+    "kind": "observation",
+    "archiveId": "scheele-fire-air-1777",
+    "quote": "蜡烛在该气体中燃烧得远比在普通空气中明亮。",
+    "personIds": ["scheele"],
+    "experimentIds": ["exp-scheele-nitrate"],
+    "theoryIds": [],
+    "crossLinks": ["ev-priestley-candle-bright"]
+  },
+  {
+    "id": "ev-scheele-fire-air-framework",
+    "label": "舍勒用燃素框架解释火空气",
+    "statement": "舍勒认为火空气之所以支持燃烧，是因为它对燃素具有特别的亲和力。",
+    "kind": "theory",
+    "archiveId": "scheele-fire-air-1777",
+    "quote": "我以为火空气之所以能支持燃烧，是因为它对燃素有特别的亲和力。",
+    "personIds": ["scheele"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"]
+  },
+  {
+    "id": "ev-priestley-mercury-oxide-heat",
+    "label": "聚光镜加热氧化汞放出气体",
+    "statement": "1774年8月1日，用凸透镜聚焦阳光加热红色氧化汞，可收集到一种气体。",
+    "kind": "preparation",
+    "archiveId": "priestley-1775",
+    "quote": "我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上。加热后，一种气体从汞灰中释出。",
+    "personIds": ["priestley"],
+    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "theoryIds": [],
+    "crossLinks": ["ev-scheele-prep-fire-air"]
+  },
+  {
+    "id": "ev-priestley-candle-bright",
+    "label": "该气体中蜡烛烧得更亮",
+    "statement": "放入该气体的蜡烛燃烧异常明亮，燃烧的木炭也猛烈燃烧。",
+    "kind": "observation",
+    "archiveId": "priestley-1775",
+    "quote": "我把蜡烛放入这种气体，它燃烧得异常明亮。",
+    "personIds": ["priestley"],
+    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "theoryIds": [],
+    "crossLinks": ["ev-scheele-candle-bright", "ev-priestley-dephlogisticated-claim"]
+  },
+  {
+    "id": "ev-priestley-identify-by-burning",
+    "label": "以燃烧表现判断它不是普通空气",
+    "statement": "通过与普通空气对比：蜡烛在此气体中烧得更旺，在普通空气中较快熄灭；据此判定它是一种与普通空气不同的气体。",
+    "kind": "identification",
+    "archiveId": "priestley-1775",
+    "quote": "我把蜡烛放入这种气体，它燃烧得异常明亮；同样的蜡烛在普通空气中则很快熄灭。",
+    "personIds": ["priestley"],
+    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "theoryIds": [],
+    "crossLinks": ["ev-priestley-candle-bright"]
+  },
+  {
+    "id": "ev-priestley-dephlogisticated-claim",
+    "label": "『脱燃素空气』：一个理论解释",
+    "statement": "普利斯特里认为这种气体对燃素有极强的吸收力，因此称之为脱燃素空气；这是解释，不是观察。",
+    "kind": "theory",
+    "archiveId": "priestley-1775",
+    "quote": "我依据燃素说称之为『脱燃素空气』。",
+    "personIds": ["priestley"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston", "dephlogisticated-air"]
+  },
+  {
+    "id": "ev-lavoisier-closed-mass",
+    "label": "密闭容器总质量不变",
+    "statement": "锡在密闭曲颈甑中煅烧后，容器整体质量不变；打开时空气被吸入，说明部分空气被消耗。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-tin-1774",
+    "quote": "密闭容器整体的质量没有变化；但打开容器时空气被吸入，说明部分空气已被消耗。",
+    "personIds": ["lavoisier"],
+    "experimentIds": ["exp-lavoisier-tin"],
+    "theoryIds": ["oxygen-theory"]
+  },
+  {
+    "id": "ev-lavoisier-calx-heavier",
+    "label": "金属煅灰比原金属更重",
+    "statement": "煅灰的质量大于原金属的质量，其增加量与被消耗空气的质量大致相当。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-tin-1774",
+    "quote": "金属煅灰的质量大于原来的金属，而减少的空气的质量与增加的质量大致相当。",
+    "personIds": ["lavoisier"],
+    "experimentIds": ["exp-lavoisier-tin"],
+    "theoryIds": ["oxygen-theory"]
+  },
+  {
+    "id": "ev-lavoisier-phlogiston-difficulty",
+    "label": "增重对燃素说构成困难",
+    "statement": "拉瓦锡指出：若煅烧是释放燃素，质量本应减少；增重要求燃素具有负质量。",
+    "kind": "theory",
+    "archiveId": "lavoisier-tin-1774",
+    "quote": "如果燃烧或煅烧时物质释放出燃素，那么质量为何反而增加？",
+    "personIds": ["lavoisier"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston", "oxygen-theory"],
+    "crossLinks": ["ev-lavoisier-calx-heavier"]
+  },
+  {
+    "id": "ev-stahl-combustible-principle",
+    "label": "燃素：一切可燃物共有的成分",
+    "statement": "燃烧是燃素从物体中逸出并与空气结合；煅烧是金属失去燃素。",
+    "kind": "theory",
+    "archiveId": "stahl-phlogiston-1703",
+    "quote": "一切可燃物中都含有一种共同的、可燃烧的成分，我称之为燃素。",
+    "personIds": ["stahl"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"]
+  },
+  {
+    "id": "ev-stahl-calx-metal-reverse",
+    "label": "煅灰加木炭可还原金属",
+    "statement": "煅灰与木炭共热可重新得到金属，因为木炭富含燃素——这是燃素说的一条可操作证据。",
+    "kind": "observation",
+    "archiveId": "stahl-phlogiston-1703",
+    "quote": "若把煅灰与木炭一同加热，燃素重新进入，金属便复原。",
+    "personIds": ["stahl"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"]
+  },
+  {
+    "id": "ev-editor-theory-not-stupid",
+    "label": "燃素说曾是有解释力的框架",
+    "statement": "燃素说曾统一解释燃烧、煅烧、冶炼与呼吸；把它简单视为迷信会妨碍理解历史。",
+    "kind": "community",
+    "archiveId": "editor-phlogiston-primer",
+    "quote": "燃素说并不是一种愚蠢的迷信。",
+    "personIds": ["stahl"],
+    "experimentIds": [],
+    "theoryIds": ["phlogiston"]
+  }
+]

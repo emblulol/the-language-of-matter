@@ -1,0 +1,72 @@
+[
+  {
+    "id": "scheele",
+    "name": "卡尔·威廉·舍勒",
+    "nameOriginal": "Carl Wilhelm Scheele",
+    "lifespan": "1742–1786",
+    "role": "瑞典药剂师、气体化学的先驱",
+    "bio": "在药房中以简陋的设备独立发现多种气体。他比普利斯特里更早制得支持燃烧的气体，却因出版迟缓与理论框架所限，未能据此改写燃烧学说。",
+    "monogram": "舍",
+    "color": "#7a5b3a"
+  },
+  {
+    "id": "priestley",
+    "name": "约瑟夫·普利斯特里",
+    "nameOriginal": "Joseph Priestley",
+    "lifespan": "1733–1804",
+    "role": "英国牧师、自然哲学家",
+    "bio": "以燃素说为框架研究各种『空气』，用聚光镜加热氧化汞制得一种使蜡烛燃烧更旺的气体，称之为『脱燃素空气』。他坚持燃素说直到晚年。",
+    "monogram": "普",
+    "color": "#4a6472"
+  },
+  {
+    "id": "lavoisier",
+    "name": "安托万·拉瓦锡",
+    "nameOriginal": "Antoine Lavoisier",
+    "lifespan": "1743–1794",
+    "role": "法国化学家、近代化学体系的建立者",
+    "bio": "以精密称量为方法核心，重新解释燃烧与煅烧，提出氧化学说、质量守恒与新的化学命名法。他并未首先发现那种气体，却改变了整个解释体系。",
+    "monogram": "拉",
+    "color": "#5b4a6b"
+  },
+  {
+    "id": "stahl",
+    "name": "格奥尔格·恩斯特·施塔尔",
+    "nameOriginal": "Georg Ernst Stahl",
+    "lifespan": "1659–1734",
+    "role": "德国化学家、燃素说的系统化者",
+    "bio": "在贝歇尔的工作基础上系统提出燃素说，用以解释燃烧、煅烧与金属冶炼。该理论在18世纪大部分时间里是化学的主流解释框架。",
+    "monogram": "施",
+    "color": "#6b5a3e"
+  },
+  {
+    "id": "black",
+    "name": "约瑟夫·布莱克",
+    "nameOriginal": "Joseph Black",
+    "lifespan": "1728–1799",
+    "role": "苏格兰化学家、定量气体研究的先行者",
+    "bio": "以天平研究『固定空气』，指出空气中有一种可被碱吸收的成分，并区分了气体参与反应时的质量变化。他的定量方法影响了后来的研究者。",
+    "monogram": "布",
+    "color": "#3f6b4f"
+  },
+  {
+    "id": "cavendish",
+    "name": "亨利·卡文迪许",
+    "nameOriginal": "Henry Cavendish",
+    "lifespan": "1731–1810",
+    "role": "英国自然哲学家",
+    "bio": "以极为精确的测量研究『可燃空气』（氢气）的密度与燃烧产物，证明燃烧后生成水，动摇了燃素说对水的解释。",
+    "monogram": "卡",
+    "color": "#4a6b6b"
+  },
+  {
+    "id": "guyton",
+    "name": "路易-贝尔纳·居东·德·莫尔沃",
+    "nameOriginal": "Louis-Bernard Guyton de Morveau",
+    "lifespan": "1737–1816",
+    "role": "法国化学家、化学命名改革的推动者",
+    "bio": "与拉瓦锡等人合作制定新的化学命名法，使物质名称与新的氧化理论体系一致，从而把理论写进了语言本身。",
+    "monogram": "居",
+    "color": "#6b4a4a"
+  }
+]

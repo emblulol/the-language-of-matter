@@ -1,0 +1,97 @@
+import type { CompletionReport } from '../../types';
+import { content } from '../../data';
+
+export type TabId = 'archive' | 'index' | 'board' | 'log';
+
+const TABS: { id: TabId; label: string; hint: string }[] = [
+  { id: 'archive', label: '档案室', hint: '阅读原始材料，从中提取证据' },
+  { id: 'index', label: '索引', hint: '时间线、人物、实验与理论' },
+  { id: 'board', label: '调查墙', hint: '摆放证据、建立连接、提出假设' },
+  { id: 'log', label: '思想日志', hint: '记录问题、假设与修正过程' },
+];
+
+export interface TopBarProps {
+  activeTab: TabId;
+  onTabChange: (tab: TabId) => void;
+  report: CompletionReport;
+  onOpenEnding: () => void;
+  onOpenHelp: () => void;
+  counts: {
+    readArchives: number;
+    boardItems: number;
+    hypotheses: number;
+    log: number;
+  };
+}
+
+export function TopBar({
+  activeTab,
+  onTabChange,
+  report,
+  onOpenEnding,
+  onOpenHelp,
+  counts,
+}: TopBarProps) {
+  const percent = Math.round((report.metCount / report.total) * 100);
+  const badgeFor = (id: TabId): string | undefined => {
+    if (id === 'archive') return `${counts.readArchives}/${content.archives.length}`;
+    if (id === 'board') return String(counts.boardItems);
+    if (id === 'log') return String(counts.log);
+    if (id === 'index') return String(content.people.length);
+    return undefined;
+  };
+
+  return (
+    <header className="topbar">
+      <div className="topbar__brand">
+        <div className="topbar__mark" aria-hidden="true">
+          物
+        </div>
+        <div className="topbar__titles">
+          <h1 className="topbar__title">物质的语言</h1>
+          <p className="topbar__chapter">{content.chapter.title}</p>
+        </div>
+      </div>
+
+      <nav className="topbar__tabs" role="tablist" aria-label="工作区">
+        <div className="tabs">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              className="tabs__tab"
+              aria-selected={activeTab === tab.id}
+              title={tab.hint}
+              onClick={() => onTabChange(tab.id)}
+            >
+              {tab.label}
+              {badgeFor(tab.id) && <span className="tabs__count">{badgeFor(tab.id)}</span>}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <div className="topbar__actions">
+        <button
+          type="button"
+          className="topbar__progress"
+          onClick={onOpenEnding}
+          title="查看你目前建立起来的认识网络"
+        >
+          <span className="topbar__progress-label">
+            认识网络 <strong>{report.metCount}</strong>/{report.total}
+          </span>
+          <span className="topbar__progress-bar" aria-hidden="true">
+            <span className="topbar__progress-fill" style={{ width: `${percent}%` }} />
+          </span>
+        </button>
+        <button type="button" className="btn btn--ghost btn--small" onClick={onOpenHelp}>
+          帮助
+        </button>
+      </div>
+    </header>
+  );
+}
+
+export default TopBar;

@@ -1,0 +1,199 @@
+/**
+ * 主题 token、重置与整体布局。
+ * 视觉方向：18—19 世纪档案室 —— 纸张、墨迹、铜版画、旧仪器。
+ * 所有颜色/间距都从这里取，组件不要硬编码新的主色。
+ */
+
+:root {
+  /* 纸张与墨 */
+  --paper: #efe3c8;
+  --paper-light: #f7f0de;
+  --paper-dark: #e2d2b0;
+  --paper-deep: #d6c39c;
+  --ink: #241c12;
+  --ink-2: #4a3f31;
+  --ink-3: #7b6d59;
+  --ink-4: #a2957f;
+
+  /* 强调色：氧化的铜 */
+  --accent: #8a5a2b;
+  --accent-strong: #6d441c;
+  --accent-soft: #c9a46a;
+
+  /* 关系语义色 */
+  --support: #3f6b4f;
+  --refute: #8c2f24;
+  --uncertain: #9b9488;
+  --report: #4a6472;
+  --infer: #7a5b8f;
+
+  /* 线条与阴影 */
+  --line: rgba(60, 45, 25, 0.22);
+  --line-strong: rgba(60, 45, 25, 0.4);
+  --shadow-sm: 0 1px 2px rgba(50, 35, 15, 0.18);
+  --shadow-md: 0 6px 18px rgba(50, 35, 15, 0.22);
+  --shadow-lg: 0 18px 48px rgba(40, 28, 12, 0.3);
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --font-serif: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'SimSun',
+    'Georgia', serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+
+  --topbar-height: 58px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: #b8a681;
+  background-image: radial-gradient(circle at 18% 12%, rgba(255, 250, 235, 0.55), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(90, 68, 38, 0.28), transparent 48%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 3px
+    );
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.7em;
+  line-height: 1.75;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(138, 90, 43, 0.28);
+}
+
+/* 纸面上的滚动条 */
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 68, 38, 0.45) transparent;
+}
+.scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(90, 68, 38, 0.32);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 应用骨架 ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.app__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 12px 12px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--paper);
+  border: 1px solid rgba(60, 45, 25, 0.35);
+}
+
+.app__panel {
+  height: 100%;
+  min-height: 0;
+}
+
+/* 一张纸 */
+.paper {
+  background-color: var(--paper-light);
+  background-image: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.85), transparent 55%),
+    radial-gradient(circle at 78% 82%, rgba(120, 92, 48, 0.12), transparent 60%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 12px 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 20px;
+  color: var(--ink-3);
+  text-align: center;
+  font-family: var(--font-serif);
+}

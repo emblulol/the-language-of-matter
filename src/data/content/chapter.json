@@ -1,0 +1,50 @@
+{
+  "id": "chapter-one",
+  "title": "第一章 · 失踪的空气",
+  "subtitle": "18世纪，氧气、燃素与一场错误的解释",
+  "premise": "18世纪的欧洲，科学家在研究的不是『氧气』，而是各种叫不出名字的『空气』。他们看见燃烧、煅烧与呼吸，却不知道其中发生了什么。若干年后，一种新的解释出现了。它并没有先从发现一种新物质开始——它从天平开始。",
+  "intro": "你是一名历史档案调查者。桌上没有答案，只有别人留下的记录、书信和实验笔记。\n\n游戏不会告诉你哪种解释是正确的。你需要自己整理证据、提出假设、发现矛盾，并在必要时推翻自己。\n\n记住：档案中的观察、历史人物的解释、后世的评价，是三层不同的东西。",
+  "questionClusters": [
+    {
+      "id": "q1-discovery",
+      "title": "问题一：这种气体是什么时候被发现的？",
+      "question": "谁先制得了这种气体？发现、制备、识别、发表，是同一种行为吗？",
+      "summary": "舍勒的实验更早，但普利斯特里更早公开发表实验结果；两人都没有把它理解为一种新的独立成分。",
+      "archiveIds": ["scheele-fire-air-1777", "priestley-1775"],
+      "entryEvidenceIds": ["ev-scheele-prep-fire-air", "ev-priestley-mercury-oxide-heat"]
+    },
+    {
+      "id": "q2-properties",
+      "title": "问题二：这种气体有什么特殊性质？",
+      "question": "它如何被制得？与普通空气有何不同？如何判断它是同一种气体？",
+      "summary": "多种制备途径（硝石与硫酸、加热氧化汞）、支持燃烧的观察、与普通空气的比较，是识别它的基础。",
+      "archiveIds": ["scheele-fire-air-1777", "priestley-1775"],
+      "entryEvidenceIds": ["ev-priestley-candle-bright", "ev-scheele-candle-bright"]
+    },
+    {
+      "id": "q3-combustion",
+      "title": "问题三：燃烧究竟是什么？",
+      "question": "为什么燃素说曾经那么有说服力？它又如何解释这些气体实验？",
+      "summary": "理解燃素说的解释结构与吸引力，而不是把它当作愚蠢的错误。",
+      "archiveIds": ["stahl-phlogiston-1703", "editor-phlogiston-primer"],
+      "entryEvidenceIds": ["ev-stahl-combustible-principle", "ev-editor-theory-not-stupid"]
+    },
+    {
+      "id": "q4-mass",
+      "title": "问题四：金属为什么会增加质量？",
+      "question": "煅烧后金属增重，质量从哪里来？天平如何改变了解释方式？",
+      "summary": "密闭容器与精密称量表明：增重来自被吸收的空气，而不是一种负质量的燃素。",
+      "archiveIds": ["lavoisier-tin-1774"],
+      "entryEvidenceIds": ["ev-lavoisier-calx-heavier", "ev-lavoisier-closed-mass"]
+    },
+    {
+      "id": "q5-revolution",
+      "title": "问题五：为什么拉瓦锡的理论能够改变化学？",
+      "question": "发现一种气体，为什么能改写整个解释体系？",
+      "summary": "氧化学说与质量守恒、新的命名法一起，重新组织了化学语言与实验方法。",
+      "archiveIds": ["lavoisier-tin-1774", "priestley-1775", "scheele-fire-air-1777"],
+      "entryEvidenceIds": ["ev-lavoisier-phlogiston-difficulty", "ev-priestley-dephlogisticated-claim"]
+    }
+  ],
+  "closingNote": "这一章不要求你复述谁在何时发现了什么。它要求你能够区分：谁做了什么实验、谁报告了什么现象、谁提出了什么解释，以及是什么证据使旧解释再也无法维持。"
+}

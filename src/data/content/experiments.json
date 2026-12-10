@@ -1,0 +1,51 @@
+[
+  {
+    "id": "exp-scheele-nitrate",
+    "title": "蒸馏硝石制备火空气",
+    "year": 1772,
+    "yearLabel": "约1771–1772年",
+    "personIds": ["scheele"],
+    "apparatus": "曲颈甑、玻璃瓶、蜡烛；药房可用的小型蒸馏装置",
+    "procedure": [
+      "把硝石（硝酸钾）与浓硫酸放入曲颈甑",
+      "加热，收集逸出的气体于瓶中",
+      "把燃烧的蜡烛放入收集到的气体中观察"
+    ],
+    "observations": ["收集到的气体使蜡烛燃烧异常明亮", "加热氧化汞也可得到类似的气体"],
+    "evidenceIds": ["ev-scheele-prep-fire-air", "ev-scheele-candle-bright", "ev-scheele-fire-air-framework"],
+    "archiveIds": ["scheele-fire-air-1777"]
+  },
+  {
+    "id": "exp-priestley-mercury-oxide",
+    "title": "聚光镜加热氧化汞",
+    "year": 1774,
+    "yearLabel": "1774年8月1日",
+    "personIds": ["priestley"],
+    "apparatus": "直径十二英寸的凸透镜、水银槽、玻璃集气瓶、红色氧化汞",
+    "procedure": [
+      "把少量红色氧化汞放在水银槽上方的玻璃容器中",
+      "用凸透镜聚焦阳光持续加热",
+      "收集释出的气体，再放入蜡烛与木炭观察"
+    ],
+    "observations": ["氧化汞受热放出气体", "蜡烛在该气体中燃烧得异常明亮", "木炭猛烈燃烧"],
+    "evidenceIds": ["ev-priestley-mercury-oxide-heat", "ev-priestley-candle-bright", "ev-priestley-dephlogisticated-claim"],
+    "archiveIds": ["priestley-1775"]
+  },
+  {
+    "id": "exp-lavoisier-tin",
+    "title": "密闭曲颈甑中煅烧锡",
+    "year": 1774,
+    "yearLabel": "1774年11月",
+    "personIds": ["lavoisier"],
+    "apparatus": "曲颈甑、密闭容器、精密天平、空气泵",
+    "procedure": [
+      "称量已知质量的锡",
+      "把锡封入曲颈甑，在密闭条件下加热至表面生成煅灰",
+      "冷却后称量整个容器",
+      "打开容器，观察空气是否被吸入"
+    ],
+    "observations": ["容器整体质量不变", "打开时空气被吸入", "煅灰比原金属更重", "减少的空气质量与增加的质量大致相当"],
+    "evidenceIds": ["ev-lavoisier-closed-mass", "ev-lavoisier-calx-heavier", "ev-lavoisier-phlogiston-difficulty"],
+    "archiveIds": ["lavoisier-tin-1774"]
+  }
+]

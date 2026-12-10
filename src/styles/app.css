@@ -1,0 +1,140 @@
+/* 应用外壳：顶栏、状态栏、面板容器 */
+
+.topbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--topbar-height);
+  padding: 0 14px;
+  background: linear-gradient(180deg, #f6efdd, #e7d8b8);
+  border-bottom: 1px solid rgba(60, 45, 25, 0.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  flex: 0 0 auto;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.topbar__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: #f6ecd6;
+  background: radial-gradient(circle at 35% 30%, #a9753c, #5e3a17);
+  border: 1px solid #4a2d10;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+.topbar__titles {
+  min-width: 0;
+}
+.topbar__title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.topbar__chapter {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar__tabs {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.topbar__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(255, 253, 244, 0.5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.topbar__progress:hover {
+  border-color: var(--accent-soft);
+  background: rgba(255, 253, 244, 0.85);
+}
+.topbar__progress-label strong {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--accent-strong);
+}
+.topbar__progress-bar {
+  display: block;
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(60, 45, 25, 0.18);
+  overflow: hidden;
+}
+.topbar__progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a9753c, #5e3a17);
+  transition: width 0.4s ease;
+}
+
+/* 底部状态栏 */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 16px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-3);
+  background: rgba(246, 239, 221, 0.75);
+  border-top: 1px solid rgba(60, 45, 25, 0.28);
+}
+.statusbar__save::before {
+  content: '● ';
+  color: var(--support);
+  font-size: 8px;
+  vertical-align: middle;
+}
+
+[role='tabpanel'][hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1180px) {
+  .topbar__chapter {
+    display: none;
+  }
+  .topbar__progress-bar {
+    display: none;
+  }
+}

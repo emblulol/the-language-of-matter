@@ -1,0 +1,82 @@
+[
+  {
+    "id": "phlogiston",
+    "name": "燃素说",
+    "yearLabel": "约1700–1790年",
+    "proponents": ["施塔尔", "舍勒", "普利斯特里"],
+    "claims": [
+      "一切可燃物中都含有一种共同的成分——燃素",
+      "燃烧是燃素从物体中逸出",
+      "煅烧是金属失去燃素变成煅灰",
+      "煅灰与富含燃素的木炭共热可还原出金属"
+    ],
+    "explains": [
+      "为什么燃烧后物质变得『不再可燃』",
+      "为什么煅灰加木炭可以还原出金属",
+      "为什么呼吸与燃烧有相似之处"
+    ],
+    "difficulties": [
+      "金属煅烧后质量增加，而燃素逸出本应使质量减少",
+      "密闭容器内空气体积减少，但燃素逸出无法解释空气被消耗",
+      "需要假定燃素具有负质量或与其它成分结合",
+      "定量测量显示增重与被吸收的空气质量相当"
+    ],
+    "evidenceIds": [
+      "ev-stahl-combustible-principle",
+      "ev-stahl-calx-metal-reverse",
+      "ev-editor-theory-not-stupid",
+      "ev-lavoisier-phlogiston-difficulty"
+    ],
+    "personIds": ["stahl", "scheele", "priestley"],
+    "status": "historical"
+  },
+  {
+    "id": "dephlogisticated-air",
+    "name": "脱燃素空气",
+    "yearLabel": "1774–1780年",
+    "proponents": ["普利斯特里", "舍勒（火空气）"],
+    "claims": [
+      "存在一种已经除去燃素的『空气』",
+      "它对燃素有极强的吸收力，因此使燃烧格外猛烈"
+    ],
+    "explains": [
+      "为什么该气体中的蜡烛燃烧更明亮",
+      "为什么金属煅烧后质量增加（该气体被金属吸收）"
+    ],
+    "difficulties": [
+      "仍然沿用燃素说框架，无法说明增重来自何处",
+      "把同一种气体解释为『缺少燃素』，而拉瓦锡解释为独立成分"
+    ],
+    "evidenceIds": ["ev-priestley-dephlogisticated-claim", "ev-scheele-fire-air-framework"],
+    "personIds": ["priestley", "scheele"],
+    "status": "historical"
+  },
+  {
+    "id": "oxygen-theory",
+    "name": "氧化学说",
+    "yearLabel": "1777–1789年",
+    "proponents": ["拉瓦锡", "居东·德·莫尔沃"],
+    "claims": [
+      "燃烧是物质与空气中某种成分的结合，而不是燃素的逸出",
+      "该成分被命名为氧",
+      "参与反应的所有物质质量守恒",
+      "空气不是单一物质"
+    ],
+    "explains": [
+      "金属煅烧后质量增加",
+      "密闭容器中空气体积减少",
+      "为什么呼吸与燃烧消耗同样的空气成分"
+    ],
+    "difficulties": [
+      "『氧』与『热质』的区分需要更多实验",
+      "普利斯特里等燃素说支持者长期拒绝接受"
+    ],
+    "evidenceIds": [
+      "ev-lavoisier-closed-mass",
+      "ev-lavoisier-calx-heavier",
+      "ev-lavoisier-phlogiston-difficulty"
+    ],
+    "personIds": ["lavoisier", "guyton"],
+    "status": "modern"
+  }
+]
