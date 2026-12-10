@@ -1,10 +1,7 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import TopBar, { type TabId } from './components/shell/TopBar';
 import HelpDialog from './components/shell/HelpDialog';
-import ArchiveRoom from './components/archive/ArchiveRoom';
-import IndexHub from './components/indices/IndexHub';
-import InvestigationBoard from './components/board/InvestigationBoard';
-import ThoughtLog from './components/log/ThoughtLog';
+import ErrorBoundary from './components/shell/ErrorBoundary';
 import Onboarding from './components/onboarding/Onboarding';
 import EndingPanel from './components/ending/EndingPanel';
 import { useGameStore } from './store/gameStore';
@@ -12,10 +9,30 @@ import { computeCompletion } from './lib/completion';
 import { content } from './data';
 import './styles/app.css';
 
+// 各工作区按需加载：档案室先来，调查墙（React Flow 体积较大）等切到页签时再下载。
+// 离线运行时这些 chunk 都是本地文件，不产生网络请求。
+const ArchiveRoom = lazy(() => import('./components/archive/ArchiveRoom'));
+const IndexHub = lazy(() => import('./components/indices/IndexHub'));
+const InvestigationBoard = lazy(() => import('./components/board/InvestigationBoard'));
+const ThoughtLog = lazy(() => import('./components/log/ThoughtLog'));
+
+const loading = (
+  <div className="empty-state">
+    <span className="small">正在展开卷宗…</span>
+  </div>
+);
+
 export function App() {
   const [tab, setTab] = useState<TabId>('archive');
+  // 首次访问才挂载面板：调查墙（React Flow）必须在可见状态下初始化，之后保留挂载以保住视口。
+  const [visited, setVisited] = useState<Set<TabId>>(() => new Set<TabId>(['archive']));
   const [helpOpen, setHelpOpen] = useState(false);
   const [endingOpen, setEndingOpen] = useState(false);
+
+  const changeTab = (next: TabId) => {
+    setVisited((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
+    setTab(next);
+  };
 
   const readArchiveIds = useGameStore((s) => s.readArchiveIds);
   const items = useGameStore((s) => s.items);
@@ -42,7 +59,7 @@ export function App() {
     <div className="app">
       <TopBar
         activeTab={tab}
-        onTabChange={setTab}
+        onTabChange={changeTab}
         report={report}
         onOpenEnding={() => setEndingOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
@@ -50,18 +67,42 @@ export function App() {
       />
 
       <main className="app__body">
-        <div className="app__panel" role="tabpanel" hidden={tab !== 'archive'}>
-          <ArchiveRoom />
-        </div>
-        <div className="app__panel" role="tabpanel" hidden={tab !== 'index'}>
-          <IndexHub />
-        </div>
-        <div className="app__panel" role="tabpanel" hidden={tab !== 'board'}>
-          <InvestigationBoard />
-        </div>
-        <div className="app__panel" role="tabpanel" hidden={tab !== 'log'}>
-          <ThoughtLog />
-        </div>
+        {visited.has('archive') && (
+          <div className="app__panel" role="tabpanel" hidden={tab !== 'archive'}>
+            <ErrorBoundary>
+              <Suspense fallback={loading}>
+                <ArchiveRoom />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        )}
+        {visited.has('index') && (
+          <div className="app__panel" role="tabpanel" hidden={tab !== 'index'}>
+            <ErrorBoundary>
+              <Suspense fallback={loading}>
+                <IndexHub />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        )}
+        {visited.has('board') && (
+          <div className="app__panel" role="tabpanel" hidden={tab !== 'board'}>
+            <ErrorBoundary>
+              <Suspense fallback={loading}>
+                <InvestigationBoard />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        )}
+        {visited.has('log') && (
+          <div className="app__panel" role="tabpanel" hidden={tab !== 'log'}>
+            <ErrorBoundary>
+              <Suspense fallback={loading}>
+                <ThoughtLog />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        )}
       </main>
 
       <footer className="statusbar">

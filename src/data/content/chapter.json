@@ -9,41 +9,114 @@
       "id": "q1-discovery",
       "title": "问题一：这种气体是什么时候被发现的？",
       "question": "谁先制得了这种气体？发现、制备、识别、发表，是同一种行为吗？",
-      "summary": "舍勒的实验更早，但普利斯特里更早公开发表实验结果；两人都没有把它理解为一种新的独立成分。",
-      "archiveIds": ["scheele-fire-air-1777", "priestley-1775"],
-      "entryEvidenceIds": ["ev-scheele-prep-fire-air", "ev-priestley-mercury-oxide-heat"]
+      "summary": "舍勒的实验更早，但普利斯特里更早公开出版实验结果；两人都没有把它理解为一种新的独立成分。拉瓦锡没有最先制得它，却最先把它解释为独立成分，并抢先声明优先权。",
+      "archiveIds": [
+        "scheele-fire-air-1777",
+        "priestley-1775",
+        "priestley-letter-lavoisier-1774",
+        "lavoisier-sealed-note-1772",
+        "lavoisier-easter-memoir-1775",
+        "modern-priority-oxygen"
+      ],
+      "entryEvidenceIds": [
+        "ev-scheele-prep-fire-air",
+        "ev-priestley-mercury-oxide-heat",
+        "ev-priestley-letter-priority-claim",
+        "ev-lavoisier-easter-priority",
+        "ev-modern-discovery-definition"
+      ]
     },
     {
       "id": "q2-properties",
       "title": "问题二：这种气体有什么特殊性质？",
-      "question": "它如何被制得？与普通空气有何不同？如何判断它是同一种气体？",
-      "summary": "多种制备途径（硝石与硫酸、加热氧化汞）、支持燃烧的观察、与普通空气的比较，是识别它的基础。",
-      "archiveIds": ["scheele-fire-air-1777", "priestley-1775"],
-      "entryEvidenceIds": ["ev-priestley-candle-bright", "ev-scheele-candle-bright"]
+      "question": "它如何被制得？与普通空气有何不同？如何判断它是同一种气体？它是否也参与呼吸与植物的活动？",
+      "summary": "多种制备途径（硝石与硫酸、加热氧化汞）、支持燃烧与呼吸的观察、与普通空气的比较，以及亚硝空气检验法，构成了识别这种气体的基础。",
+      "archiveIds": [
+        "scheele-fire-air-1777",
+        "priestley-1775",
+        "priestley-1774-vol1",
+        "instrument-burning-lens",
+        "instrument-pneumatic-trough",
+        "substance-red-mercuric-oxide",
+        "substance-dephlogisticated-air",
+        "substance-fixed-air",
+        "substance-inflammable-air",
+        "ingenhousz-1779",
+        "black-1756",
+        "cavendish-factitious-air-1766"
+      ],
+      "entryEvidenceIds": [
+        "ev-priestley-candle-bright",
+        "ev-scheele-candle-bright",
+        "ev-priestley-nitrous-air-test",
+        "ev-trough-mercury-collect",
+        "ev-priestley-mouse-respiration"
+      ]
     },
     {
       "id": "q3-combustion",
       "title": "问题三：燃烧究竟是什么？",
-      "question": "为什么燃素说曾经那么有说服力？它又如何解释这些气体实验？",
-      "summary": "理解燃素说的解释结构与吸引力，而不是把它当作愚蠢的错误。",
-      "archiveIds": ["stahl-phlogiston-1703", "editor-phlogiston-primer"],
-      "entryEvidenceIds": ["ev-stahl-combustible-principle", "ev-editor-theory-not-stupid"]
+      "question": "为什么燃素说曾经那么有说服力？它又如何解释这些气体实验？什么实验最终使它难以维持？",
+      "summary": "理解燃素说的解释结构与吸引力，而不是把它当作愚蠢的错误；水由两种气体合成、以及金属煅烧增重，是它最难消化的两个结果。",
+      "archiveIds": [
+        "stahl-phlogiston-1703",
+        "editor-phlogiston-primer",
+        "becher-terra-pinguis-1669",
+        "macquer-dictionnaire-1766",
+        "lavoisier-reflections-phlogiston-1783",
+        "cavendish-air-experiments-1784",
+        "kirwan-essay-phlogiston-1787",
+        "editor-fact-vs-interpretation"
+      ],
+      "entryEvidenceIds": [
+        "ev-stahl-combustible-principle",
+        "ev-macquer-phlogiston-orthodox",
+        "ev-lavoisier-reflection-phlogiston",
+        "ev-editor-theory-not-stupid"
+      ]
     },
     {
       "id": "q4-mass",
       "title": "问题四：金属为什么会增加质量？",
       "question": "煅烧后金属增重，质量从哪里来？天平如何改变了解释方式？",
-      "summary": "密闭容器与精密称量表明：增重来自被吸收的空气，而不是一种负质量的燃素。",
-      "archiveIds": ["lavoisier-tin-1774"],
-      "entryEvidenceIds": ["ev-lavoisier-calx-heavier", "ev-lavoisier-closed-mass"]
+      "summary": "密闭容器与精密称量表明：增重来自被吸收的空气，而不是一种负质量的燃素。布莱克对固定空气的称量已经显示了同样的方法力量。",
+      "archiveIds": [
+        "lavoisier-tin-1774",
+        "black-1756",
+        "lavoisier-sealed-note-1772",
+        "lavoisier-mercury-12day",
+        "lavoisier-laplace-heat-1783",
+        "lavoisier-traite-1789"
+      ],
+      "entryEvidenceIds": [
+        "ev-lavoisier-calx-heavier",
+        "ev-lavoisier-closed-mass",
+        "ev-black-fixed-air-weight",
+        "ev-lavoisier-12day-air-loss"
+      ]
     },
     {
       "id": "q5-revolution",
       "title": "问题五：为什么拉瓦锡的理论能够改变化学？",
-      "question": "发现一种气体，为什么能改写整个解释体系？",
-      "summary": "氧化学说与质量守恒、新的命名法一起，重新组织了化学语言与实验方法。",
-      "archiveIds": ["lavoisier-tin-1774", "priestley-1775", "scheele-fire-air-1777"],
-      "entryEvidenceIds": ["ev-lavoisier-phlogiston-difficulty", "ev-priestley-dephlogisticated-claim"]
+      "question": "发现一种气体，为什么能改写整个解释体系？命名、教科书与科学共同体在其中起了什么作用？",
+      "summary": "氧化学说与质量守恒、新的命名法一起，重新组织了化学语言与实验方法；但它的接受过程充满争论，教科书、译注与论战都是变革的一部分。",
+      "archiveIds": [
+        "priestley-1775",
+        "lavoisier-easter-memoir-1775",
+        "lavoisier-reflections-phlogiston-1783",
+        "lavoisier-traite-1789",
+        "guyton-nomenclature-1782",
+        "nomenclature-1787",
+        "kirwan-essay-phlogiston-1787",
+        "modern-priority-oxygen",
+        "editor-fact-vs-interpretation"
+      ],
+      "entryEvidenceIds": [
+        "ev-lavoisier-phlogiston-difficulty",
+        "ev-nomenclature-principles",
+        "ev-kirwan-naming-objection",
+        "ev-lavoisier-conservation-mass"
+      ]
     }
   ],
   "closingNote": "这一章不要求你复述谁在何时发现了什么。它要求你能够区分：谁做了什么实验、谁报告了什么现象、谁提出了什么解释，以及是什么证据使旧解释再也无法维持。"

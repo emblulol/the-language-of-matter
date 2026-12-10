@@ -3,12 +3,19 @@
     "id": "phlogiston",
     "name": "燃素说",
     "yearLabel": "约1700–1790年",
-    "proponents": ["施塔尔", "舍勒", "普利斯特里"],
+    "proponents": [
+      "施塔尔",
+      "贝歇尔（油性土）",
+      "麦凯",
+      "舍勒",
+      "普利斯特里"
+    ],
     "claims": [
       "一切可燃物中都含有一种共同的成分——燃素",
       "燃烧是燃素从物体中逸出",
       "煅烧是金属失去燃素变成煅灰",
-      "煅灰与富含燃素的木炭共热可还原出金属"
+      "煅灰与富含燃素的木炭共热可还原出金属",
+      "燃素本身不可见、不可称，只能由燃烧现象推断"
     ],
     "explains": [
       "为什么燃烧后物质变得『不再可燃』",
@@ -24,20 +31,44 @@
     "evidenceIds": [
       "ev-stahl-combustible-principle",
       "ev-stahl-calx-metal-reverse",
+      "ev-macquer-phlogiston-orthodox",
+      "ev-scheele-fire-air-framework",
+      "ev-priestley-dephlogisticated-claim",
+      "ev-cavendish-phlogiston-identification",
+      "ev-kirwan-defense",
       "ev-editor-theory-not-stupid",
-      "ev-lavoisier-phlogiston-difficulty"
+      "ev-lavoisier-phlogiston-difficulty",
+      "ev-cavendish-water-phlogiston-explain",
+      "ev-editor-phlogiston-crisis",
+      "ev-macquer-chemistry-teaching",
+      "ev-lavoisier-reflection-phlogiston",
+      "ev-dephlog-air-name",
+      "ev-editor-fact-vs-interpretation",
+      "ev-editor-ask-why-persist"
     ],
-    "personIds": ["stahl", "scheele", "priestley"],
+    "personIds": [
+      "stahl",
+      "becher",
+      "macquer",
+      "scheele",
+      "priestley",
+      "cavendish",
+      "kirwan"
+    ],
     "status": "historical"
   },
   {
     "id": "dephlogisticated-air",
     "name": "脱燃素空气",
     "yearLabel": "1774–1780年",
-    "proponents": ["普利斯特里", "舍勒（火空气）"],
+    "proponents": [
+      "普利斯特里",
+      "舍勒（火空气）"
+    ],
     "claims": [
       "存在一种已经除去燃素的『空气』",
-      "它对燃素有极强的吸收力，因此使燃烧格外猛烈"
+      "它对燃素有极强的吸收力，因此使燃烧格外猛烈",
+      "空气支持燃烧与呼吸的能力取决于其中所含燃素的多少"
     ],
     "explains": [
       "为什么该气体中的蜡烛燃烧更明亮",
@@ -45,38 +76,284 @@
     ],
     "difficulties": [
       "仍然沿用燃素说框架，无法说明增重来自何处",
-      "把同一种气体解释为『缺少燃素』，而拉瓦锡解释为独立成分"
+      "把同一种气体解释为『缺少燃素』，而拉瓦锡解释为独立成分",
+      "若该气体缺少燃素，则燃烧后燃素应进入它，却无法将其分离"
     ],
-    "evidenceIds": ["ev-priestley-dephlogisticated-claim", "ev-scheele-fire-air-framework"],
-    "personIds": ["priestley", "scheele"],
+    "evidenceIds": [
+      "ev-priestley-dephlogisticated-claim",
+      "ev-dephlog-air-name",
+      "ev-cavendish-water-phlogiston-explain",
+      "ev-priestley-letter-told-lavoisier",
+      "ev-dephlog-air-identify",
+      "ev-ingenhousz-light-plant"
+    ],
+    "personIds": [
+      "priestley",
+      "scheele"
+    ],
     "status": "historical"
   },
   {
     "id": "oxygen-theory",
     "name": "氧化学说",
     "yearLabel": "1777–1789年",
-    "proponents": ["拉瓦锡", "居东·德·莫尔沃"],
+    "proponents": [
+      "拉瓦锡",
+      "居东·德·莫尔沃",
+      "拉普拉斯"
+    ],
     "claims": [
       "燃烧是物质与空气中某种成分的结合，而不是燃素的逸出",
       "该成分被命名为氧",
       "参与反应的所有物质质量守恒",
-      "空气不是单一物质"
+      "空气不是单一物质，至少由支持燃烧与不支持燃烧的两部分组成",
+      "呼吸是缓慢的氧化过程"
     ],
     "explains": [
       "金属煅烧后质量增加",
       "密闭容器中空气体积减少",
+      "水由两种气体合成而不是元素",
       "为什么呼吸与燃烧消耗同样的空气成分"
     ],
     "difficulties": [
       "『氧』与『热质』的区分需要更多实验",
-      "普利斯特里等燃素说支持者长期拒绝接受"
+      "普利斯特里等燃素说支持者长期拒绝接受",
+      "命名中把氧当作『成酸元素』，这一说法后来被证明不准确"
     ],
     "evidenceIds": [
       "ev-lavoisier-closed-mass",
       "ev-lavoisier-calx-heavier",
-      "ev-lavoisier-phlogiston-difficulty"
+      "ev-lavoisier-phlogiston-difficulty",
+      "ev-lavoisier-easter-principle",
+      "ev-lavoisier-12day-two-parts",
+      "ev-lavoisier-conservation-mass",
+      "ev-lavoisier-element-list",
+      "ev-lavoisier-reflection-phlogiston",
+      "ev-nomenclature-principles",
+      "ev-laplace-respiration-combustion",
+      "ev-lavoisier-sealed-weight",
+      "ev-lavoisier-easter-priority",
+      "ev-lavoisier-12day-air-loss",
+      "ev-editor-fact-vs-interpretation"
     ],
-    "personIds": ["lavoisier", "guyton"],
+    "personIds": [
+      "lavoisier",
+      "guyton",
+      "laplace",
+      "berthollet",
+      "fourcroy"
+    ],
+    "status": "modern"
+  },
+  {
+    "id": "caloric",
+    "name": "热质说",
+    "yearLabel": "约1780–1820年",
+    "proponents": [
+      "拉瓦锡",
+      "拉普拉斯"
+    ],
+    "claims": [
+      "热是一种极细微、无重量的流体，称为热质",
+      "热质守恒，可以从一个物体流入另一个物体",
+      "燃烧与呼吸都会释放热质",
+      "物质的状态变化取决于所含热质的多少"
+    ],
+    "explains": [
+      "为什么燃烧与呼吸都使周围变热",
+      "为什么冰融化、水沸腾需要吸收热",
+      "为什么不同物质升高同样温度所需的热量不同"
+    ],
+    "difficulties": [
+      "热质始终无法被单独分离或称量",
+      "摩擦生热似乎不消耗任何物质，难以用热质守恒解释",
+      "后来被热之唯动说取代"
+    ],
+    "evidenceIds": [
+      "ev-laplace-ice-calorimeter",
+      "ev-laplace-respiration-combustion"
+    ],
+    "personIds": [
+      "lavoisier",
+      "laplace"
+    ],
+    "status": "historical"
+  },
+  {
+    "id": "fixed-air",
+    "name": "固定空气",
+    "yearLabel": "1750年代–1770年代",
+    "proponents": [
+      "布莱克"
+    ],
+    "claims": [
+      "固定空气是一种可被物体固定、又可被驱出的弹性流体",
+      "它由酸作用于碱性物质或加热石灰石放出",
+      "它不能支持燃烧与呼吸",
+      "它可被石灰水或碱液吸收，使石灰水变浑浊"
+    ],
+    "explains": [
+      "石灰水变浑浊",
+      "镁白加热后失重",
+      "煅烧石灰石质量减少",
+      "碱性物质吸收气体后质量增加"
+    ],
+    "difficulties": [
+      "固定空气与普通空气的关系长期不清",
+      "它后来被确认为一种独立气体（二氧化碳）",
+      "燃素说难以说明它参与反应时的质量变化"
+    ],
+    "evidenceIds": [
+      "ev-black-fixed-air-release",
+      "ev-black-fixed-air-weight",
+      "ev-black-limewater-milky",
+      "ev-fixed-air-from-chalk",
+      "ev-fixed-air-identify",
+      "ev-black-fixed-air-extinguishes"
+    ],
+    "personIds": [
+      "black"
+    ],
+    "status": "historical"
+  },
+  {
+    "id": "inflammable-air",
+    "name": "可燃空气",
+    "yearLabel": "1760年代–1780年代",
+    "proponents": [
+      "卡文迪许"
+    ],
+    "claims": [
+      "金属与酸作用放出一种可燃的弹性流体",
+      "它极轻，燃烧时几乎不留下残余",
+      "有人认为它就是燃素，或燃素与水的结合"
+    ],
+    "explains": [
+      "金属溶于酸时的冒泡",
+      "火焰的轻盈与上升",
+      "可燃空气燃烧后可以还原金属煅灰"
+    ],
+    "difficulties": [
+      "燃烧后生成水，与『燃素逸出』的预期不符",
+      "它的重量极轻，难以与可称量的物质对应",
+      "后来被确认为氢，一种独立元素"
+    ],
+    "evidenceIds": [
+      "ev-cavendish-metal-acid-gas",
+      "ev-cavendish-inflammable-density",
+      "ev-inflammable-air-prep",
+      "ev-inflammable-air-light",
+      "ev-cavendish-water-proportion",
+      "ev-cavendish-phlogiston-identification"
+    ],
+    "personIds": [
+      "cavendish"
+    ],
+    "status": "historical"
+  },
+  {
+    "id": "terra-pinguis",
+    "name": "油性土（燃素前身）",
+    "yearLabel": "1660年代",
+    "proponents": [
+      "贝歇尔"
+    ],
+    "claims": [
+      "可燃物含有一种油性的土",
+      "燃烧时油性土逸出，剩下灰烬",
+      "金属煅烧时失去油性土，煅灰与木炭共热可重新获得它而还原"
+    ],
+    "explains": [
+      "燃烧后物质不再可燃",
+      "金属煅灰可被木炭还原"
+    ],
+    "difficulties": [
+      "油性土无法被分离出来",
+      "金属煅烧后增重与『失去成分』矛盾"
+    ],
+    "evidenceIds": [
+      "ev-becher-terra-pinguis",
+      "ev-becher-calcination-loss"
+    ],
+    "personIds": [
+      "becher",
+      "stahl"
+    ],
+    "status": "historical"
+  },
+  {
+    "id": "conservation-of-mass",
+    "name": "质量守恒",
+    "yearLabel": "1789年",
+    "proponents": [
+      "拉瓦锡",
+      "布莱克（定量方法）"
+    ],
+    "claims": [
+      "化学反应前后物质总量不变",
+      "封闭系统中质量恒定的称量是判断反应的关键",
+      "气体也是物质，必须计入质量"
+    ],
+    "explains": [
+      "密闭容器中总质量不变",
+      "金属煅烧增重等于吸收气体的质量",
+      "燃烧与呼吸中的质量变化可以核算"
+    ],
+    "difficulties": [
+      "需要密闭容器与足够精密的天平",
+      "气体的体积与质量换算仍受温度、压强影响"
+    ],
+    "evidenceIds": [
+      "ev-lavoisier-closed-mass",
+      "ev-lavoisier-calx-heavier",
+      "ev-lavoisier-conservation-mass",
+      "ev-black-fixed-air-weight"
+    ],
+    "personIds": [
+      "lavoisier",
+      "black"
+    ],
+    "status": "modern"
+  },
+  {
+    "id": "chemical-nomenclature",
+    "name": "化学命名法",
+    "yearLabel": "1782–1787年",
+    "proponents": [
+      "居东·德·莫尔沃",
+      "拉瓦锡",
+      "贝托莱",
+      "富克鲁瓦"
+    ],
+    "claims": [
+      "名称应当表达物质的组成",
+      "简单物质与化合物应有系统的命名规则",
+      "采用一套名称，就是接受与之对应的理论"
+    ],
+    "explains": [
+      "为什么旧名称（如『燃素化的空气』）随理论一起被替换",
+      "为什么化学教材可以被系统学习"
+    ],
+    "difficulties": [
+      "名称中固化了理论，例如『氧』意为成酸元素，后来被证明不准确",
+      "旧派化学家抵制新名称，认为它掩盖了理论假设",
+      "新名称并未立刻被所有化学家接受"
+    ],
+    "evidenceIds": [
+      "ev-guyton-naming-rules",
+      "ev-nomenclature-principles",
+      "ev-nomenclature-adoption",
+      "ev-guyton-naming-opposition",
+      "ev-kirwan-naming-objection",
+      "ev-lavoisier-traite-naming"
+    ],
+    "personIds": [
+      "guyton",
+      "lavoisier",
+      "berthollet",
+      "fourcroy",
+      "kirwan"
+    ],
     "status": "modern"
   }
 ]

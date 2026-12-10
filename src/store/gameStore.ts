@@ -21,9 +21,6 @@ import { newId } from '../lib/id';
 
 export const SAVE_KEY = 'the-language-of-matter/save-v1';
 
-const HYPOTHESIS_OFFSET_X = 520;
-const HYPOTHESIS_OFFSET_Y = 60;
-
 export interface GameData {
   /** 已读档案 */
   readArchiveIds: string[];
@@ -103,25 +100,59 @@ function touch(state: GameData): Partial<GameData> {
   return { updatedAt: now(), startedAt: state.startedAt ?? now() };
 }
 
-/** 在调查墙上找一个不重叠的位置 */
+/**
+ * 在调查墙上找一个不重叠的位置。
+ *
+ * 布局约定（画布坐标）：
+ * - 证据：左侧网格，3 列 × 300px，行距 270px（保证 1440 宽下卡片可读）
+ * - 假设：证据网格下方，两列
+ * - 笔记 / 档案：依次排在更下方
+ */
 export function nextFreePosition(
   items: Record<string, BoardItem>,
   kind: BoardItemKind,
 ): { x: number; y: number } {
-  const count = Object.values(items).filter((i) => i.kind === kind).length;
-  if (kind === 'hypothesis') {
+  const all = Object.values(items);
+  const ofKind = (k: BoardItemKind) => all.filter((i) => i.kind === k);
+  const maxY = (list: BoardItem[], fallback: number) =>
+    list.length === 0 ? fallback : Math.max(...list.map((i) => i.position.y));
+
+  const evidence = ofKind('evidence');
+  const hypotheses = ofKind('hypothesis');
+  const notes = ofKind('note');
+  const archives = ofKind('archive');
+
+  const CARD_HEIGHT = 250;
+  const ROW_GAP = 280;
+
+  if (kind === 'evidence') {
     return {
-      x: HYPOTHESIS_OFFSET_X + (count % 3) * 60,
-      y: HYPOTHESIS_OFFSET_Y + count * 190,
+      x: 40 + (evidence.length % 3) * 300,
+      y: 40 + Math.floor(evidence.length / 3) * 270,
     };
   }
-  if (kind === 'note') {
-    return { x: 40 + (count % 2) * 40, y: 500 + count * 120 };
+
+  const evidenceBottom = evidence.length === 0 ? 40 : maxY(evidence, 40) + CARD_HEIGHT + 30;
+
+  if (kind === 'hypothesis') {
+    return {
+      x: 40 + (hypotheses.length % 2) * 420,
+      y: evidenceBottom + 40 + Math.floor(hypotheses.length / 2) * ROW_GAP,
+    };
   }
-  return {
-    x: 80 + (count % 5) * 230,
-    y: 80 + Math.floor(count / 5) * 220,
-  };
+
+  const hypothesisBottom =
+    hypotheses.length === 0 ? evidenceBottom : maxY(hypotheses, evidenceBottom) + CARD_HEIGHT + 30;
+  const noteTop = Math.max(evidenceBottom, hypothesisBottom) + 30;
+
+  if (kind === 'note') {
+    return {
+      x: 40 + (notes.length % 2) * 420,
+      y: noteTop + Math.floor(notes.length / 2) * 200,
+    };
+  }
+
+  return { x: 40 + (archives.length % 2) * 420, y: noteTop + notes.length * 40 + 240 };
 }
 
 function latestHypothesisTitle(hypotheses: Record<string, Hypothesis>): string {

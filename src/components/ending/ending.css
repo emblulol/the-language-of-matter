@@ -1,0 +1,307 @@
+/* 结案面板（认识网络） */
+
+.ending {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ending__progress {
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 245, 0.7);
+}
+.ending__progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ending__progress-label {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.ending__progress-label strong {
+  font-size: 20px;
+  color: var(--accent-strong);
+}
+
+.ending__complete {
+  margin: 6px 0 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(63, 107, 79, 0.4);
+  border-left: 4px solid var(--support);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgba(63, 107, 79, 0.08);
+}
+.ending__complete-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--support);
+  margin-bottom: 6px;
+}
+.ending__complete-note {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+.ending__incomplete {
+  margin: 8px 0 2px;
+}
+
+.ending__section {
+  margin-top: 14px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+
+/* ---------- 六个完成条件 ---------- */
+
+.criterion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.criterion {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-4);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(255, 253, 245, 0.5);
+}
+.criterion.is-met {
+  border-left-color: var(--support);
+  background: rgba(63, 107, 79, 0.05);
+}
+.criterion__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.criterion__mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  border-radius: 50%;
+  color: var(--ink-3);
+  border: 1px solid var(--line-strong);
+}
+.criterion.is-met .criterion__mark {
+  color: #f7f0de;
+  background: var(--support);
+  border-color: var(--support);
+}
+.criterion__title {
+  flex: 1 1 auto;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+.criterion__state {
+  flex: 0 0 auto;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.35);
+}
+.criterion__state.is-met {
+  color: var(--support);
+  border-color: rgba(63, 107, 79, 0.4);
+  background: rgba(63, 107, 79, 0.1);
+}
+.criterion__detail {
+  margin: 4px 0 1px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.criterion__progress {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.criterion__guide {
+  margin: 5px 0 0;
+  padding: 4px 8px;
+  line-height: 1.6;
+  color: var(--accent-strong);
+  background: rgba(201, 164, 106, 0.18);
+  border-left: 2px solid var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ---------- 第一印象 ---------- */
+
+.ending__impression {
+  margin: 0;
+  padding: 10px 14px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink);
+  border-left: 3px solid var(--accent-soft);
+  background: rgba(201, 164, 106, 0.12);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ---------- 假设 ---------- */
+
+.ending-hypotheses {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ending-hypothesis {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 245, 0.55);
+}
+.ending-hypothesis__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ending-hypothesis__title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+  margin-right: auto;
+}
+.ending-hypothesis__statement {
+  margin: 4px 0 3px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.ending-hypothesis__tally {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--ink-3);
+}
+.tally--supports {
+  color: var(--support);
+}
+.tally--refutes {
+  color: var(--refute);
+}
+
+/* 与 log.css 中同名状态徽章保持一致（面板可能单独打开） */
+.hyp-status {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.hyp-status--active {
+  color: var(--support);
+  border-color: rgba(63, 107, 79, 0.4);
+  background: rgba(63, 107, 79, 0.1);
+}
+.hyp-status--revised {
+  color: var(--report);
+  border-color: rgba(74, 100, 114, 0.4);
+  background: rgba(74, 100, 114, 0.1);
+}
+.hyp-status--abandoned {
+  color: var(--ink-3);
+  background: rgba(60, 45, 25, 0.06);
+}
+
+/* ---------- 反驳关系 ---------- */
+
+.ending-refutes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ending-refute {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--refute);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(140, 47, 36, 0.05);
+}
+.ending-refute__pair {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ending-refute__arrow {
+  color: var(--refute);
+  font-weight: 600;
+}
+
+/* ---------- 未解决问题 ---------- */
+
+.ending-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ending-questions li {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 245, 0.5);
+}
+.ending-questions p {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ---------- 底部 ---------- */
+
+.ending__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.ending-reset {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-right: auto;
+}

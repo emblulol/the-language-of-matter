@@ -1,0 +1,339 @@
+/* 思想日志：左侧记录区 + 主区时间线 */
+
+.thought-log {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---------- 左侧 ---------- */
+
+.log-side {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 340px;
+  gap: 10px;
+  padding: 12px;
+  min-height: 0;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.log-compose {
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 245, 0.7);
+  box-shadow: var(--shadow-sm);
+}
+.kind-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.log-compose .field:last-of-type {
+  margin-bottom: 8px;
+}
+.log-compose__submit {
+  width: 100%;
+}
+.log-compose__hint {
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.question-item {
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 245, 0.6);
+}
+.question-item__text {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.question-item__meta {
+  margin-bottom: 4px;
+}
+.resolve-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--support);
+  cursor: pointer;
+  user-select: none;
+}
+.resolve-toggle input {
+  accent-color: var(--support);
+  margin: 0;
+}
+
+/* ---------- 主区 ---------- */
+
+.log-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 16px 24px;
+  overflow: auto;
+}
+
+.log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.chip--filter {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.chip--filter:hover {
+  border-color: var(--accent-soft);
+  background: rgba(255, 255, 255, 0.7);
+}
+.chip--filter.is-active {
+  color: #faf3e2;
+  background: linear-gradient(180deg, #9a6933, #74491f);
+  border-color: #5d3a17;
+}
+
+/* ---------- 时间线 ---------- */
+
+.log-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.log-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 82px 118px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'kind time text delete'
+    'kind time refs delete';
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(255, 253, 245, 0.6);
+}
+.log-entry:hover {
+  background: rgba(255, 253, 245, 0.9);
+}
+.log-entry__kind {
+  grid-area: kind;
+  align-self: start;
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.log-entry__time {
+  grid-area: time;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.log-entry__text {
+  grid-area: text;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  word-break: break-word;
+}
+.log-entry__refs {
+  grid-area: refs;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+.log-entry__delete {
+  grid-area: delete;
+  align-self: start;
+  color: var(--ink-4);
+}
+.log-entry__delete:hover:not(:disabled) {
+  color: var(--refute);
+}
+
+.log-kind--question {
+  color: var(--accent-strong);
+  border-color: rgba(138, 90, 43, 0.4);
+  background: rgba(138, 90, 43, 0.1);
+}
+.log-kind--hypothesis {
+  color: var(--infer);
+  border-color: rgba(122, 91, 143, 0.4);
+  background: rgba(122, 91, 143, 0.09);
+}
+.log-kind--revision {
+  color: var(--report);
+  border-color: rgba(74, 100, 114, 0.42);
+  background: rgba(74, 100, 114, 0.09);
+}
+.log-kind--discovery {
+  color: var(--support);
+  border-color: rgba(63, 107, 79, 0.42);
+  background: rgba(63, 107, 79, 0.09);
+}
+.log-kind--unresolved {
+  color: var(--refute);
+  border-color: rgba(140, 47, 36, 0.38);
+  background: rgba(140, 47, 36, 0.08);
+}
+
+/* ---------- 假设历史 ---------- */
+
+.hypothesis-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hyp-card {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 253, 245, 0.6);
+}
+.hyp-card.is-open {
+  background: rgba(255, 253, 245, 0.92);
+  border-color: var(--accent-soft);
+}
+.hyp-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.hyp-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+.hyp-status {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.hyp-status--active {
+  color: var(--support);
+  border-color: rgba(63, 107, 79, 0.4);
+  background: rgba(63, 107, 79, 0.1);
+}
+.hyp-status--revised {
+  color: var(--report);
+  border-color: rgba(74, 100, 114, 0.4);
+  background: rgba(74, 100, 114, 0.1);
+}
+.hyp-status--abandoned {
+  color: var(--ink-3);
+  background: rgba(60, 45, 25, 0.06);
+}
+.hyp-card__statement {
+  margin: 4px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.hyp-card__meta {
+  font-family: var(--font-mono);
+}
+.hyp-card__empty {
+  margin: 8px 0 2px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+/* ---------- 修订历史 ---------- */
+
+.revision-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 2px;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--line);
+}
+.revision-list__item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--report);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(74, 100, 114, 0.06);
+}
+.revision-list__time {
+  font-family: var(--font-mono);
+}
+.revision-list__body p {
+  margin: 0;
+  line-height: 1.65;
+}
+.revision-list__from {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(140, 47, 36, 0.4);
+}
+.revision-list__reason {
+  color: var(--report);
+}
+.revision-list__to {
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+@media (max-width: 1100px) {
+  .log-side {
+    flex-basis: 300px;
+  }
+  .log-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'kind delete'
+      'time time'
+      'text text'
+      'refs refs';
+  }
+}

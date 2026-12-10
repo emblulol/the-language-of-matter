@@ -4,48 +4,293 @@
     "title": "蒸馏硝石制备火空气",
     "year": 1772,
     "yearLabel": "约1771–1772年",
-    "personIds": ["scheele"],
-    "apparatus": "曲颈甑、玻璃瓶、蜡烛；药房可用的小型蒸馏装置",
+    "personIds": [
+      "scheele"
+    ],
+    "apparatus": "曲颈甑、玻璃集气瓶、蜡烛；药房可用的小型蒸馏装置",
     "procedure": [
       "把硝石（硝酸钾）与浓硫酸放入曲颈甑",
       "加热，收集逸出的气体于瓶中",
       "把燃烧的蜡烛放入收集到的气体中观察"
     ],
-    "observations": ["收集到的气体使蜡烛燃烧异常明亮", "加热氧化汞也可得到类似的气体"],
-    "evidenceIds": ["ev-scheele-prep-fire-air", "ev-scheele-candle-bright", "ev-scheele-fire-air-framework"],
-    "archiveIds": ["scheele-fire-air-1777"]
+    "observations": [
+      "收集到的气体使蜡烛燃烧异常明亮",
+      "加热氧化汞或金属煅灰也能得到表现相同的气体"
+    ],
+    "evidenceIds": [
+      "ev-scheele-prep-fire-air",
+      "ev-scheele-candle-bright",
+      "ev-scheele-two-ways-same-air"
+    ],
+    "archiveIds": [
+      "scheele-fire-air-1777"
+    ]
   },
   {
     "id": "exp-priestley-mercury-oxide",
     "title": "聚光镜加热氧化汞",
     "year": 1774,
     "yearLabel": "1774年8月1日",
-    "personIds": ["priestley"],
-    "apparatus": "直径十二英寸的凸透镜、水银槽、玻璃集气瓶、红色氧化汞",
+    "personIds": [
+      "priestley"
+    ],
+    "apparatus": "直径十二英寸的凸透镜、水银槽、玻璃集气瓶、红色氧化汞、小鼠",
     "procedure": [
       "把少量红色氧化汞放在水银槽上方的玻璃容器中",
       "用凸透镜聚焦阳光持续加热",
-      "收集释出的气体，再放入蜡烛与木炭观察"
+      "收集释出的气体，再放入蜡烛与木炭观察",
+      "把小鼠或自己的呼吸作为检验气体是否适合呼吸的手段"
     ],
-    "observations": ["氧化汞受热放出气体", "蜡烛在该气体中燃烧得异常明亮", "木炭猛烈燃烧"],
-    "evidenceIds": ["ev-priestley-mercury-oxide-heat", "ev-priestley-candle-bright", "ev-priestley-dephlogisticated-claim"],
-    "archiveIds": ["priestley-1775"]
+    "observations": [
+      "氧化汞受热放出气体",
+      "蜡烛在该气体中燃烧得异常明亮，木炭猛烈燃烧",
+      "小鼠在其中的存活时间远长于在普通空气中"
+    ],
+    "evidenceIds": [
+      "ev-priestley-mercury-oxide-heat",
+      "ev-priestley-candle-bright",
+      "ev-priestley-identify-by-burning",
+      "ev-priestley-mouse-respiration"
+    ],
+    "archiveIds": [
+      "priestley-1775",
+      "instrument-burning-lens",
+      "substance-red-mercuric-oxide",
+      "substance-dephlogisticated-air"
+    ]
   },
   {
     "id": "exp-lavoisier-tin",
     "title": "密闭曲颈甑中煅烧锡",
     "year": 1774,
     "yearLabel": "1774年11月",
-    "personIds": ["lavoisier"],
-    "apparatus": "曲颈甑、密闭容器、精密天平、空气泵",
+    "personIds": [
+      "lavoisier"
+    ],
+    "apparatus": "曲颈甑、密闭容器、精密天平",
     "procedure": [
       "称量已知质量的锡",
       "把锡封入曲颈甑，在密闭条件下加热至表面生成煅灰",
       "冷却后称量整个容器",
       "打开容器，观察空气是否被吸入"
     ],
-    "observations": ["容器整体质量不变", "打开时空气被吸入", "煅灰比原金属更重", "减少的空气质量与增加的质量大致相当"],
-    "evidenceIds": ["ev-lavoisier-closed-mass", "ev-lavoisier-calx-heavier", "ev-lavoisier-phlogiston-difficulty"],
-    "archiveIds": ["lavoisier-tin-1774"]
+    "observations": [
+      "容器整体质量不变",
+      "打开时空气被吸入",
+      "煅灰比原金属更重",
+      "减少的空气质量与增加的质量大致相当"
+    ],
+    "evidenceIds": [
+      "ev-lavoisier-closed-mass",
+      "ev-lavoisier-calx-heavier"
+    ],
+    "archiveIds": [
+      "lavoisier-tin-1774"
+    ]
+  },
+  {
+    "id": "exp-black-fixed-air",
+    "title": "加热镁白与石灰水检验固定空气",
+    "year": 1756,
+    "yearLabel": "1754–1756年",
+    "personIds": [
+      "black"
+    ],
+    "apparatus": "精密天平、玻璃蒸馏瓶、石灰水、镁白与白垩",
+    "procedure": [
+      "称量镁白，强热后称量残余物",
+      "用酸处理白垩与镁白，收集放出的气体",
+      "把气体通入石灰水，观察是否变浑浊",
+      "把气体与燃烧的蜡烛、小动物接触"
+    ],
+    "observations": [
+      "镁白受热失重并放出气体",
+      "石灰水遇该气体变浑浊",
+      "该气体使烛火熄灭，动物在其中很快死亡",
+      "物质吸收固定空气后质量相应增加"
+    ],
+    "evidenceIds": [
+      "ev-black-fixed-air-release",
+      "ev-black-fixed-air-weight",
+      "ev-black-limewater-milky",
+      "ev-black-fixed-air-extinguishes"
+    ],
+    "archiveIds": [
+      "black-1756",
+      "substance-fixed-air"
+    ]
+  },
+  {
+    "id": "exp-priestley-nitrous-air",
+    "title": "用亚硝空气检验空气的『好坏』",
+    "year": 1772,
+    "yearLabel": "1772年",
+    "personIds": [
+      "priestley"
+    ],
+    "apparatus": "集气瓶、水槽、铜或铁与硝酸制取的亚硝空气、量度体积的刻度",
+    "procedure": [
+      "用金属与硝酸制取亚硝空气",
+      "把它与待测的普通空气在瓶中混合",
+      "观察红褐色烟雾与混合物总体积的缩减",
+      "比较不同地点、不同天气下空气的体积缩减程度"
+    ],
+    "observations": [
+      "混合后出现红褐色烟雾，体积缩小",
+      "空气越『好』，体积缩减越大",
+      "不同来源的普通空气测得的结果并不相同"
+    ],
+    "evidenceIds": [
+      "ev-priestley-nitrous-air-test",
+      "ev-priestley-air-test-quantity",
+      "ev-priestley-common-air-not-uniform"
+    ],
+    "archiveIds": [
+      "priestley-1774-vol1"
+    ]
+  },
+  {
+    "id": "exp-cavendish-inflammable-air",
+    "title": "金属与酸制取并称量可燃空气",
+    "year": 1766,
+    "yearLabel": "1766年",
+    "personIds": [
+      "cavendish"
+    ],
+    "apparatus": "玻璃瓶、水银槽、精密天平、锌与铁、稀硫酸与稀盐酸",
+    "procedure": [
+      "把锌、铁或锡投入稀酸中",
+      "收集放出的气体，用天平比较同体积气体与普通空气的质量",
+      "点燃气体，观察火焰颜色与残余物"
+    ],
+    "observations": [
+      "金属溶于酸时放出大量气泡",
+      "气体燃烧时火焰呈淡蓝色，几乎不留残余",
+      "同体积的可燃空气远比普通空气轻"
+    ],
+    "evidenceIds": [
+      "ev-cavendish-metal-acid-gas",
+      "ev-cavendish-inflammable-density"
+    ],
+    "archiveIds": [
+      "cavendish-factitious-air-1766",
+      "substance-inflammable-air"
+    ]
+  },
+  {
+    "id": "exp-cavendish-water-synthesis",
+    "title": "可燃空气与脱燃素空气燃烧生成水",
+    "year": 1784,
+    "yearLabel": "1781年实验，1783–1784年报告",
+    "personIds": [
+      "cavendish"
+    ],
+    "apparatus": "玻璃爆炸瓶、电火花装置、水银槽、天平",
+    "procedure": [
+      "把可燃空气与脱燃素空气按不同比例混合",
+      "用电火花点燃混合气体",
+      "称量容器与观察内壁生成物",
+      "比较反应前后气体的体积"
+    ],
+    "observations": [
+      "容器内壁出现水珠",
+      "比例适当时几乎全部气体消失，只余极少量",
+      "可燃空气与脱燃素空气的体积比约为二比一"
+    ],
+    "evidenceIds": [
+      "ev-cavendish-water-droplets",
+      "ev-cavendish-water-proportion",
+      "ev-cavendish-water-phlogiston-explain"
+    ],
+    "archiveIds": [
+      "cavendish-air-experiments-1784"
+    ]
+  },
+  {
+    "id": "exp-lavoisier-mercury-12day",
+    "title": "水银加热十二天",
+    "year": 1775,
+    "yearLabel": "约1775年",
+    "personIds": [
+      "lavoisier"
+    ],
+    "apparatus": "曲颈甑、弯管、水银槽、炉子、天平、量度空气体积的刻度",
+    "procedure": [
+      "把四盎司水银封入曲颈甑，甑颈弯入水银槽",
+      "连续加热十二天，观察汞面变化与空气体积",
+      "取出剩余空气，试验蜡烛与动物",
+      "再加热生成的红色粉末，收集放出的气体"
+    ],
+    "observations": [
+      "汞面生成红色粉末",
+      "容器内空气体积减少约六分之一",
+      "剩余空气使蜡烛熄灭、动物窒息",
+      "加热红色粉末又放出一种支持燃烧的气体"
+    ],
+    "evidenceIds": [
+      "ev-lavoisier-12day-air-loss",
+      "ev-lavoisier-12day-residual",
+      "ev-lavoisier-12day-two-parts"
+    ],
+    "archiveIds": [
+      "lavoisier-mercury-12day",
+      "substance-red-mercuric-oxide"
+    ]
+  },
+  {
+    "id": "exp-lavoisier-laplace-ice-calorimeter",
+    "title": "冰量热器测量燃烧与呼吸放热",
+    "year": 1783,
+    "yearLabel": "1783年",
+    "personIds": [
+      "lavoisier",
+      "laplace"
+    ],
+    "apparatus": "冰量热器、温度计、豚鼠、燃烧的炭与蜡烛、集气装置",
+    "procedure": [
+      "把待测物体放入冰层中央的量热器",
+      "测量融化的冰量以确定放出的热",
+      "比较燃烧一定量炭与动物呼吸一段时间放出的热",
+      "同时测量动物消耗与生成的气体"
+    ],
+    "observations": [
+      "燃烧与呼吸放出的热都可以用融冰量比较",
+      "动物消耗脱燃素空气、生成固定空气",
+      "两者放出的热与气体交换量相关"
+    ],
+    "evidenceIds": [
+      "ev-laplace-ice-calorimeter",
+      "ev-laplace-respiration-combustion"
+    ],
+    "archiveIds": [
+      "lavoisier-laplace-heat-1783"
+    ]
+  },
+  {
+    "id": "exp-ingenhousz-light-plants",
+    "title": "光照下的植物放出气体",
+    "year": 1779,
+    "yearLabel": "1779年",
+    "personIds": [
+      "ingenhousz"
+    ],
+    "apparatus": "玻璃钟罩、水槽、绿色水生植物、集气瓶、蜡烛",
+    "procedure": [
+      "把绿色植物浸在水中，置于阳光下",
+      "收集叶片上冒出的气泡",
+      "用蜡烛检验收集到的气体",
+      "把同样的装置置于黑暗中重复观察"
+    ],
+    "observations": [
+      "光照下植物放出气体，使烛火烧得更亮",
+      "黑暗中植物不放出这种气体，周围空气反而变坏"
+    ],
+    "evidenceIds": [
+      "ev-ingenhousz-light-plant",
+      "ev-ingenhousz-dark-plant"
+    ],
+    "archiveIds": [
+      "ingenhousz-1779"
+    ]
   }
 ]

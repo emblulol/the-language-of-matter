@@ -5,11 +5,17 @@
     "statement": "把硝石与硫酸共同蒸馏可以收集到一种气体；加热氧化汞或某些金属煅灰也能得到同类气体。",
     "kind": "preparation",
     "archiveId": "scheele-fire-air-1777",
-    "quote": "我把硝石与硫酸一同蒸馏，收集逸出的气体……又以多种方式制得同样的气体：加热氧化汞，或加热某些金属的煅灰。",
-    "personIds": ["scheele"],
-    "experimentIds": ["exp-scheele-nitrate"],
+    "quote": "我把硝石与硫酸一同蒸馏，收集逸出的气体",
+    "personIds": [
+      "scheele"
+    ],
+    "experimentIds": [
+      "exp-scheele-nitrate"
+    ],
     "theoryIds": [],
-    "crossLinks": ["ev-priestley-mercury-oxide-heat"]
+    "crossLinks": [
+      "ev-priestley-mercury-oxide-heat"
+    ]
   },
   {
     "id": "ev-scheele-candle-bright",
@@ -17,11 +23,17 @@
     "statement": "该气体中的蜡烛燃烧远比普通空气中明亮；木炭在其中也烧得更猛烈。",
     "kind": "observation",
     "archiveId": "scheele-fire-air-1777",
-    "quote": "蜡烛在该气体中燃烧得远比在普通空气中明亮。",
-    "personIds": ["scheele"],
-    "experimentIds": ["exp-scheele-nitrate"],
+    "quote": "蜡烛在该气体中燃烧得远比在普通空气中明亮",
+    "personIds": [
+      "scheele"
+    ],
+    "experimentIds": [
+      "exp-scheele-nitrate"
+    ],
     "theoryIds": [],
-    "crossLinks": ["ev-priestley-candle-bright"]
+    "crossLinks": [
+      "ev-priestley-candle-bright"
+    ]
   },
   {
     "id": "ev-scheele-fire-air-framework",
@@ -29,10 +41,35 @@
     "statement": "舍勒认为火空气之所以支持燃烧，是因为它对燃素具有特别的亲和力。",
     "kind": "theory",
     "archiveId": "scheele-fire-air-1777",
-    "quote": "我以为火空气之所以能支持燃烧，是因为它对燃素有特别的亲和力。",
-    "personIds": ["scheele"],
+    "quote": "火空气之所以能支持燃烧，是因为它对燃素有特别的亲和力",
+    "personIds": [
+      "scheele"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"]
+    "theoryIds": [
+      "phlogiston"
+    ],
+    "crossLinks": [
+      "ev-priestley-dephlogisticated-claim"
+    ]
+  },
+  {
+    "id": "ev-scheele-two-ways-same-air",
+    "label": "不同制法得到同一种『火空气』",
+    "statement": "用硝石与硫酸、加热氧化汞等不同方法得到的气体表现相同，舍勒把它们视为同一种火空气。",
+    "kind": "identification",
+    "archiveId": "scheele-fire-air-1777",
+    "quote": "我又以多种方式制得同样的气体：加热氧化汞，或加热某些金属的煅灰。",
+    "personIds": [
+      "scheele"
+    ],
+    "experimentIds": [
+      "exp-scheele-nitrate"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-priestley-mercury-oxide-heat"
+    ]
   },
   {
     "id": "ev-priestley-mercury-oxide-heat",
@@ -40,11 +77,17 @@
     "statement": "1774年8月1日，用凸透镜聚焦阳光加热红色氧化汞，可收集到一种气体。",
     "kind": "preparation",
     "archiveId": "priestley-1775",
-    "quote": "我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上。加热后，一种气体从汞灰中释出。",
-    "personIds": ["priestley"],
-    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "quote": "我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
     "theoryIds": [],
-    "crossLinks": ["ev-scheele-prep-fire-air"]
+    "crossLinks": [
+      "ev-scheele-prep-fire-air"
+    ]
   },
   {
     "id": "ev-priestley-candle-bright",
@@ -52,23 +95,54 @@
     "statement": "放入该气体的蜡烛燃烧异常明亮，燃烧的木炭也猛烈燃烧。",
     "kind": "observation",
     "archiveId": "priestley-1775",
-    "quote": "我把蜡烛放入这种气体，它燃烧得异常明亮。",
-    "personIds": ["priestley"],
-    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "quote": "它燃烧得异常明亮",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
     "theoryIds": [],
-    "crossLinks": ["ev-scheele-candle-bright", "ev-priestley-dephlogisticated-claim"]
+    "crossLinks": [
+      "ev-scheele-candle-bright",
+      "ev-priestley-dephlogisticated-claim"
+    ]
   },
   {
     "id": "ev-priestley-identify-by-burning",
     "label": "以燃烧表现判断它不是普通空气",
-    "statement": "通过与普通空气对比：蜡烛在此气体中烧得更旺，在普通空气中较快熄灭；据此判定它是一种与普通空气不同的气体。",
+    "statement": "通过与普通空气对比：蜡烛在此气体中烧得更旺，在普通空气中较快熄灭；据此判定它是与普通空气不同的气体。",
     "kind": "identification",
     "archiveId": "priestley-1775",
-    "quote": "我把蜡烛放入这种气体，它燃烧得异常明亮；同样的蜡烛在普通空气中则很快熄灭。",
-    "personIds": ["priestley"],
-    "experimentIds": ["exp-priestley-mercury-oxide"],
+    "quote": "同样的蜡烛在普通空气中则很快熄灭",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
     "theoryIds": [],
-    "crossLinks": ["ev-priestley-candle-bright"]
+    "crossLinks": [
+      "ev-priestley-candle-bright"
+    ]
+  },
+  {
+    "id": "ev-priestley-mouse-respiration",
+    "label": "小鼠在脱燃素空气中存活更久",
+    "statement": "小鼠在该气体中的存活时间远长于普通空气；普利斯特里自己也试吸，觉得呼吸轻松。",
+    "kind": "observation",
+    "archiveId": "priestley-1775",
+    "quote": "它存活的时间比在等量的普通空气中长得多",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-ingenhousz-light-plant"
+    ]
   },
   {
     "id": "ev-priestley-dephlogisticated-claim",
@@ -76,10 +150,15 @@
     "statement": "普利斯特里认为这种气体对燃素有极强的吸收力，因此称之为脱燃素空气；这是解释，不是观察。",
     "kind": "theory",
     "archiveId": "priestley-1775",
-    "quote": "我依据燃素说称之为『脱燃素空气』。",
-    "personIds": ["priestley"],
+    "quote": "我依据燃素说称之为『脱燃素空气』",
+    "personIds": [
+      "priestley"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston", "dephlogisticated-air"]
+    "theoryIds": [
+      "phlogiston",
+      "dephlogisticated-air"
+    ]
   },
   {
     "id": "ev-lavoisier-closed-mass",
@@ -88,20 +167,34 @@
     "kind": "quantity",
     "archiveId": "lavoisier-tin-1774",
     "quote": "密闭容器整体的质量没有变化；但打开容器时空气被吸入，说明部分空气已被消耗。",
-    "personIds": ["lavoisier"],
-    "experimentIds": ["exp-lavoisier-tin"],
-    "theoryIds": ["oxygen-theory"]
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-tin"
+    ],
+    "theoryIds": [
+      "oxygen-theory",
+      "conservation-of-mass"
+    ]
   },
   {
     "id": "ev-lavoisier-calx-heavier",
     "label": "金属煅灰比原金属更重",
-    "statement": "煅灰的质量大于原金属的质量，其增加量与被消耗空气的质量大致相当。",
+    "statement": "煅灰的质量大于原金属，其增加量与被消耗空气的质量大致相当。",
     "kind": "quantity",
     "archiveId": "lavoisier-tin-1774",
     "quote": "金属煅灰的质量大于原来的金属，而减少的空气的质量与增加的质量大致相当。",
-    "personIds": ["lavoisier"],
-    "experimentIds": ["exp-lavoisier-tin"],
-    "theoryIds": ["oxygen-theory"]
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-tin"
+    ],
+    "theoryIds": [
+      "oxygen-theory",
+      "conservation-of-mass"
+    ]
   },
   {
     "id": "ev-lavoisier-phlogiston-difficulty",
@@ -110,10 +203,17 @@
     "kind": "theory",
     "archiveId": "lavoisier-tin-1774",
     "quote": "如果燃烧或煅烧时物质释放出燃素，那么质量为何反而增加？",
-    "personIds": ["lavoisier"],
+    "personIds": [
+      "lavoisier"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston", "oxygen-theory"],
-    "crossLinks": ["ev-lavoisier-calx-heavier"]
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-calx-heavier"
+    ]
   },
   {
     "id": "ev-stahl-combustible-principle",
@@ -122,9 +222,13 @@
     "kind": "theory",
     "archiveId": "stahl-phlogiston-1703",
     "quote": "一切可燃物中都含有一种共同的、可燃烧的成分，我称之为燃素。",
-    "personIds": ["stahl"],
+    "personIds": [
+      "stahl"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"]
+    "theoryIds": [
+      "phlogiston"
+    ]
   },
   {
     "id": "ev-stahl-calx-metal-reverse",
@@ -133,9 +237,13 @@
     "kind": "observation",
     "archiveId": "stahl-phlogiston-1703",
     "quote": "若把煅灰与木炭一同加热，燃素重新进入，金属便复原。",
-    "personIds": ["stahl"],
+    "personIds": [
+      "stahl"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"]
+    "theoryIds": [
+      "phlogiston"
+    ]
   },
   {
     "id": "ev-editor-theory-not-stupid",
@@ -143,9 +251,1037 @@
     "statement": "燃素说曾统一解释燃烧、煅烧、冶炼与呼吸；把它简单视为迷信会妨碍理解历史。",
     "kind": "community",
     "archiveId": "editor-phlogiston-primer",
-    "quote": "燃素说并不是一种愚蠢的迷信。",
-    "personIds": ["stahl"],
+    "quote": "燃素说并不是一种愚蠢的迷信",
+    "personIds": [
+      "stahl"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"]
+    "theoryIds": [
+      "phlogiston"
+    ]
+  },
+  {
+    "id": "ev-editor-phlogiston-crisis",
+    "label": "燃素说的危机来自定量测量",
+    "statement": "燃素说的困难不是修辞问题，而是称量结果：煅烧后物质变重，与『燃素逸出』相矛盾。",
+    "kind": "community",
+    "archiveId": "editor-phlogiston-primer",
+    "quote": "它真正的问题出现在定量测量之后",
+    "personIds": [
+      "stahl",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-phlogiston-difficulty"
+    ]
+  },
+  {
+    "id": "ev-macquer-phlogiston-orthodox",
+    "label": "燃素是解释燃烧的统一原则",
+    "statement": "麦凯的辞典把燃素表述为解释燃烧、煅烧与冶炼的统一原则，并作为讨论化学变化的出发点。",
+    "kind": "theory",
+    "archiveId": "macquer-dictionnaire-1766",
+    "quote": "凡讨论化学变化，都应以这一原则为出发点。",
+    "personIds": [
+      "macquer"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ]
+  },
+  {
+    "id": "ev-macquer-chemistry-teaching",
+    "label": "燃素说是当时的教科书内容",
+    "statement": "在1766年的权威辞典中，燃素说不是边缘猜想，而是通行的、被教授的内容。",
+    "kind": "community",
+    "archiveId": "macquer-dictionnaire-1766",
+    "quote": "燃素是解释燃烧、煅烧与冶炼的统一原则",
+    "personIds": [
+      "macquer"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ]
+  },
+  {
+    "id": "ev-black-fixed-air-release",
+    "label": "加热镁白放出固定空气",
+    "statement": "把镁白强热或用酸处理，会放出固定空气，固体质量相应减少。",
+    "kind": "preparation",
+    "archiveId": "black-1756",
+    "quote": "这种空气可以从白垩、镁白等物质中用酸或加热驱出",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air"
+    ]
+  },
+  {
+    "id": "ev-black-fixed-air-weight",
+    "label": "固定空气有重量，可被吸收",
+    "statement": "生石灰吸收固定空气后质量增加，增加量恰好等于所吸收气体的质量。",
+    "kind": "quantity",
+    "archiveId": "black-1756",
+    "quote": "其质量恰好增加了所吸收的固定空气的质量",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air",
+      "conservation-of-mass"
+    ]
+  },
+  {
+    "id": "ev-black-limewater-milky",
+    "label": "石灰水变浑浊：识别固定空气",
+    "statement": "固定空气能被石灰水吸收并使其变浑浊，这是识别这种气体的简单方法。",
+    "kind": "identification",
+    "archiveId": "black-1756",
+    "quote": "石灰水遇到它便变浑浊",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air"
+    ],
+    "crossLinks": [
+      "ev-fixed-air-identify"
+    ]
+  },
+  {
+    "id": "ev-black-fixed-air-extinguishes",
+    "label": "固定空气不能支持燃烧与呼吸",
+    "statement": "固定空气使烛火熄灭，动物在其中很快死亡，与普通空气不同。",
+    "kind": "observation",
+    "archiveId": "black-1756",
+    "quote": "固定空气不能支持燃烧，动物在其中会很快死亡。",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air"
+    ],
+    "crossLinks": [
+      "ev-black-limewater-milky"
+    ]
+  },
+  {
+    "id": "ev-cavendish-metal-acid-gas",
+    "label": "金属溶于酸放出可燃空气",
+    "statement": "锌、铁或锡与稀酸反应，可以收集到一种可燃的空气。",
+    "kind": "preparation",
+    "archiveId": "cavendish-factitious-air-1766",
+    "quote": "把锌、铁或锡溶于稀硫酸或稀盐酸，可以得到一种可燃的空气。",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-inflammable-air"
+    ],
+    "theoryIds": [
+      "inflammable-air"
+    ]
+  },
+  {
+    "id": "ev-cavendish-inflammable-density",
+    "label": "可燃空气远轻于普通空气",
+    "statement": "卡文迪许测得可燃空气的密度约为普通空气的十一分之一。",
+    "kind": "quantity",
+    "archiveId": "cavendish-factitious-air-1766",
+    "quote": "我测得它的密度约为普通空气的十一分之一",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-inflammable-air"
+    ],
+    "theoryIds": [
+      "inflammable-air"
+    ],
+    "crossLinks": [
+      "ev-inflammable-air-light"
+    ]
+  },
+  {
+    "id": "ev-cavendish-phlogiston-identification",
+    "label": "可燃空气被当作燃素本身",
+    "statement": "卡文迪许倾向于认为可燃空气就是燃素，或燃素与水的结合。",
+    "kind": "theory",
+    "archiveId": "cavendish-factitious-air-1766",
+    "quote": "我倾向于认为，这种可燃空气就是燃素本身",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "inflammable-air"
+    ]
+  },
+  {
+    "id": "ev-cavendish-water-droplets",
+    "label": "两种空气燃烧后出现水珠",
+    "statement": "可燃空气与脱燃素空气混合点燃后，容器内壁出现水珠，说明反应生成了水。",
+    "kind": "observation",
+    "archiveId": "cavendish-air-experiments-1784",
+    "quote": "容器内壁出现水珠",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-water-synthesis"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-reflection-water"
+    ]
+  },
+  {
+    "id": "ev-cavendish-water-proportion",
+    "label": "两种气体的体积比约为二比一",
+    "statement": "卡文迪许测得可燃空气与脱燃素空气燃烧时的体积比约为二比一，比例适当时几乎完全消失。",
+    "kind": "quantity",
+    "archiveId": "cavendish-air-experiments-1784",
+    "quote": "我测得可燃空气与脱燃素空气的体积比约为二比一",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-water-synthesis"
+    ],
+    "theoryIds": [
+      "inflammable-air"
+    ],
+    "crossLinks": [
+      "ev-cavendish-water-droplets"
+    ]
+  },
+  {
+    "id": "ev-cavendish-water-phlogiston-explain",
+    "label": "卡文迪许仍用燃素说解释水的生成",
+    "statement": "卡文迪许把水看作脱燃素空气与燃素结合的产物，用燃素说容纳水合成实验的结果。",
+    "kind": "theory",
+    "archiveId": "cavendish-air-experiments-1784",
+    "quote": "水是脱燃素空气与燃素结合的产物",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-water-synthesis"
+    ],
+    "theoryIds": [
+      "phlogiston",
+      "dephlogisticated-air"
+    ]
+  },
+  {
+    "id": "ev-priestley-nitrous-air-test",
+    "label": "亚硝空气检验法识别空气的差异",
+    "statement": "把亚硝空气与待测空气混合，可从是否出现红褐色烟雾与体积变化判断空气性质的差异。",
+    "kind": "identification",
+    "archiveId": "priestley-1774-vol1",
+    "quote": "因此可以用这种办法比较不同空气的性质",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-nitrous-air"
+    ],
+    "theoryIds": []
+  },
+  {
+    "id": "ev-priestley-air-test-quantity",
+    "label": "空气的好坏可以用体积缩减量度量",
+    "statement": "空气越『好』，与亚硝空气混合后体积缩减越大，使空气的优劣成为可比较的数字。",
+    "kind": "quantity",
+    "archiveId": "priestley-1774-vol1",
+    "quote": "空气越『好』，缩小的体积越大",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-nitrous-air"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-priestley-nitrous-air-test"
+    ]
+  },
+  {
+    "id": "ev-priestley-common-air-not-uniform",
+    "label": "普通空气并非处处均匀",
+    "statement": "不同地点、不同天气下的普通空气测得的『好坏』不同，说明空气不是处处均匀的单一物质。",
+    "kind": "observation",
+    "archiveId": "priestley-1774-vol1",
+    "quote": "普通空气并不是一种处处均匀的单一物质",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-nitrous-air"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-12day-two-parts"
+    ]
+  },
+  {
+    "id": "ev-priestley-letter-told-lavoisier",
+    "label": "普利斯特里向拉瓦锡报告了脱燃素空气",
+    "statement": "1774年10月巴黎会面后，普利斯特里向拉瓦锡报告了从汞灰中受热放出的气体及其性质。",
+    "kind": "community",
+    "archiveId": "priestley-letter-lavoisier-1774",
+    "quote": "我曾提到一种从红色汞灰中受热放出的空气",
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "dephlogisticated-air"
+    ],
+    "crossLinks": [
+      "ev-priestley-mercury-oxide-heat"
+    ]
+  },
+  {
+    "id": "ev-priestley-letter-priority-claim",
+    "label": "普利斯特里在通信中强调优先权",
+    "statement": "普利斯特里在给拉瓦锡的信中强调这些实验是自己先做的，要求使用时注明出处。",
+    "kind": "community",
+    "archiveId": "priestley-letter-lavoisier-1774",
+    "quote": "我冒昧提醒您，这些实验是我先做的",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-easter-priority"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-sealed-priority",
+    "label": "密封件用于确认优先权",
+    "statement": "拉瓦锡把说明密封交给科学院，希望以此确认自己在燃烧与空气关系问题上的优先地位。",
+    "kind": "community",
+    "archiveId": "lavoisier-sealed-note-1772",
+    "quote": "希望以此确认我在这条思路上的优先地位",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-easter-priority"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-sealed-weight",
+    "label": "密封件：燃烧增重来自被固定的空气",
+    "statement": "拉瓦锡在1772年已用称量判断硫、磷燃烧增重来自被固定下来的空气。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-sealed-note-1772",
+    "quote": "硫与磷在燃烧时都明显增加了质量，而增加的重量只能来自被固定下来的空气。",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-calx-heavier"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-easter-principle",
+    "label": "煅烧是金属与最宜呼吸的空气结合",
+    "statement": "拉瓦锡把金属煅烧解释为金属与空气中最宜于呼吸的成分结合，使金属质量增加。",
+    "kind": "theory",
+    "archiveId": "lavoisier-easter-memoir-1775",
+    "quote": "空气中最宜于呼吸的那一部分与金属结合，使其质量增加",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-calx-heavier"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-easter-priority",
+    "label": "拉瓦锡在论文中主张解释的优先权",
+    "statement": "拉瓦锡在复活节论文中承认普利斯特里的实验，但主张把现象解释为独立空气成分并重建燃烧机制的是自己。",
+    "kind": "community",
+    "archiveId": "lavoisier-easter-memoir-1775",
+    "quote": "但把这一现象解释为一种独立的空气成分，并据以说明燃烧与煅烧的整体机制，是我在这里提出的。",
+    "personIds": [
+      "lavoisier",
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-priestley-letter-priority-claim",
+      "ev-lavoisier-sealed-priority"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-12day-air-loss",
+    "label": "十二天实验：空气减少约六分之一",
+    "statement": "水银在封闭容器中加热十二天后，容器内空气体积减少约六分之一。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-mercury-12day",
+    "quote": "容器内空气的体积减少了约六分之一",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-mercury-12day"
+    ],
+    "theoryIds": [
+      "oxygen-theory"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-12day-residual",
+    "label": "剩余空气不能支持燃烧与呼吸",
+    "statement": "十二天后剩余的空气使蜡烛立刻熄灭、动物很快窒息，与支持燃烧的部分性质相反。",
+    "kind": "observation",
+    "archiveId": "lavoisier-mercury-12day",
+    "quote": "蜡烛在其中立刻熄灭，动物在其中很快窒息",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-mercury-12day"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-12day-air-loss"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-12day-two-parts",
+    "label": "普通空气至少由两种成分组成",
+    "statement": "由十二天实验，拉瓦锡推断普通空气至少由支持燃烧与不支持燃烧的两部分组成。",
+    "kind": "theory",
+    "archiveId": "lavoisier-mercury-12day",
+    "quote": "普通空气至少由两种成分组成",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-mercury-12day"
+    ],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-priestley-common-air-not-uniform"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-reflection-phlogiston",
+    "label": "『无需燃素』：对旧理论的正面否定",
+    "statement": "拉瓦锡宣称自己的燃烧理论没有遇到真正困难，一切现象都可以不用燃素来说明。",
+    "kind": "theory",
+    "archiveId": "lavoisier-reflections-phlogiston-1783",
+    "quote": "只要采用我的解释，一切现象都能说明，无需引入燃素",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-reflection-water",
+    "label": "水由两种空气合成，不是元素",
+    "statement": "可燃空气与脱燃素空气燃烧后生成水，说明水不是元素，而是两种气体的化合物。",
+    "kind": "observation",
+    "archiveId": "lavoisier-reflections-phlogiston-1783",
+    "quote": "把可燃空气与脱燃素空气一同燃烧，得到的却是水",
+    "personIds": [
+      "lavoisier",
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-cavendish-water-droplets"
+    ]
+  },
+  {
+    "id": "ev-laplace-ice-calorimeter",
+    "label": "冰量热器把放热变成可测量的数字",
+    "statement": "拉瓦锡与拉普拉斯用融化的冰量度量燃烧与呼吸放出的热，使热学进入定量研究。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-laplace-heat-1783",
+    "quote": "通过融化的冰量来度量放出的热",
+    "personIds": [
+      "lavoisier",
+      "laplace"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-laplace-ice-calorimeter"
+    ],
+    "theoryIds": [
+      "caloric"
+    ]
+  },
+  {
+    "id": "ev-laplace-respiration-combustion",
+    "label": "呼吸是缓慢的燃烧",
+    "statement": "拉瓦锡与拉普拉斯认为呼吸与燃烧在化学上是同一类过程，只是呼吸进行得更缓慢。",
+    "kind": "theory",
+    "archiveId": "lavoisier-laplace-heat-1783",
+    "quote": "呼吸与燃烧在化学上是同一类过程，只是进行得更缓慢",
+    "personIds": [
+      "lavoisier",
+      "laplace"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-laplace-ice-calorimeter"
+    ],
+    "theoryIds": [
+      "caloric",
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-priestley-mouse-respiration"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-conservation-mass",
+    "label": "化学反应前后物质总量不变",
+    "statement": "拉瓦锡在《化学基本论述》中明确表述：化学变化前后物质总量保持不变，元素种类与数量不变。",
+    "kind": "quantity",
+    "archiveId": "lavoisier-traite-1789",
+    "quote": "物质的总量在每一次化学变化前后都保持不变",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "conservation-of-mass",
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-closed-mass"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-element-list",
+    "label": "元素表中没有燃素",
+    "statement": "拉瓦锡的元素表只列不能再分解的物质，燃素因从未被分离或称量而被排除。",
+    "kind": "theory",
+    "archiveId": "lavoisier-traite-1789",
+    "quote": "燃素不在其中，因为它从未被分离出来，也从未被称量过",
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-reflection-phlogiston"
+    ]
+  },
+  {
+    "id": "ev-lavoisier-traite-naming",
+    "label": "教科书推行以组成命名的原则",
+    "statement": "《化学基本论述》采用并传播新的命名原则：名称应直接说明物质由什么组成。",
+    "kind": "community",
+    "archiveId": "lavoisier-traite-1789",
+    "quote": "名称应当直接说明物质由什么组成",
+    "personIds": [
+      "lavoisier",
+      "guyton"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ],
+    "crossLinks": [
+      "ev-nomenclature-principles"
+    ]
+  },
+  {
+    "id": "ev-guyton-naming-rules",
+    "label": "名称应由组成决定",
+    "statement": "居东主张按物质的组成重新命名，例如把金属与空气结合的产物称为氧化物。",
+    "kind": "theory",
+    "archiveId": "guyton-nomenclature-1782",
+    "quote": "名称应当由物质的组成决定",
+    "personIds": [
+      "guyton"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ]
+  },
+  {
+    "id": "ev-guyton-naming-opposition",
+    "label": "命名改革遇到旧习惯的阻力",
+    "statement": "居东预料到旧习惯根深蒂固，命名改革必然遭到反对。",
+    "kind": "community",
+    "archiveId": "guyton-nomenclature-1782",
+    "quote": "旧习惯根深蒂固，改革必然遭到反对",
+    "personIds": [
+      "guyton"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ],
+    "crossLinks": [
+      "ev-kirwan-naming-objection"
+    ]
+  },
+  {
+    "id": "ev-nomenclature-principles",
+    "label": "名称不是中立的标签",
+    "statement": "1787年命名法明言：采用新的名称即接受新的理论；名称改变本身是理论立场。",
+    "kind": "theory",
+    "archiveId": "nomenclature-1787",
+    "quote": "名称不是中立的标签。采用新的名称，就是接受新的理论",
+    "personIds": [
+      "guyton",
+      "lavoisier",
+      "berthollet",
+      "fourcroy"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature",
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-kirwan-naming-objection"
+    ]
+  },
+  {
+    "id": "ev-nomenclature-adoption",
+    "label": "统一语言以推广新化学",
+    "statement": "1787年命名法的作者相信，统一的化学语言会让新理论更容易被学习和传播。",
+    "kind": "community",
+    "archiveId": "nomenclature-1787",
+    "quote": "我们相信，统一的语言会让化学成为人人可以学习的科学",
+    "personIds": [
+      "guyton",
+      "lavoisier",
+      "berthollet",
+      "fourcroy"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ],
+    "crossLinks": [
+      "ev-guyton-naming-opposition"
+    ]
+  },
+  {
+    "id": "ev-kirwan-defense",
+    "label": "柯万为燃素说辩护",
+    "statement": "柯万坚持可燃空气就是燃素，酸是燃素与基质的化合物，并据此回应新学说的质疑。",
+    "kind": "theory",
+    "archiveId": "kirwan-essay-phlogiston-1787",
+    "quote": "可燃空气就是燃素，酸是燃素与某些基质的化合物",
+    "personIds": [
+      "kirwan"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ]
+  },
+  {
+    "id": "ev-kirwan-naming-objection",
+    "label": "柯万批评新命名法回避论证",
+    "statement": "柯万认为新派只是用一套新词汇宣布旧理论已死，并没有真正回应实验困难。",
+    "kind": "community",
+    "archiveId": "kirwan-essay-phlogiston-1787",
+    "quote": "用一套新词汇宣布旧理论已死，这并不是论证",
+    "personIds": [
+      "kirwan"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ],
+    "crossLinks": [
+      "ev-nomenclature-principles"
+    ]
+  },
+  {
+    "id": "ev-burning-lens-heat",
+    "label": "透镜加热不引入燃料产物",
+    "statement": "聚光镜把阳光聚焦加热物体，不产生燃烧的烟气，也不消耗空气，适合研究受热放出的气体。",
+    "kind": "preparation",
+    "archiveId": "instrument-burning-lens",
+    "quote": "与火炉不同，透镜加热不引入燃料",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-priestley-mercury-oxide-heat"
+    ]
+  },
+  {
+    "id": "ev-burning-lens-limits",
+    "label": "聚光镜受天气限制",
+    "statement": "聚光镜实验完全依赖晴朗天气，阴天时很久才能得到足够热的焦点，这是实验条件的限制。",
+    "kind": "observation",
+    "archiveId": "instrument-burning-lens",
+    "quote": "缺点是完全依赖晴朗的天气",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": []
+  },
+  {
+    "id": "ev-trough-water-collect",
+    "label": "排水法收集气体",
+    "statement": "把倒扣的瓶子放在水槽中，可以收集不溶于水的气体并测量其体积。",
+    "kind": "preparation",
+    "archiveId": "instrument-pneumatic-trough",
+    "quote": "用排水法可以方便地收集不溶于水的气体",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": []
+  },
+  {
+    "id": "ev-trough-mercury-collect",
+    "label": "水银槽解决可溶气体的收集",
+    "statement": "对易溶于水的气体改用水银槽收集，因为水银不溶解这些气体，可得到较纯净的样品。",
+    "kind": "identification",
+    "archiveId": "instrument-pneumatic-trough",
+    "quote": "这时改用水银槽：水银不溶解这些气体",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-trough-water-collect"
+    ]
+  },
+  {
+    "id": "ev-red-oxide-preparation",
+    "label": "水银在空气中加热生成红色粉末",
+    "statement": "水银长时间在空气中加热会慢慢变成红色粉末（汞灰），这是金属与空气结合生成固体的例子。",
+    "kind": "preparation",
+    "archiveId": "substance-red-mercuric-oxide",
+    "quote": "把水银在空气中长时间加热，它会慢慢变成一种红色粉末",
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": []
+  },
+  {
+    "id": "ev-red-oxide-heating-releases-gas",
+    "label": "红色粉末受热又放出气体",
+    "statement": "红色汞灰受热放出一种气体，同时留下水银，说明它储存着可被释放的空气成分。",
+    "kind": "observation",
+    "archiveId": "substance-red-mercuric-oxide",
+    "quote": "这种粉末受热时又会放出气体，并在容器壁上留下亮晶晶的水银",
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-priestley-mercury-oxide-heat"
+    ]
+  },
+  {
+    "id": "ev-fixed-air-from-chalk",
+    "label": "酸或加热可从白垩驱出固定空气",
+    "statement": "白垩、镁白等物质与酸作用或受强热时放出固定空气，同一物质可用不同方法释放它。",
+    "kind": "preparation",
+    "archiveId": "substance-fixed-air",
+    "quote": "用酸处理这些物质，或把它们强热，固定空气便释放出来",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "fixed-air"
+    ],
+    "crossLinks": [
+      "ev-black-fixed-air-release"
+    ]
+  },
+  {
+    "id": "ev-fixed-air-identify",
+    "label": "石灰水与烛火识别固定空气",
+    "statement": "固定空气能使石灰水变浑浊、使烛火熄灭，这两点可用于识别它并与普通空气区分。",
+    "kind": "identification",
+    "archiveId": "substance-fixed-air",
+    "quote": "它能使石灰水变浑浊",
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "fixed-air"
+    ],
+    "crossLinks": [
+      "ev-black-limewater-milky"
+    ]
+  },
+  {
+    "id": "ev-inflammable-air-prep",
+    "label": "金属与稀酸制取可燃空气",
+    "statement": "把锌或铁投入稀硫酸即产生大量气泡，收集后得到可燃空气。",
+    "kind": "preparation",
+    "archiveId": "substance-inflammable-air",
+    "quote": "把锌或铁投入稀硫酸，会冒出大量气泡",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "inflammable-air"
+    ],
+    "crossLinks": [
+      "ev-cavendish-metal-acid-gas"
+    ]
+  },
+  {
+    "id": "ev-inflammable-air-light",
+    "label": "可燃空气极轻，燃烧呈淡蓝色",
+    "statement": "可燃空气燃烧时火焰呈淡蓝色、几乎不留灰烬；它非常轻，同体积远轻于普通空气。",
+    "kind": "observation",
+    "archiveId": "substance-inflammable-air",
+    "quote": "它燃烧时火焰呈淡蓝色，几乎不留灰烬",
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "inflammable-air"
+    ],
+    "crossLinks": [
+      "ev-cavendish-inflammable-density"
+    ]
+  },
+  {
+    "id": "ev-dephlog-air-identify",
+    "label": "脱燃素空气比普通空气更支持燃烧与呼吸",
+    "statement": "这种气体使蜡烛烧得更亮、小鼠存活更久，因此被识别为比普通空气『更好』的空气。",
+    "kind": "identification",
+    "archiveId": "substance-dephlogisticated-air",
+    "quote": "它比普通空气更能支持燃烧与呼吸",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "dephlogisticated-air"
+    ],
+    "crossLinks": [
+      "ev-priestley-candle-bright"
+    ]
+  },
+  {
+    "id": "ev-dephlog-air-name",
+    "label": "『脱燃素』这个名称本身是解释",
+    "statement": "把该气体称为脱燃素空气，等于先假定了燃素说：它的性质被归因于『缺少燃素』。",
+    "kind": "theory",
+    "archiveId": "substance-dephlogisticated-air",
+    "quote": "按照燃素说的说法，这是因为它已被除去了燃素",
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "dephlogisticated-air"
+    ],
+    "crossLinks": [
+      "ev-lavoisier-easter-principle"
+    ]
+  },
+  {
+    "id": "ev-ingenhousz-light-plant",
+    "label": "植物在光照下放出使烛火更亮的气体",
+    "statement": "绿色植物在阳光下放出的气泡中含有能使烛火燃烧更亮的气体，显然不是普通空气。",
+    "kind": "observation",
+    "archiveId": "ingenhousz-1779",
+    "quote": "收集这些气泡，发现其中的气体能使烛火燃烧得更亮",
+    "personIds": [
+      "ingenhousz"
+    ],
+    "experimentIds": [
+      "exp-ingenhousz-light-plants"
+    ],
+    "theoryIds": [
+      "dephlogisticated-air"
+    ],
+    "crossLinks": [
+      "ev-priestley-mouse-respiration"
+    ]
+  },
+  {
+    "id": "ev-ingenhousz-dark-plant",
+    "label": "黑暗中植物使空气变坏",
+    "statement": "黑暗中的植物不放出那种气体，反而使周围空气变坏，说明植物对空气的作用取决于光。",
+    "kind": "observation",
+    "archiveId": "ingenhousz-1779",
+    "quote": "在黑暗中，植物不但不放出这种气体，反而使周围空气变坏",
+    "personIds": [
+      "ingenhousz"
+    ],
+    "experimentIds": [
+      "exp-ingenhousz-light-plants"
+    ],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-ingenhousz-light-plant"
+    ]
+  },
+  {
+    "id": "ev-modern-discovery-definition",
+    "label": "『发现』包含四件事",
+    "statement": "史学上讨论氧气发现时，需要区分制得、识别、解释与发表，四者并非同一件事。",
+    "kind": "theory",
+    "archiveId": "modern-priority-oxygen",
+    "quote": "『发现』至少包含四件事：制得、识别、解释、发表",
+    "personIds": [
+      "scheele",
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": []
+  },
+  {
+    "id": "ev-modern-priority-dispute",
+    "label": "优先权之争是在争论『发现』的定义",
+    "statement": "舍勒、普利斯特里与拉瓦锡做了不同的事，优先权争议往往源于对『发现』一词的不同理解。",
+    "kind": "community",
+    "archiveId": "modern-priority-oxygen",
+    "quote": "优先权之争往往是在争论『发现』到底指哪一件",
+    "personIds": [
+      "scheele",
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "crossLinks": [
+      "ev-lavoisier-easter-priority",
+      "ev-priestley-letter-priority-claim"
+    ]
+  },
+  {
+    "id": "ev-editor-fact-vs-interpretation",
+    "label": "现象相同，解释不同",
+    "statement": "普利斯特里与拉瓦锡面对同一批实验现象，却给出燃素说与氧化学说两种不同解释。",
+    "kind": "theory",
+    "archiveId": "editor-fact-vs-interpretation",
+    "quote": "他们看到的现象是相同的，给出的解释却不同",
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ],
+    "crossLinks": [
+      "ev-priestley-dephlogisticated-claim",
+      "ev-lavoisier-easter-principle"
+    ]
+  },
+  {
+    "id": "ev-editor-ask-why-persist",
+    "label": "追问旧理论为何能维持",
+    "statement": "比嘲笑旧理论更有价值的问题是：它为什么能维持那么久，又是什么证据最终让它无法维持。",
+    "kind": "community",
+    "archiveId": "editor-fact-vs-interpretation",
+    "quote": "它为什么能维持那么久？是什么证据最终让它无法维持？",
+    "personIds": [
+      "stahl",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ]
+  },
+  {
+    "id": "ev-becher-terra-pinguis",
+    "label": "燃烧逸出『油性土』",
+    "statement": "贝歇尔认为可燃物含有一种油性的土，燃烧时它逸出，留下灰烬。",
+    "kind": "theory",
+    "archiveId": "becher-terra-pinguis-1669",
+    "quote": "其中一种油性的、可燃的土，存在于一切可燃物中",
+    "personIds": [
+      "becher"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "terra-pinguis"
+    ]
+  },
+  {
+    "id": "ev-becher-calcination-loss",
+    "label": "煅灰加木炭可恢复金属",
+    "statement": "金属煅烧时失去油性土，煅灰与富含油性土的木炭共热便恢复金属形态。",
+    "kind": "observation",
+    "archiveId": "becher-terra-pinguis-1669",
+    "quote": "金属煅烧时失去的正是这种成分；若把煅灰与富含油性土的木炭共热，它便重新获得该成分而恢复金属的形态。",
+    "personIds": [
+      "becher"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "terra-pinguis"
+    ],
+    "crossLinks": [
+      "ev-stahl-calx-metal-reverse"
+    ]
   }
 ]

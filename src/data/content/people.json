@@ -68,5 +68,75 @@
     "bio": "与拉瓦锡等人合作制定新的化学命名法，使物质名称与新的氧化理论体系一致，从而把理论写进了语言本身。",
     "monogram": "居",
     "color": "#6b4a4a"
+  },
+  {
+    "id": "becher",
+    "name": "约翰·约阿希姆·贝歇尔",
+    "nameOriginal": "Johann Joachim Becher",
+    "lifespan": "1635–1682",
+    "role": "德国医生、炼金术士与化学家",
+    "bio": "提出物质由几种『土』构成，其中『油性土』在燃烧时逸出。这一设想后来被施塔尔发展为燃素说，是燃素说的直接前身。",
+    "monogram": "贝",
+    "color": "#7a6a4a"
+  },
+  {
+    "id": "macquer",
+    "name": "皮埃尔-约瑟夫·麦凯",
+    "nameOriginal": "Pierre-Joseph Macquer",
+    "lifespan": "1718–1784",
+    "role": "法国化学家、《化学辞典》作者",
+    "bio": "18世纪法国化学的权威教科书作者，系统阐述燃素说。他的辞典是当时化学术语与理论的通行参考。",
+    "monogram": "麦",
+    "color": "#5a6a5a"
+  },
+  {
+    "id": "laplace",
+    "name": "皮埃尔-西蒙·拉普拉斯",
+    "nameOriginal": "Pierre-Simon Laplace",
+    "lifespan": "1749–1827",
+    "role": "法国数学家、物理学家",
+    "bio": "与拉瓦锡合作研究热与燃烧，设计冰量热器，把定量测量引入热学研究，并支持热质说。",
+    "monogram": "拉普",
+    "color": "#4a5a7a"
+  },
+  {
+    "id": "berthollet",
+    "name": "克洛德·路易·贝托莱",
+    "nameOriginal": "Claude Louis Berthollet",
+    "lifespan": "1748–1822",
+    "role": "法国化学家、命名法合作者",
+    "bio": "与拉瓦锡等人共同制定1787年化学命名法；后来以研究化学反应的可逆性与亲和力闻名。",
+    "monogram": "托",
+    "color": "#6a5a7a"
+  },
+  {
+    "id": "fourcroy",
+    "name": "安托万-弗朗索瓦·德·富克鲁瓦",
+    "nameOriginal": "Antoine-François de Fourcroy",
+    "lifespan": "1755–1809",
+    "role": "法国化学家、教科书作者、命名法合作者",
+    "bio": "参与1787年化学命名法；以清晰的教学著作把新的化学体系传播给下一代研究者。",
+    "monogram": "富",
+    "color": "#6a6a4a"
+  },
+  {
+    "id": "ingenhousz",
+    "name": "扬·英根豪斯",
+    "nameOriginal": "Jan Ingenhousz",
+    "lifespan": "1730–1799",
+    "role": "荷兰医生、植物生理学家",
+    "bio": "以实验表明植物在光照下放出脱燃素空气（氧），在黑暗中则放出有害气体，把气体化学带进了对生命的研究。",
+    "monogram": "英",
+    "color": "#3f6b5a"
+  },
+  {
+    "id": "kirwan",
+    "name": "理查德·柯万",
+    "nameOriginal": "Richard Kirwan",
+    "lifespan": "1733–1812",
+    "role": "爱尔兰化学家、燃素说的主要辩护者",
+    "bio": "1787年著文系统捍卫燃素说。在拉瓦锡一派逐条反驳之后，他于1791年公开承认新理论。",
+    "monogram": "柯",
+    "color": "#7a4a3a"
   }
 ]

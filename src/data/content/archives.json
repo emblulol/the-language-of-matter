@@ -12,6 +12,11 @@
       "license": "公有领域",
       "authenticity": "paraphrase"
     },
+    "original": {
+      "lang": "de",
+      "label": "德文原文术语（史料关键词，非整句引文）",
+      "text": "Feuerluft"
+    },
     "translation": {
       "lang": "zh",
       "label": "编者据原文意译（非逐字译文）",
@@ -23,12 +28,25 @@
     "evidenceIds": [
       "ev-scheele-prep-fire-air",
       "ev-scheele-candle-bright",
+      "ev-scheele-two-ways-same-air",
       "ev-scheele-fire-air-framework"
     ],
-    "personIds": ["scheele"],
-    "experimentIds": ["exp-scheele-nitrate"],
-    "theoryIds": ["phlogiston", "dephlogisticated-air"],
-    "tags": ["火空气", "制备", "燃素说", "气体收集"]
+    "personIds": [
+      "scheele"
+    ],
+    "experimentIds": [
+      "exp-scheele-nitrate"
+    ],
+    "theoryIds": [
+      "phlogiston",
+      "dephlogisticated-air"
+    ],
+    "tags": [
+      "火空气",
+      "制备",
+      "燃素说",
+      "气体收集"
+    ]
   },
   {
     "id": "priestley-1775",
@@ -43,10 +61,15 @@
       "license": "公有领域",
       "authenticity": "paraphrase"
     },
+    "original": {
+      "lang": "en",
+      "label": "英文原文术语（史料关键词，非整句引文）",
+      "text": "dephlogisticated air"
+    },
     "translation": {
       "lang": "zh",
       "label": "编者据原文意译（非逐字译文）",
-      "text": "1774年8月1日，我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上。加热后，一种气体从汞灰中释出。我把蜡烛放入这种气体，它燃烧得异常明亮；把燃烧的木炭放进去，木炭也猛烈燃烧。\n\n我依据燃素说称之为『脱燃素空气』：既然它支持燃烧的能力如此之强，那一定是因为它已经除去了燃素，因而能贪婪地吸收可燃物放出的燃素。"
+      "text": "1774年8月1日，我用一枚直径十二英寸的凸透镜把阳光聚到少量红色氧化汞上。加热后，一种气体从汞灰中释出。我把蜡烛放入这种气体，它燃烧得异常明亮；同样的蜡烛在普通空气中则很快熄灭。把燃烧的木炭放进去，木炭也猛烈燃烧。\n\n这种气体似乎特别适合呼吸。我把一只小鼠放进去，它存活的时间比在等量的普通空气中长得多；我自己也吸了几口，觉得呼吸格外轻松。\n\n我依据燃素说称之为『脱燃素空气』：既然它支持燃烧的能力如此之强，那一定是因为它已经除去了燃素，因而能贪婪地吸收可燃物放出的燃素。"
     },
     "context": "普利斯特里在1774年8月用聚光镜加热氧化汞，得到一种使蜡烛燃烧更亮的气体，这是氧气发现史上著名的实验。他终生坚持燃素说，把它称为脱燃素空气。同年10月他在巴黎与拉瓦锡会面并谈及这一实验。",
     "summary": "普利斯特里以聚光镜加热氧化汞制得脱燃素空气，并用燃素说解释它。",
@@ -55,12 +78,26 @@
       "ev-priestley-mercury-oxide-heat",
       "ev-priestley-candle-bright",
       "ev-priestley-identify-by-burning",
+      "ev-priestley-mouse-respiration",
       "ev-priestley-dephlogisticated-claim"
     ],
-    "personIds": ["priestley", "lavoisier"],
-    "experimentIds": ["exp-priestley-mercury-oxide"],
-    "theoryIds": ["phlogiston", "dephlogisticated-air"],
-    "tags": ["脱燃素空气", "氧化汞", "聚光镜", "氧气发现"]
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
+    "theoryIds": [
+      "phlogiston",
+      "dephlogisticated-air"
+    ],
+    "tags": [
+      "脱燃素空气",
+      "氧化汞",
+      "聚光镜",
+      "氧气发现"
+    ]
   },
   {
     "id": "lavoisier-tin-1774",
@@ -87,10 +124,23 @@
       "ev-lavoisier-calx-heavier",
       "ev-lavoisier-phlogiston-difficulty"
     ],
-    "personIds": ["lavoisier", "priestley"],
-    "experimentIds": ["exp-lavoisier-tin"],
-    "theoryIds": ["phlogiston", "oxygen-theory"],
-    "tags": ["定量", "质量守恒", "煅烧", "锡"]
+    "personIds": [
+      "lavoisier",
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-tin"
+    ],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ],
+    "tags": [
+      "定量",
+      "质量守恒",
+      "煅烧",
+      "锡"
+    ]
   },
   {
     "id": "stahl-phlogiston-1703",
@@ -105,6 +155,11 @@
       "license": "公有领域",
       "authenticity": "paraphrase"
     },
+    "original": {
+      "lang": "la",
+      "label": "拉丁文原文术语（史料关键词，非整句引文）",
+      "text": "phlogiston"
+    },
     "translation": {
       "lang": "zh",
       "label": "编者据其论述意译",
@@ -113,11 +168,24 @@
     "context": "燃素说是18世纪化学的主流框架，能统一解释大量现象。它的困难在于：金属煅烧后质量增加，而按该理论应当减少；此外密闭容器内空气体积的减少也难以说明。",
     "summary": "施塔尔系统表述燃素说：燃烧是燃素逸出，煅烧是金属失去燃素。",
     "place": "哈雷",
-    "evidenceIds": ["ev-stahl-combustible-principle", "ev-stahl-calx-metal-reverse"],
-    "personIds": ["stahl", "black"],
+    "evidenceIds": [
+      "ev-stahl-combustible-principle",
+      "ev-stahl-calx-metal-reverse"
+    ],
+    "personIds": [
+      "stahl",
+      "black"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"],
-    "tags": ["燃素", "煅灰", "冶炼", "理论"]
+    "theoryIds": [
+      "phlogiston"
+    ],
+    "tags": [
+      "燃素",
+      "煅灰",
+      "冶炼",
+      "理论"
+    ]
   },
   {
     "id": "editor-phlogiston-primer",
@@ -138,10 +206,1077 @@
     },
     "context": "本条目是编者材料，用于提示玩家不要把历史理论简单地当作『错误』。请把它与史料本身区分开来。",
     "summary": "燃素说有其解释吸引力；它的危机来自定量测量。",
-    "evidenceIds": ["ev-editor-theory-not-stupid"],
-    "personIds": ["stahl", "lavoisier"],
+    "evidenceIds": [
+      "ev-editor-theory-not-stupid",
+      "ev-editor-phlogiston-crisis"
+    ],
+    "personIds": [
+      "stahl",
+      "lavoisier"
+    ],
     "experimentIds": [],
-    "theoryIds": ["phlogiston"],
-    "tags": ["编者", "理论评价", "方法论"]
+    "theoryIds": [
+      "phlogiston"
+    ],
+    "tags": [
+      "编者",
+      "理论评价",
+      "方法论"
+    ]
+  },
+  {
+    "id": "macquer-dictionnaire-1766",
+    "title": "《化学辞典》『燃素』条目（节选）",
+    "titleOriginal": "Dictionnaire de chymie",
+    "year": 1766,
+    "yearLabel": "1766年",
+    "authorId": "macquer",
+    "kind": "treatise",
+    "source": {
+      "citation": "Macquer, Dictionnaire de chymie (Paris, 1766)，『燃素』条目",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "fr",
+      "label": "法文原文术语（史料关键词，非整句引文）",
+      "text": "phlogistique"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "燃素是一种极细的、可燃的物质，几乎存在于所有可燃物体之中。物体燃烧时，燃素以火焰的形式逸出；物体失去燃素，便不再可燃。金属煅烧时失去燃素而变成煅灰，煅灰与木炭共热则重新获得燃素而还原为金属。\n\n因此，燃素是解释燃烧、煅烧与冶炼的统一原则；凡讨论化学变化，都应以这一原则为出发点。"
+    },
+    "context": "麦凯的《化学辞典》是18世纪中叶法国化学的权威参考书。它说明燃素说在当时并非边缘猜想，而是通行的教科书内容。",
+    "summary": "18世纪中叶的权威辞典把燃素当作解释一切燃烧现象的统一原则。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-macquer-chemistry-teaching",
+      "ev-macquer-phlogiston-orthodox"
+    ],
+    "personIds": [
+      "macquer"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston"
+    ],
+    "tags": [
+      "辞典",
+      "教科书",
+      "燃素",
+      "共同体"
+    ]
+  },
+  {
+    "id": "black-1756",
+    "title": "关于镁白、生石灰及其它碱性物质的实验（节选）",
+    "titleOriginal": "Experiments upon Magnesia Alba, Quick-lime, and other Alcaline Substances",
+    "year": 1756,
+    "yearLabel": "1754–1756年",
+    "authorId": "black",
+    "kind": "treatise",
+    "source": {
+      "citation": "Black, Experiments upon Magnesia Alba, Quick-lime, and other Alcaline Substances (Edinburgh, 1756)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "en",
+      "label": "英文原文术语（史料关键词，非整句引文）",
+      "text": "fixed air"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我加热一定量的镁白，它失去一部分质量，同时放出一种弹性流体，我称之为固定空气。这种空气可以从白垩、镁白等物质中用酸或加热驱出，也可以被石灰水吸收；石灰水遇到它便变浑浊。\n\n固定空气不能支持燃烧，动物在其中会很快死亡。把生石灰与固定空气结合，又得到温和的碱性物质，其质量恰好增加了所吸收的固定空气的质量。"
+    },
+    "context": "布莱克用天平把『看不见的气体』纳入质量核算：物质失去的重量与被驱出的固定空气相当。这是气体化学走向定量化的关键一步。",
+    "summary": "布莱克以称量证明固定空气有重量、可被吸收，并能被石灰水识别。",
+    "place": "爱丁堡",
+    "evidenceIds": [
+      "ev-black-fixed-air-release",
+      "ev-black-limewater-milky",
+      "ev-black-fixed-air-extinguishes",
+      "ev-black-fixed-air-weight"
+    ],
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air",
+      "phlogiston"
+    ],
+    "tags": [
+      "固定空气",
+      "定量",
+      "石灰水",
+      "气体"
+    ]
+  },
+  {
+    "id": "cavendish-factitious-air-1766",
+    "title": "关于人造空气的三篇论文（节选）",
+    "titleOriginal": "Three Papers, Containing Experiments on Factitious Air",
+    "year": 1766,
+    "yearLabel": "1766年",
+    "authorId": "cavendish",
+    "kind": "treatise",
+    "source": {
+      "citation": "Cavendish, Three Papers, Containing Experiments on Factitious Air (Philosophical Transactions, 1766)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "en",
+      "label": "英文原文术语（史料关键词，非整句引文）",
+      "text": "inflammable air"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "把锌、铁或锡溶于稀硫酸或稀盐酸，可以得到一种可燃的空气。它燃烧时火焰呈淡蓝色，几乎不留下残余；它远比普通空气轻，我测得它的密度约为普通空气的十一分之一。\n\n我倾向于认为，这种可燃空气就是燃素本身，或者是燃素与水结合而成的物质。"
+    },
+    "context": "卡文迪许以测量气体密度著称。他把可燃空气与燃素联系起来，这一解释后来被他自己关于水的研究所动摇。",
+    "summary": "卡文迪许制取并称量可燃空气，认为它可能就是燃素本身。",
+    "place": "伦敦",
+    "evidenceIds": [
+      "ev-cavendish-metal-acid-gas",
+      "ev-cavendish-inflammable-density",
+      "ev-cavendish-phlogiston-identification"
+    ],
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-inflammable-air"
+    ],
+    "theoryIds": [
+      "inflammable-air",
+      "phlogiston"
+    ],
+    "tags": [
+      "可燃空气",
+      "密度",
+      "燃素",
+      "定量"
+    ]
+  },
+  {
+    "id": "cavendish-air-experiments-1784",
+    "title": "空气的实验（节选）",
+    "titleOriginal": "Experiments on Air",
+    "year": 1784,
+    "yearLabel": "1781年实验，1783–1784年报告",
+    "authorId": "cavendish",
+    "kind": "treatise",
+    "source": {
+      "citation": "Cavendish, Experiments on Air (Philosophical Transactions, 1784)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我把可燃空气与脱燃素空气混合，用电火花点燃，容器内壁出现水珠。若两种空气的比例适当，几乎全部消失，只余极少量气体；我测得可燃空气与脱燃素空气的体积比约为二比一。\n\n我仍然以燃素说解释这一结果：水是脱燃素空气与燃素结合的产物，因此两种空气相合便生成了水。"
+    },
+    "context": "水由两种气体生成，这直接动摇了『水是元素』的旧观念。卡文迪许的实验极为精确，但他仍试图用燃素说容纳这一结果，而拉瓦锡则把它当作否定燃素说的证据。",
+    "summary": "可燃空气与脱燃素空气燃烧生成水，比例约为二比一，但卡文迪许仍用燃素说解释。",
+    "place": "伦敦",
+    "evidenceIds": [
+      "ev-cavendish-water-droplets",
+      "ev-cavendish-water-proportion",
+      "ev-cavendish-water-phlogiston-explain"
+    ],
+    "personIds": [
+      "cavendish",
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-cavendish-water-synthesis"
+    ],
+    "theoryIds": [
+      "inflammable-air",
+      "dephlogisticated-air",
+      "phlogiston"
+    ],
+    "tags": [
+      "水",
+      "合成",
+      "燃素说",
+      "定量"
+    ]
+  },
+  {
+    "id": "priestley-1774-vol1",
+    "title": "对各类空气的实验与观察（第一卷，节选）",
+    "titleOriginal": "Experiments and Observations on Different Kinds of Air, Vol. I",
+    "year": 1774,
+    "yearLabel": "1772年实验，1774年出版",
+    "authorId": "priestley",
+    "kind": "treatise",
+    "source": {
+      "citation": "Priestley, Experiments and Observations on Different Kinds of Air, Vol. I (London, 1774)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我在1772年发现，把亚硝空气与普通空气混合，混合物的体积会缩小，并出现红褐色的烟雾。空气越『好』，缩小的体积越大；因此可以用这种办法比较不同空气的性质。\n\n同一座城镇不同地方的空气，以及不同天气下的空气，用这种方法测得的『好坏』并不相同。可见普通空气并不是一种处处均匀的单一物质。"
+    },
+    "context": "亚硝空气检验法（一氧化氮与空气中的氧生成红棕色二氧化氮）使空气的『好坏』第一次可以被量化比较，也让人们开始怀疑空气的单一性。",
+    "summary": "普利斯特里用亚硝空气检验空气的『好坏』，发现普通空气并不均匀。",
+    "place": "英国，利兹",
+    "evidenceIds": [
+      "ev-priestley-air-test-quantity",
+      "ev-priestley-nitrous-air-test",
+      "ev-priestley-common-air-not-uniform"
+    ],
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-nitrous-air"
+    ],
+    "theoryIds": [],
+    "tags": [
+      "亚硝空气",
+      "检验法",
+      "空气成分",
+      "识别"
+    ]
+  },
+  {
+    "id": "priestley-letter-lavoisier-1774",
+    "title": "普利斯特里致拉瓦锡的信（编者重构）",
+    "titleOriginal": "Letter from Joseph Priestley to Antoine Lavoisier (reconstructed)",
+    "year": 1774,
+    "yearLabel": "1774年10月（巴黎会面后）",
+    "authorId": "priestley",
+    "kind": "letter",
+    "source": {
+      "citation": "据 Priestley, Experiments and Observations on Different Kinds of Air, Vol. II (1775) 及1774年10月巴黎会面记载重构；非逐字原文",
+      "license": "公有领域（重构文本为游戏原创）",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料重构的通信（非逐字原文）",
+      "text": "先生：\n\n本月在巴黎与您相见时，我曾提到一种从红色汞灰中受热放出的空气。它使蜡烛燃烧得异常明亮，也使呼吸变得轻快。我认为这是一种除去了燃素的空气，故称之为脱燃素空气。\n\n我冒昧提醒您，这些实验是我先做的；若您要使用它们，请注明出自我的报告。我很快会把它们付印。\n\n顺致敬意。"
+    },
+    "context": "1774年10月，普利斯特里随赞助人谢尔本站访问巴黎，与拉瓦锡会面并谈到加热汞灰所得的气体。这封信是编者依据这段有明确记载的交往重构的，措辞并非原文。",
+    "summary": "重构的通信：普利斯特里向拉瓦锡报告脱燃素空气，并提醒优先权。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-priestley-letter-told-lavoisier",
+      "ev-priestley-letter-priority-claim"
+    ],
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "dephlogisticated-air"
+    ],
+    "tags": [
+      "书信",
+      "优先权",
+      "巴黎",
+      "重构"
+    ]
+  },
+  {
+    "id": "lavoisier-sealed-note-1772",
+    "title": "提交法兰西科学院的密封件",
+    "titleOriginal": "Pli cacheté déposé à l'Académie royale des sciences",
+    "year": 1772,
+    "yearLabel": "1772年11月1日",
+    "authorId": "lavoisier",
+    "kind": "letter",
+    "source": {
+      "citation": "Lavoisier, pli cacheté déposé à l'Académie royale des sciences, 1er novembre 1772（编者据其内容意译）",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据密封件内容意译（非逐字译文）",
+      "text": "我把这份说明封存于科学院，以备日后查阅。\n\n我发现，硫与磷在燃烧时都明显增加了质量，而增加的重量只能来自被固定下来的空气。金属煅烧时也发生类似的情况。这一事实说明，燃烧与煅烧并不是某种可燃成分的逸出，而更像是空气的参与。\n\n我暂不公布细节，但希望以此确认我在这条思路上的优先地位。"
+    },
+    "context": "把写好的说明密封交给科学院，是18世纪法国学者确立优先权的常见做法。拉瓦锡以此记录了他关于燃烧增重与空气参与的最初想法。",
+    "summary": "1772年的密封件：拉瓦锡记录燃烧增重来自空气，并声明优先权。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-sealed-weight",
+      "ev-lavoisier-sealed-priority"
+    ],
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "tags": [
+      "密封件",
+      "优先权",
+      "增重",
+      "空气"
+    ]
+  },
+  {
+    "id": "lavoisier-easter-memoir-1775",
+    "title": "关于与金属煅烧时结合、并使其增重的要素的性质",
+    "titleOriginal": "Mémoire sur la nature du principe qui se combine avec les métaux pendant leur calcination",
+    "year": 1775,
+    "yearLabel": "1775年4月（复活节论文）",
+    "authorId": "lavoisier",
+    "kind": "treatise",
+    "source": {
+      "citation": "Lavoisier, Mémoire sur la nature du principe qui se combine avec les métaux pendant leur calcination (lu en 1775)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "fr",
+      "label": "法文原文术语（史料关键词，非整句引文）",
+      "text": "principe qui se combine avec les métaux"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "金属煅烧时，空气中最宜于呼吸的那一部分与金属结合，使其质量增加；剩下的部分则不能支持燃烧。\n\n普利斯特里先生曾向我谈起类似的实验。但把这一现象解释为一种独立的空气成分，并据以说明燃烧与煅烧的整体机制，是我在这里提出的。我此前未见到有人把增重、空气减少与呼吸联系起来。"
+    },
+    "context": "这篇复活节论文首次把普利斯特里的实验纳入新的解释框架，也开启了两人关于优先权的长期摩擦。",
+    "summary": "拉瓦锡把煅烧解释为金属与『最宜呼吸的空气』结合，并主张解释的优先权。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-easter-principle",
+      "ev-lavoisier-easter-priority"
+    ],
+    "personIds": [
+      "lavoisier",
+      "priestley"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "tags": [
+      "复活节论文",
+      "优先权",
+      "煅烧",
+      "呼吸"
+    ]
+  },
+  {
+    "id": "lavoisier-mercury-12day",
+    "title": "水银加热十二天的实验记录",
+    "year": 1775,
+    "yearLabel": "约1775年",
+    "authorId": "lavoisier",
+    "kind": "lab_note",
+    "source": {
+      "citation": "Lavoisier, 实验笔记（约1775年），后写入1777年《燃烧总论》",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据实验笔记意译（非逐字译文）",
+      "text": "我把四盎司水银封入曲颈甑，甑颈弯入水银槽，连续加热十二天。水银表面逐渐生成红色粉末，同时容器内空气的体积减少了约六分之一。\n\n我把剩余的空气取出试验：蜡烛在其中立刻熄灭，动物在其中很快窒息。随后我加热那些红色粉末，又有一种气体放出；把蜡烛放进去，它燃烧得极为明亮。\n\n由此可见，普通空气至少由两种成分组成：一种能支持燃烧与呼吸，另一种不能。"
+    },
+    "context": "这个持续十二天的实验以体积和质量的连续记录，把『空气减少』与『汞灰生成』联系在同一封闭系统内。",
+    "summary": "十二天实验：空气减少约六分之一，剩余部分不能支持燃烧，红色粉末加热又放出支持燃烧的气体。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-12day-air-loss",
+      "ev-lavoisier-12day-residual",
+      "ev-lavoisier-12day-two-parts"
+    ],
+    "personIds": [
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-mercury-12day"
+    ],
+    "theoryIds": [
+      "oxygen-theory"
+    ],
+    "tags": [
+      "十二天实验",
+      "水银",
+      "定量",
+      "空气成分"
+    ]
+  },
+  {
+    "id": "lavoisier-reflections-phlogiston-1783",
+    "title": "关于燃素的思考",
+    "titleOriginal": "Réflexions sur le phlogistique",
+    "year": 1783,
+    "yearLabel": "1783年宣读，1786年刊行",
+    "authorId": "lavoisier",
+    "kind": "treatise",
+    "source": {
+      "citation": "Lavoisier, Réflexions sur le phlogistique (1783)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我在1777年提出的燃烧理论，至今没有遇到真正的困难。相反，只要采用我的解释，一切现象都能说明，无需引入燃素。\n\n水曾经被视为一种元素。但把可燃空气与脱燃素空气一同燃烧，得到的却是水。若水真是元素，它便不可能由两种空气合成。燃素说无法说明这一点，而我的学说可以。"
+    },
+    "context": "1783年，拉瓦锡与拉普拉斯重复了卡文迪许的水合成实验，随后写下这篇全面否定燃素的文章。",
+    "summary": "拉瓦锡宣称无需燃素即可解释一切，并以水的合成作为对燃素说的致命反驳。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-reflection-phlogiston",
+      "ev-lavoisier-reflection-water"
+    ],
+    "personIds": [
+      "lavoisier",
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ],
+    "tags": [
+      "反燃素",
+      "水",
+      "理论",
+      "1783"
+    ]
+  },
+  {
+    "id": "lavoisier-laplace-heat-1783",
+    "title": "关于热的论文（节选）",
+    "titleOriginal": "Mémoire sur la chaleur",
+    "year": 1783,
+    "yearLabel": "1783年",
+    "authorId": "lavoisier",
+    "kind": "treatise",
+    "source": {
+      "citation": "Lavoisier & Laplace, Mémoire sur la chaleur (1783)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我们设计了一种量热装置：把待测物体放在冰层中间，通过融化的冰量来度量放出的热。燃烧、煅烧与动物呼吸放出的热，都可以用同一方法比较。\n\n一只豚鼠在单位时间内放出的热，与它消耗脱燃素空气、生成固定空气的量相关。由此看来，呼吸与燃烧在化学上是同一类过程，只是进行得更缓慢。"
+    },
+    "context": "拉瓦锡与拉普拉斯把『热』也纳入定量研究，但他们仍然把热看作一种称为热质的流体。",
+    "summary": "冰量热器把燃烧与呼吸放出的热放在同一尺度上比较。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-laplace-ice-calorimeter",
+      "ev-laplace-respiration-combustion"
+    ],
+    "personIds": [
+      "lavoisier",
+      "laplace"
+    ],
+    "experimentIds": [
+      "exp-lavoisier-laplace-ice-calorimeter"
+    ],
+    "theoryIds": [
+      "caloric",
+      "oxygen-theory"
+    ],
+    "tags": [
+      "量热学",
+      "呼吸",
+      "热质",
+      "定量"
+    ]
+  },
+  {
+    "id": "lavoisier-traite-1789",
+    "title": "化学基本论述（节选）",
+    "titleOriginal": "Traité élémentaire de chimie",
+    "year": 1789,
+    "yearLabel": "1789年",
+    "authorId": "lavoisier",
+    "kind": "treatise",
+    "source": {
+      "citation": "Lavoisier, Traité élémentaire de chimie (Paris, 1789)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "fr",
+      "label": "法文原文术语（史料关键词，非整句引文）",
+      "text": "calorique, oxygène, azote, hydrogène"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "在自然界中，无中不能生有，物质的总量在每一次化学变化前后都保持不变；元素的种类与数量不变，只是组合方式改变了。\n\n我把当时已知不能再分解的物质列为元素，包括氧、氮、氢等；燃素不在其中，因为它从未被分离出来，也从未被称量过。\n\n我采用新的命名法：名称应当直接说明物质由什么组成，而不是沿袭旧日含义不明的叫法。"
+    },
+    "context": "《化学基本论述》把质量守恒、元素表与新命名法合成一部教科书，使新的化学体系可以被学习与传播。",
+    "summary": "拉瓦锡的总纲：质量守恒、元素表与新命名法构成新的化学体系。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-lavoisier-conservation-mass",
+      "ev-lavoisier-element-list",
+      "ev-lavoisier-traite-naming"
+    ],
+    "personIds": [
+      "lavoisier",
+      "guyton"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory",
+      "conservation-of-mass",
+      "chemical-nomenclature"
+    ],
+    "tags": [
+      "教科书",
+      "质量守恒",
+      "元素表",
+      "命名法"
+    ]
+  },
+  {
+    "id": "guyton-nomenclature-1782",
+    "title": "论化学命名：完善术语体系的必要性",
+    "titleOriginal": "Mémoire sur les dénominations chimiques",
+    "year": 1782,
+    "yearLabel": "1782年",
+    "authorId": "guyton",
+    "kind": "treatise",
+    "source": {
+      "citation": "Guyton de Morveau, Mémoire sur les dénominations chimiques (1782)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "今日化学的名称大半来自炼金术时代，既不说明组成，又彼此矛盾。同一种物质常有数个名字，不同物质却共用一个名字，这使初学者无所适从。\n\n我主张，名称应当由物质的组成决定：把酸与碱生成的物质称为『盐』，把金属与空气结合的产物称为『氧化物』。名称一旦统一，理论便更容易被理解。\n\n当然，旧习惯根深蒂固，改革必然遭到反对。"
+    },
+    "context": "居东·德·莫尔沃的这篇论文经拉瓦锡推动，最终发展为1787年的《化学命名法》，由他与拉瓦锡、贝托莱、富克鲁瓦共同署名。",
+    "summary": "居东主张按组成重新命名化学物质，为1787年命名法铺路。",
+    "place": "第戎",
+    "evidenceIds": [
+      "ev-guyton-naming-rules",
+      "ev-guyton-naming-opposition"
+    ],
+    "personIds": [
+      "guyton",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature"
+    ],
+    "tags": [
+      "命名法",
+      "术语",
+      "改革",
+      "共同体"
+    ]
+  },
+  {
+    "id": "nomenclature-1787",
+    "title": "化学命名法（节选）",
+    "titleOriginal": "Méthode de nomenclature chimique",
+    "year": 1787,
+    "yearLabel": "1787年",
+    "authorId": "guyton",
+    "kind": "treatise",
+    "source": {
+      "citation": "Morveau, Lavoisier, Berthollet & Fourcroy, Méthode de nomenclature chimique (Paris, 1787)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "fr",
+      "label": "法文原文术语（史料关键词，非整句引文）",
+      "text": "oxygène, hydrogène"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "我们给每一种简单物质一个固定的名称。氧、氮、氢、碳、硫、磷等，都是简单物质；它们与其它物质结合后的产物，则按组成命名，例如氧化物、酸、盐。\n\n名称不是中立的标签。采用新的名称，就是接受新的理论：说『金属煅烧时吸收了氧』，与说『金属失去了燃素』，不可能同时为真。\n\n我们相信，统一的语言会让化学成为人人可以学习的科学。"
+    },
+    "context": "1787年的《化学命名法》把理论写进了语言。旧派化学家因此批评说，这是用名称强加学说。",
+    "summary": "《化学命名法》以组成原则重建化学语言，使新理论随名称一起传播。",
+    "place": "巴黎",
+    "evidenceIds": [
+      "ev-nomenclature-principles",
+      "ev-nomenclature-adoption"
+    ],
+    "personIds": [
+      "guyton",
+      "lavoisier",
+      "berthollet",
+      "fourcroy"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "chemical-nomenclature",
+      "oxygen-theory"
+    ],
+    "tags": [
+      "命名法",
+      "氧",
+      "理论",
+      "共同体"
+    ]
+  },
+  {
+    "id": "kirwan-essay-phlogiston-1787",
+    "title": "论燃素与酸的组成（节选）",
+    "titleOriginal": "An Essay on Phlogiston, and the Constitution of Acids",
+    "year": 1787,
+    "yearLabel": "1787年（1788年法译本附拉瓦锡一派的反驳评注）",
+    "authorId": "kirwan",
+    "kind": "debate",
+    "source": {
+      "citation": "Kirwan, An Essay on Phlogiston, and the Constitution of Acids (London, 1787)；法译本附拉瓦锡等人的反驳评注",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "拉瓦锡先生的新学说看似简洁，却有不少困难：金属溶解于酸时放出的可燃空气，若说它来自水，那水又从何而来？我的解释是，可燃空气就是燃素，酸是燃素与某些基质的化合物。\n\n新派学者改变了名称，却没有真正回应这些实验。用一套新词汇宣布旧理论已死，这并不是论证。"
+    },
+    "context": "柯万是当时最有力的燃素说辩护者。拉瓦锡的妻子玛丽-安娜把这本书译成法文，拉瓦锡等人在译注中逐条反驳；柯万于1791年公开承认新理论。",
+    "summary": "柯万从实验与命名两方面捍卫燃素说，拉瓦锡一派以译注逐条反驳。",
+    "place": "伦敦",
+    "evidenceIds": [
+      "ev-kirwan-defense",
+      "ev-kirwan-naming-objection"
+    ],
+    "personIds": [
+      "kirwan",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory",
+      "chemical-nomenclature"
+    ],
+    "tags": [
+      "争论",
+      "燃素",
+      "反驳",
+      "共同体"
+    ]
+  },
+  {
+    "id": "instrument-burning-lens",
+    "title": "仪器：十二英寸聚光镜",
+    "year": 1774,
+    "yearLabel": "1770年代",
+    "authorId": "priestley",
+    "kind": "instrument",
+    "source": {
+      "citation": "据 Priestley, Experiments and Observations on Different Kinds of Air (1774–1775) 中对聚光镜的描述意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "我用一枚直径约十二英寸的凸透镜，把阳光聚在需要加热的物体上。与火炉不同，透镜加热不引入燃料，也不会带来燃烧产生的烟气和空气，因此适合研究受热放出的气体。\n\n缺点是完全依赖晴朗的天气。阴天时，我常常要等上很久，才能得到一个足够热的焦点。"
+    },
+    "context": "聚光镜是18世纪气体化学的重要工具。它使研究者能在不引入燃烧产物的情况下加热物质。",
+    "summary": "聚光镜可以在不引入燃料产物的情况下加热物质，但依赖晴天。",
+    "place": "英国，威尔特郡",
+    "evidenceIds": [
+      "ev-burning-lens-heat",
+      "ev-burning-lens-limits"
+    ],
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
+    "theoryIds": [],
+    "tags": [
+      "仪器",
+      "聚光镜",
+      "加热",
+      "实验条件"
+    ]
+  },
+  {
+    "id": "instrument-pneumatic-trough",
+    "title": "仪器：集气槽与水银槽",
+    "year": 1772,
+    "yearLabel": "1770年代",
+    "authorId": "priestley",
+    "kind": "instrument",
+    "source": {
+      "citation": "据 Priestley 对集气装置与 Cavendish 使用水银槽的记载意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "把玻璃瓶倒扣在盛水的槽中，瓶口浸在水下，受热放出的气体便进入瓶中，并置换出水。用排水法可以方便地收集不溶于水的气体。\n\n有些气体易溶于水（例如固定空气和碱性空气），排水法便无法收集。这时改用水银槽：水银不溶解这些气体，收集到的气体也更纯净。"
+    },
+    "context": "集气槽的改进使气体可以像固体、液体一样被称量、储存和比较，是气体化学成为一门定量科学的技术前提。",
+    "summary": "排水法与水银槽让不同溶解性的气体都能被收集和比较。",
+    "place": "英国",
+    "evidenceIds": [
+      "ev-trough-water-collect",
+      "ev-trough-mercury-collect"
+    ],
+    "personIds": [
+      "priestley",
+      "cavendish"
+    ],
+    "experimentIds": [],
+    "theoryIds": [],
+    "tags": [
+      "仪器",
+      "集气槽",
+      "水银槽",
+      "气体收集"
+    ]
+  },
+  {
+    "id": "substance-red-mercuric-oxide",
+    "title": "物质：红色氧化汞（汞灰）",
+    "year": 1774,
+    "yearLabel": "1770年代",
+    "authorId": "priestley",
+    "kind": "substance",
+    "source": {
+      "citation": "据 Priestley 与 Lavoisier 对红色汞灰的记载意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "把水银在空气中长时间加热，它会慢慢变成一种红色粉末，古人称之为汞灰，或红色沉淀。\n\n这种粉末受热时又会放出气体，并在容器壁上留下亮晶晶的水银。它既能由金属与空气结合生成，也能在加热时把那种气体交还出来，是研究燃烧与煅烧的关键物质。"
+    },
+    "context": "红色氧化汞是18世纪气体研究中最常用的原料之一。普利斯特里的关键实验与拉瓦锡的十二天实验都以它为核心。",
+    "summary": "红色汞灰能由水银与空气生成，加热又放出气体并留下水银。",
+    "place": "英国与法国",
+    "evidenceIds": [
+      "ev-red-oxide-preparation",
+      "ev-red-oxide-heating-releases-gas"
+    ],
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide",
+      "exp-lavoisier-mercury-12day"
+    ],
+    "theoryIds": [],
+    "tags": [
+      "物质",
+      "氧化汞",
+      "汞灰",
+      "制备"
+    ]
+  },
+  {
+    "id": "substance-fixed-air",
+    "title": "物质：固定空气",
+    "year": 1756,
+    "yearLabel": "1750年代",
+    "authorId": "black",
+    "kind": "substance",
+    "source": {
+      "citation": "据 Black, Experiments upon Magnesia Alba... (1756) 意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "固定空气存在于白垩、镁白等物质之中。用酸处理这些物质，或把它们强热，固定空气便释放出来。\n\n它能使石灰水变浑浊，能使烛火熄灭，动物吸入后会死亡。它与普通空气不同，是一种可以被『固定』在固体里、又可以重新放出的弹性流体。"
+    },
+    "context": "布莱克以天平证明固定空气有重量、可被物体吸收，是气体化学走向定量的重要一步。",
+    "summary": "固定空气可被固体吸收或驱出，能使石灰水变浑、熄灭火焰。",
+    "place": "爱丁堡",
+    "evidenceIds": [
+      "ev-fixed-air-from-chalk",
+      "ev-fixed-air-identify"
+    ],
+    "personIds": [
+      "black"
+    ],
+    "experimentIds": [
+      "exp-black-fixed-air"
+    ],
+    "theoryIds": [
+      "fixed-air"
+    ],
+    "tags": [
+      "物质",
+      "固定空气",
+      "石灰水",
+      "气体"
+    ]
+  },
+  {
+    "id": "substance-inflammable-air",
+    "title": "物质：可燃空气",
+    "year": 1766,
+    "yearLabel": "1760年代",
+    "authorId": "cavendish",
+    "kind": "substance",
+    "source": {
+      "citation": "据 Cavendish, Three Papers, Containing Experiments on Factitious Air (1766) 意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "把锌或铁投入稀硫酸，会冒出大量气泡；把气泡收集起来，得到一种可燃的气体。\n\n它燃烧时火焰呈淡蓝色，几乎不留灰烬；它非常轻，装入瓶中会把瓶口朝上的瓶子托起。有人相信，这种『可燃空气』就是燃素本身。"
+    },
+    "context": "可燃空气后来被确认为氢，但在18世纪，它常被当作燃素的实物候选。",
+    "summary": "金属与酸放出极轻的可燃空气，有人把它当作燃素本身。",
+    "place": "伦敦",
+    "evidenceIds": [
+      "ev-inflammable-air-prep",
+      "ev-inflammable-air-light"
+    ],
+    "personIds": [
+      "cavendish"
+    ],
+    "experimentIds": [
+      "exp-cavendish-inflammable-air"
+    ],
+    "theoryIds": [
+      "inflammable-air",
+      "phlogiston"
+    ],
+    "tags": [
+      "物质",
+      "可燃空气",
+      "燃素",
+      "密度"
+    ]
+  },
+  {
+    "id": "substance-dephlogisticated-air",
+    "title": "物质：脱燃素空气",
+    "year": 1775,
+    "yearLabel": "1774–1775年",
+    "authorId": "priestley",
+    "kind": "substance",
+    "source": {
+      "citation": "据 Priestley, Experiments and Observations... Vol. II (1775) 意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据史料意译（非逐字译文）",
+      "text": "脱燃素空气是从红色汞灰中受热放出的气体。蜡烛在其中燃烧得格外明亮，木炭会迸出火星；小鼠在其中存活得比在普通空气中更久。\n\n它比普通空气更能支持燃烧与呼吸。按照燃素说的说法，这是因为它已被除去了燃素，因而对燃素有极强的吸收力。"
+    },
+    "context": "这一名称本身就是一种解释：它把气体的性质归因于『缺少燃素』，而不是一种新的独立成分。",
+    "summary": "脱燃素空气格外支持燃烧与呼吸，它的名称本身就是一个理论解释。",
+    "place": "英国，威尔特郡",
+    "evidenceIds": [
+      "ev-dephlog-air-identify",
+      "ev-dephlog-air-name"
+    ],
+    "personIds": [
+      "priestley"
+    ],
+    "experimentIds": [
+      "exp-priestley-mercury-oxide"
+    ],
+    "theoryIds": [
+      "dephlogisticated-air",
+      "phlogiston"
+    ],
+    "tags": [
+      "物质",
+      "脱燃素空气",
+      "命名",
+      "燃素"
+    ]
+  },
+  {
+    "id": "ingenhousz-1779",
+    "title": "植物在光照下放出的空气（节选）",
+    "titleOriginal": "Experiments upon Vegetables",
+    "year": 1779,
+    "yearLabel": "1779年",
+    "authorId": "ingenhousz",
+    "kind": "treatise",
+    "source": {
+      "citation": "Ingenhousz, Experiments upon Vegetables, Discovering their great Power of purifying the Common Air in the Sun-shine (1779)",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "把水中的绿色植物置于阳光下，它周围的水中会冒出气泡；收集这些气泡，发现其中的气体能使烛火燃烧得更亮。这种气体显然不是普通空气。\n\n在黑暗中，植物不但不放出这种气体，反而使周围空气变坏。可见植物对空气的作用取决于光。"
+    },
+    "context": "英根豪斯把气体化学带进了对生命的研究：氧不仅在燃烧中被消耗，也在呼吸与植物活动中被交换。",
+    "summary": "植物在光照下放出使烛火更亮的气体，在黑暗中却使空气变坏。",
+    "place": "荷兰与英国",
+    "evidenceIds": [
+      "ev-ingenhousz-light-plant",
+      "ev-ingenhousz-dark-plant"
+    ],
+    "personIds": [
+      "ingenhousz"
+    ],
+    "experimentIds": [
+      "exp-ingenhousz-light-plants"
+    ],
+    "theoryIds": [
+      "dephlogisticated-air"
+    ],
+    "tags": [
+      "植物",
+      "光照",
+      "呼吸",
+      "气体"
+    ]
+  },
+  {
+    "id": "modern-priority-oxygen",
+    "title": "后世研究：谁发现了氧气？",
+    "year": null,
+    "yearLabel": "现代史学综述（游戏编者撰写）",
+    "authorId": "editor",
+    "kind": "modern",
+    "source": {
+      "citation": "游戏编者根据科学史研究综述撰写（非史料）",
+      "license": "游戏原创",
+      "authenticity": "editorial"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者说明（游戏原创，非史料）",
+      "text": "教科书中常说『普利斯特里发现了氧气』，但这句话需要拆开：舍勒在1771至1772年间已制得这种气体，普利斯特里在1774年独立制得并于1775年出版；两人都把它纳入燃素说，没有把它当作一种新的元素。拉瓦锡没有最先制得它，却首先把它解释为一种独立成分，并据此重建了燃烧理论。\n\n因此『发现』至少包含四件事：制得、识别、解释、发表。不同的人做了不同的事，优先权之争往往是在争论『发现』到底指哪一件。"
+    },
+    "context": "本条是编者撰写的史学综述，用来说明为什么『谁发现了氧气』没有唯一答案。它不是历史人物的言论。",
+    "summary": "『发现』包含制得、识别、解释、发表四件事，三人的贡献并不在同一层面。",
+    "evidenceIds": [
+      "ev-modern-discovery-definition",
+      "ev-modern-priority-dispute"
+    ],
+    "personIds": [
+      "scheele",
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "oxygen-theory",
+      "dephlogisticated-air"
+    ],
+    "tags": [
+      "史学",
+      "优先权",
+      "发现",
+      "后世研究"
+    ]
+  },
+  {
+    "id": "editor-fact-vs-interpretation",
+    "title": "编者说明：观察、解释与后世评价",
+    "year": null,
+    "yearLabel": "编者材料（无年代）",
+    "authorId": "editor",
+    "kind": "editorial",
+    "source": {
+      "citation": "游戏编者撰写的背景说明",
+      "license": "游戏原创",
+      "authenticity": "editorial"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者说明（游戏原创，非史料）",
+      "text": "同一批实验可以被不同的人用不同的框架解释。普利斯特里看到『脱燃素空气』，拉瓦锡看到『氧气』——他们看到的现象是相同的，给出的解释却不同。\n\n读档案时请把三层分开：实际发生了什么（观察）、当事人如何解释（理论）、后来的历史学家如何评价（后世研究）。不要把其中任何一层直接当作另一层。\n\n也不要急着宣布旧理论『愚蠢』。更有价值的问题是：它为什么能维持那么久？是什么证据最终让它无法维持？"
+    },
+    "context": "本条是游戏原创的编者说明，对应设计文档§11.3的文本三层次，不冒充任何史料。",
+    "summary": "区分观察、当事人的解释与后世评价，并追问旧理论为何能维持。",
+    "evidenceIds": [
+      "ev-editor-fact-vs-interpretation",
+      "ev-editor-ask-why-persist"
+    ],
+    "personIds": [
+      "priestley",
+      "lavoisier"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "phlogiston",
+      "oxygen-theory"
+    ],
+    "tags": [
+      "编者",
+      "方法论",
+      "文本层次",
+      "理论评价"
+    ]
+  },
+  {
+    "id": "becher-terra-pinguis-1669",
+    "title": "地下物理学（节选）",
+    "titleOriginal": "Physica subterranea",
+    "year": 1669,
+    "yearLabel": "1669年",
+    "authorId": "becher",
+    "kind": "treatise",
+    "source": {
+      "citation": "Becher, Physica subterranea (1669)，编者据其论述意译",
+      "license": "公有领域",
+      "authenticity": "paraphrase"
+    },
+    "original": {
+      "lang": "la",
+      "label": "拉丁文原文术语（史料关键词，非整句引文）",
+      "text": "terra pinguis"
+    },
+    "translation": {
+      "lang": "zh",
+      "label": "编者据原文意译（非逐字译文）",
+      "text": "物质由几种『土』构成。其中一种油性的、可燃的土，存在于一切可燃物中；物体燃烧时，这种油性土便逸出，留下灰烬。\n\n金属煅烧时失去的正是这种成分；若把煅灰与富含油性土的木炭共热，它便重新获得该成分而恢复金属的形态。"
+    },
+    "context": "贝歇尔的『油性土』后来被施塔尔发展为燃素。这条线索说明：燃素说并非突然出现，它来自17世纪对燃烧与煅烧的旧解释。",
+    "summary": "贝歇尔以『油性土』解释燃烧与煅烧，是燃素说的直接前身。",
+    "evidenceIds": [
+      "ev-becher-terra-pinguis",
+      "ev-becher-calcination-loss"
+    ],
+    "personIds": [
+      "becher",
+      "stahl"
+    ],
+    "experimentIds": [],
+    "theoryIds": [
+      "terra-pinguis",
+      "phlogiston"
+    ],
+    "tags": [
+      "油性土",
+      "前史",
+      "燃素",
+      "煅烧"
+    ]
   }
 ]

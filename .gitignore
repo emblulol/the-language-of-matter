@@ -4,6 +4,8 @@ dist-ssr/
 coverage/
 *.local
 .vite/
+*.tsbuildinfo
 test-results/
 playwright-report/
+shots/
 .DS_Store
