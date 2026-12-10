@@ -121,6 +121,44 @@ test('截图：索引与思想日志', async ({ page }) => {
   await page.screenshot({ path: shots('15-thought-log') });
 });
 
+test('截图：ARG 调查（摘录 → 线索板 → 调查墙）', async ({ page }) => {
+  await page.goto('/');
+  await enterGameFromHome(page);
+  await completeOnboarding(page);
+
+  await page.getByTestId('archive-item-lavoisier-tin-1774').click();
+  await page.evaluate(() => {
+    const block = document.querySelector('[data-testid="translation-block-0"]');
+    if (!block) throw new Error('missing block');
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    let node = walker.nextNode();
+    while (node && (node.textContent?.length ?? 0) < 34) node = walker.nextNode();
+    if (!node) throw new Error('short block');
+    const range = document.createRange();
+    range.setStart(node, 2);
+    range.setEnd(node, 34);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    document.dispatchEvent(new Event('selectionchange'));
+  });
+  await page.getByTestId('excerpt-selected').click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: shots('16-arg-extract') });
+
+  await page.getByTestId('toggle-clue-board').click();
+  await page.getByTestId('clue-board').waitFor();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: shots('17-arg-clue-board') });
+
+  await page.locator('[data-testid^="pin-excerpt-"]').first().click();
+  await page.getByTestId('clue-board-close').click();
+  await page.getByRole('tab', { name: /调查墙/ }).click();
+  await page.locator('[data-testid^="excerpt-node-"]').first().waitFor();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: shots('18-arg-board-excerpt') });
+});
+
 test('截图：认识网络（未完成）', async ({ page }) => {
   await page.goto('/');
   await enterGameFromHome(page);

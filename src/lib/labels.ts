@@ -144,3 +144,44 @@ export const HYPOTHESIS_STATUS_LABELS = {
   revised: '已修正',
   abandoned: '已放弃',
 } as const;
+
+/* ------------------------------------------------------------------ */
+/* ARG 式调查：摘录与线索板                                             */
+/* ------------------------------------------------------------------ */
+
+/** 摘录卡片：玩家自己判断它的证据状态，不是任务进度 */
+export const EXCERPT_STATUS_LABELS = {
+  unverified: '未验证',
+  verified: '已确认原文',
+  contradicted: '与其他证据矛盾',
+  used: '已用于推理',
+  refuted: '已被推翻',
+} as const;
+
+export const EXCERPT_STATUS_HINTS = {
+  unverified: '还没有核对它能否成立',
+  verified: '已确认这段文字确实出自原文',
+  contradicted: '它与其他材料给出的说法不一致',
+  used: '已经放进调查墙参与推理',
+  refuted: '新证据使这个说法不再成立',
+} as const;
+
+export const EXCERPT_STATUS_ORDER = [
+  'unverified',
+  'verified',
+  'contradicted',
+  'used',
+  'refuted',
+] as const;
+
+/** 线索板入口与面板文案 */
+export const CLUE_BOARD_LABELS = {
+  title: '线索板',
+  subtitle: '你亲手摘录与提取的材料，可以随时回到原文，也可以拖到调查墙上。',
+  empty: '还没有线索。在文献中按住右键拖动选中一段文字，或使用「摘录所选」，就能把它放进这里。',
+  filterAll: '全部',
+  filterExcerpts: '我的摘录',
+  filterEvidence: '预置证据',
+  dragHint: '拖动卡片可放到调查墙；点击来源可回到原文位置。',
+} as const;
+

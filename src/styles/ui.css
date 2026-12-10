@@ -354,3 +354,19 @@
   background: rgba(140, 47, 36, 0.08);
   border-left-color: var(--refute);
 }
+
+/* 帮助里的快捷键提示 */
+kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+  color: var(--ink-2);
+  background: var(--paper-light);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}

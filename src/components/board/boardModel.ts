@@ -15,6 +15,8 @@ import type {
   BoardItemKind,
   Evidence,
   EvidenceKind,
+  Excerpt,
+  ExcerptAnchor,
   Hypothesis,
   PlayerNote,
   RelationKind,
@@ -39,13 +41,17 @@ import {
 import type { GameData } from '../../store/gameStore';
 
 /** 调查墙渲染需要的最小状态切片（store 满足，测试可以用普通对象构造）。 */
-export type BoardState = Pick<GameData, 'items' | 'edges' | 'hypotheses' | 'notes'>;
+export type BoardState = Pick<
+  GameData,
+  'items' | 'edges' | 'hypotheses' | 'notes' | 'excerpts'
+>;
 
 export const BOARD_ITEM_KIND_LABELS: Record<BoardItemKind, string> = {
   evidence: '证据',
   hypothesis: '假设',
   note: '笔记',
   archive: '档案',
+  excerpt: '摘录',
 };
 
 /** MiniMap 上不同对象类型的颜色 */
@@ -54,6 +60,7 @@ export const MINIMAP_KIND_COLORS: Record<BoardItemKind, string> = {
   hypothesis: '#4a3b2a',
   note: '#b8863b',
   archive: '#6b5a3e',
+  excerpt: '#b08d3f',
 };
 
 /* ------------------------------------------------------------------ */
@@ -84,16 +91,28 @@ export type ArchiveNodeData = {
   evidenceCount: number;
 };
 
+/** 玩家从文献里亲手摘录的片段：卡片上要能读出原文与出处。 */
+export type ExcerptNodeData = {
+  excerpt: Excerpt;
+  /** 来源档案标题（档案可能已被删除，因此这里存字符串而不是 id） */
+  sourceTitle: string;
+  /** 段落位置，例如「第 2 段 · 第 35–52 字」 */
+  anchorLabel: string;
+  relationCount: number;
+};
+
 export type EvidenceFlowNode = Node<EvidenceNodeData, 'evidence'>;
 export type HypothesisFlowNode = Node<HypothesisNodeData, 'hypothesis'>;
 export type NoteFlowNode = Node<NoteNodeData, 'note'>;
 export type ArchiveFlowNode = Node<ArchiveNodeData, 'archive'>;
+export type ExcerptFlowNode = Node<ExcerptNodeData, 'excerpt'>;
 
 export type BoardFlowNode =
   | EvidenceFlowNode
   | HypothesisFlowNode
   | NoteFlowNode
-  | ArchiveFlowNode;
+  | ArchiveFlowNode
+  | ExcerptFlowNode;
 
 export interface BuildNodesOptions {
   /** 当前选中的对象 id（选中态由本组件维护，因为节点由 store 派生） */
@@ -121,7 +140,7 @@ function archiveIdOfItem(item: BoardItem): string {
  * 把 store.items 映射为 React Flow 节点。
  *
  * - 位置来自 item.position；拖拽中的临时位置会覆盖它。
- * - 内容对象（证据/档案/假设/笔记）只读地从 data / store 取出。
+ * - 内容对象（证据/档案/假设/笔记/摘录）只读地从 data / store 取出。
  * - 引用内容已经不存在时跳过该节点，避免渲染空卡片。
  */
 export function buildBoardNodes(
@@ -189,6 +208,28 @@ export function buildBoardNodes(
         draggable,
         ...(measured ? { measured } : {}),
         data: { note },
+      });
+      continue;
+    }
+
+    if (item.kind === 'excerpt') {
+      // 摘录本身保存在 store.excerpts；从墙上移除时摘录仍保留（pinned 置回 false）。
+      const excerpt = state.excerpts[item.refId ?? item.id];
+      if (!excerpt) continue;
+      const excerptArchive = archiveById(excerpt.archiveId);
+      nodes.push({
+        id: item.id,
+        type: 'excerpt',
+        position,
+        selected,
+        draggable,
+        ...(measured ? { measured } : {}),
+        data: {
+          excerpt,
+          sourceTitle: excerptArchive?.title ?? '未知档案',
+          anchorLabel: excerptAnchorLabel(excerpt.anchor),
+          relationCount: countRelations(state, item.id),
+        },
       });
       continue;
     }
@@ -283,6 +324,8 @@ export interface BoardStats {
   hypothesesOnBoard: number;
   notes: number;
   archives: number;
+  /** 玩家亲手摘录、已放在墙上的片段 */
+  excerpts: number;
   /** 墙上的连接数 */
   relations: number;
   /** 玩家建立过的假设总数（含不在墙上的） */
@@ -298,6 +341,7 @@ export function boardStats(state: BoardState): BoardStats {
     hypothesesOnBoard: items.filter((item) => item.kind === 'hypothesis').length,
     notes: items.filter((item) => item.kind === 'note').length,
     archives: items.filter((item) => item.kind === 'archive').length,
+    excerpts: items.filter((item) => item.kind === 'excerpt').length,
     relations: Object.keys(state.edges).length,
     hypotheses: Object.keys(state.hypotheses).length,
     relationCounts: relationCounts(state),
@@ -347,6 +391,19 @@ export function connectionProblemMessage(reason: 'self' | 'duplicate' | 'missing
 /* ------------------------------------------------------------------ */
 
 /**
+ * 摘录在原文中的位置。段落从 0 开始存储，显示时从 1 开始。
+ * 设计文档 §11.1：每条摘录必须保存原始文献 ID、位置和上下文。
+ */
+export function excerptAnchorLabel(anchor: ExcerptAnchor): string {
+  const block = Number.isFinite(anchor.block) ? Math.max(0, Math.trunc(anchor.block)) : 0;
+  const start = Number.isFinite(anchor.start) ? Math.max(0, Math.trunc(anchor.start)) : 0;
+  const end = Number.isFinite(anchor.end) ? Math.max(start, Math.trunc(anchor.end)) : start;
+  const blockLabel = `第 ${block + 1} 段`;
+  if (end > start) return `${blockLabel} · 第 ${start + 1}–${end} 字`;
+  return blockLabel;
+}
+
+/**
  * 一个墙对象的短名字，用于关系选择器、边检查器、关联列表。
  * 传入的 id 可以是 BoardItem.id，也可以是内容 id（证据/假设）。
  */
@@ -362,6 +419,9 @@ export function itemDisplayName(state: BoardState, itemId: string, maxLength = 2
     } else if (item.kind === 'note') {
       const note = state.notes[item.refId ?? item.id];
       if (note) return truncate(note.text || '空白笔记', maxLength);
+    } else if (item.kind === 'excerpt') {
+      const excerpt = state.excerpts[item.refId ?? item.id];
+      if (excerpt) return truncate(excerpt.quote || '空白摘录', maxLength);
     } else {
       const archive = archiveById(archiveIdOfItem(item));
       if (archive) return truncate(archive.title, maxLength);
@@ -373,6 +433,8 @@ export function itemDisplayName(state: BoardState, itemId: string, maxLength = 2
   if (evidence) return truncate(evidence.label, maxLength);
   const hypothesis = state.hypotheses[itemId];
   if (hypothesis) return truncate(hypothesis.title, maxLength);
+  const excerpt = state.excerpts[itemId];
+  if (excerpt) return truncate(excerpt.quote || '空白摘录', maxLength);
   return '未知对象';
 }
 
@@ -555,4 +617,58 @@ export function shouldShowConnectHint(state: Pick<BoardState, 'items' | 'edges'>
 /** 简单的 classNames 拼装 */
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ');
+}
+
+/* ------------------------------------------------------------------ */
+/* 从线索板拖入调查墙                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 线索板与调查墙之间的拖拽协议（设计文档 §3.3「把线索拖入工作区」）。
+ * 只接受摘录与预置证据；关系与假设仍由玩家自己建立，系统不自动生成。
+ */
+export const CLUE_DRAG_MIME = 'application/x-clue';
+
+export interface ClueDragPayload {
+  type: 'excerpt' | 'evidence';
+  id: string;
+}
+
+/** 读取并校验线索板写入 dataTransfer 的 JSON；坏数据一律返回 null。 */
+export function parseClueDragPayload(raw: string | null | undefined): ClueDragPayload | null {
+  if (!raw) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+  const record = parsed as Record<string, unknown>;
+  const type = record.type;
+  const id = record.id;
+  if (type !== 'excerpt' && type !== 'evidence') return null;
+  if (typeof id !== 'string') return null;
+  const cleanId = id.trim();
+  if (!cleanId) return null;
+  return { type, id: cleanId };
+}
+
+/** dataTransfer.types 里是否带有线索板载荷（dragenter/dragover 阶段读不到 getData）。 */
+export function hasClueDragPayload(types: readonly string[] | null | undefined): boolean {
+  return Boolean(types?.includes(CLUE_DRAG_MIME));
+}
+
+/** 让卡片左上角落在指针附近，而不是让指针顶住卡片左上角。 */
+export const CLUE_DROP_OFFSET = { x: 132, y: 60 } as const;
+
+/** 把屏幕坐标换算后的画布坐标调整为卡片左上角坐标。 */
+export function clueDropPosition(
+  flowPoint: { x: number; y: number },
+  offset: { x: number; y: number } = CLUE_DROP_OFFSET,
+): { x: number; y: number } {
+  return {
+    x: Math.round(flowPoint.x - offset.x),
+    y: Math.round(flowPoint.y - offset.y),
+  };
 }

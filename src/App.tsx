@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import TopBar, { type TabId } from './components/shell/TopBar';
 import HelpDialog from './components/shell/HelpDialog';
 import ErrorBoundary from './components/shell/ErrorBoundary';
@@ -16,6 +16,7 @@ const ArchiveRoom = lazy(() => import('./components/archive/ArchiveRoom'));
 const IndexHub = lazy(() => import('./components/indices/IndexHub'));
 const InvestigationBoard = lazy(() => import('./components/board/InvestigationBoard'));
 const ThoughtLog = lazy(() => import('./components/log/ThoughtLog'));
+const ClueBoard = lazy(() => import('./components/clue/ClueBoard'));
 
 const loading = (
   <div className="empty-state">
@@ -33,6 +34,7 @@ export function App() {
   const [visited, setVisited] = useState<Set<TabId>>(() => new Set<TabId>(['archive']));
   const [helpOpen, setHelpOpen] = useState(false);
   const [endingOpen, setEndingOpen] = useState(false);
+  const [clueOpen, setClueOpen] = useState(false);
 
   const changeTab = (next: TabId) => {
     setVisited((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
@@ -45,8 +47,17 @@ export function App() {
   const hypotheses = useGameStore((s) => s.hypotheses);
   const extractedEvidenceIds = useGameStore((s) => s.extractedEvidenceIds);
   const log = useGameStore((s) => s.log);
+  const excerpts = useGameStore((s) => s.excerpts);
+  const traceTarget = useGameStore((s) => s.traceTarget);
   const introSeen = useGameStore((s) => s.introSeen);
   const setIntroSeen = useGameStore((s) => s.setIntroSeen);
+
+  // 线索板里点击「回到原文」：切到档案室并关闭抽屉，由 ArchiveRoom 根据 traceTarget 定位。
+  useEffect(() => {
+    if (!traceTarget) return;
+    setVisited((prev) => (prev.has('archive') ? prev : new Set(prev).add('archive')));
+    setTab('archive');
+  }, [traceTarget]);
 
   const report = useMemo(
     () => computeCompletion({ items, edges, hypotheses, extractedEvidenceIds }),
@@ -114,6 +125,15 @@ export function App() {
     );
   }
 
+  const clueCount =
+    Object.keys(excerpts).length + extractedEvidenceIds.length;
+
+  /** 线索板卡片 → 回到原文：切换到档案室并让阅读器定位；关闭抽屉避免遮挡。 */
+  const traceToSource = (archiveId: string, quote: string, block?: number) => {
+    useGameStore.getState().requestTrace(archiveId, quote, block);
+    setClueOpen(false);
+  };
+
   return (
     <div className="app">
       <TopBar
@@ -123,6 +143,9 @@ export function App() {
         onOpenEnding={() => setEndingOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
         onGoHome={goHome}
+        onOpenClues={() => setClueOpen((open) => !open)}
+        clueCount={clueCount}
+        clueOpen={clueOpen}
         counts={counts}
       />
 
@@ -131,7 +154,10 @@ export function App() {
           <div className="app__panel" role="tabpanel" hidden={tab !== 'archive'}>
             <ErrorBoundary>
               <Suspense fallback={loading}>
-                <ArchiveRoom initialArchiveId={initialArchiveId} />
+                <ArchiveRoom
+                  initialArchiveId={initialArchiveId}
+                  onOpenClueBoard={() => setClueOpen(true)}
+                />
               </Suspense>
             </ErrorBoundary>
           </div>
@@ -168,7 +194,8 @@ export function App() {
       <footer className="statusbar">
         <span>
           共 {content.archives.length} 份档案 · {content.evidence.length} 条证据 · 已读{' '}
-          {counts.readArchives} · 墙上 {counts.boardItems} 件 · 假设 {counts.hypotheses} 个
+          {counts.readArchives} · 墙上 {counts.boardItems} 件 · 线索 {clueCount} 条 · 假设{' '}
+          {counts.hypotheses} 个
         </span>
         <span className="statusbar__save">自动存档于本机</span>
       </footer>
@@ -176,6 +203,21 @@ export function App() {
       {!introSeen && <Onboarding onDone={() => setIntroSeen(true)} />}
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}
       {endingOpen && <EndingPanel report={report} onClose={() => setEndingOpen(false)} />}
+      {clueOpen && (
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <ClueBoard
+              open={clueOpen}
+              onClose={() => setClueOpen(false)}
+              onTrace={traceToSource}
+              onGoToBoard={() => {
+                setClueOpen(false);
+                changeTab('board');
+              }}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </div>
   );
 }

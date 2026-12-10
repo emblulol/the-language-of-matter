@@ -985,3 +985,187 @@ button.archive-related__chip:hover {
     font-size: 21px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* ARG 式调查 P0：段落、选区、摘录浮层、来源高亮（设计文档 §4.2 / §4.3） */
+/* ------------------------------------------------------------------ */
+
+/* 译文 / 原文按空行分段；段内换行与缩进保留，便于逐句摘录 */
+.archive-block__paragraph {
+  margin: 0 0 0.85em;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+}
+.archive-block__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* 阅读区里的选区用黄铜色，与纸色底形成足够对比 */
+.archive-reader .archive-block__text::selection,
+.archive-reader .archive-block__text ::selection {
+  color: var(--ink);
+  background: rgba(184, 138, 63, 0.42);
+}
+
+/* 「回到原文」的命中片段：黄铜底纹 + 短暂闪烁，不改变排版 */
+.archive-highlight {
+  padding: 0 1px;
+  color: inherit;
+  background-color: rgba(201, 164, 106, 0.52);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0 2px,
+    rgba(120, 80, 30, 0.07) 2px 4px
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(138, 90, 43, 0.22);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: archive-highlight-flash 1.5s ease-out 2;
+}
+
+@keyframes archive-highlight-flash {
+  0% {
+    background-color: rgba(214, 178, 108, 0.9);
+    box-shadow: 0 0 0 3px rgba(138, 90, 43, 0.3);
+  }
+  100% {
+    background-color: rgba(201, 164, 106, 0.52);
+    box-shadow: 0 0 0 1px rgba(138, 90, 43, 0.22);
+  }
+}
+
+/* 选区旁的「摘录所选」小浮层：纸色、轻阴影，不挡住正文 */
+.excerpt-popover {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: rgba(255, 252, 243, 0.98);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+}
+.excerpt-popover__action {
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #faf3e2;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #9a6933, #74491f);
+  border: 1px solid #5d3a17;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.excerpt-popover__action:hover {
+  background: linear-gradient(180deg, #a9753c, #7d4f22);
+}
+.excerpt-popover__action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 摘录成功后的轻提示：不庆祝、不打断，3 秒后自动消失 */
+.excerpt-toast {
+  position: fixed;
+  bottom: 64px;
+  left: 50%;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: rgba(255, 252, 243, 0.98);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  transform: translateX(-50%);
+  animation: excerpt-toast-in 0.18s ease-out;
+}
+.excerpt-toast__open {
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--accent-strong);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.excerpt-toast__open:hover {
+  background: rgba(138, 90, 43, 0.12);
+}
+.excerpt-toast__open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@keyframes excerpt-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 追溯失败：只在阅读区顶部提示，不打断阅读 */
+.archive-trace-missing {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--refute);
+  background: rgba(140, 47, 36, 0.08);
+  border: 1px solid rgba(140, 47, 36, 0.24);
+  border-radius: var(--radius-sm);
+}
+
+/* 预置证据卡：回到原文 */
+.evidence-card__trace-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+.evidence-card__trace {
+  padding: 2px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--accent-strong);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.evidence-card__trace:hover {
+  background: rgba(138, 90, 43, 0.1);
+  border-color: rgba(138, 90, 43, 0.28);
+}
+.evidence-card__trace:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-highlight {
+    animation: none;
+  }
+  .excerpt-toast {
+    animation: none;
+  }
+  .archive-rail {
+    transition: none;
+  }
+}
+

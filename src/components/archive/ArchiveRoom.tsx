@@ -7,7 +7,7 @@
  * - 提取证据 → extractEvidence
  * - 钉到调查墙 → pinEvidence
  */
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SearchHit } from '../../types';
 import {
   archiveById,
@@ -36,12 +36,15 @@ import './archive.css';
 export interface ArchiveRoomProps {
   /** 从首页进入时希望直接打开的档案（例如从「未知物质」样本点进来） */
   initialArchiveId?: string;
+  /** 摘录成功后打开线索板（ARG 式调查：阅读与整理即时循环） */
+  onOpenClueBoard?: () => void;
 }
 
-export function ArchiveRoom({ initialArchiveId }: ArchiveRoomProps = {}) {
+export function ArchiveRoom({ initialArchiveId, onOpenClueBoard }: ArchiveRoomProps = {}) {
   const readArchiveIds = useGameStore((state) => state.readArchiveIds);
   const extractedEvidenceIds = useGameStore((state) => state.extractedEvidenceIds);
   const items = useGameStore((state) => state.items);
+  const traceTarget = useGameStore((state) => state.traceTarget);
   const markArchiveRead = useGameStore((state) => state.markArchiveRead);
   const extractEvidence = useGameStore((state) => state.extractEvidence);
   const pinEvidence = useGameStore((state) => state.pinEvidence);
@@ -104,6 +107,18 @@ export function ArchiveRoom({ initialArchiveId }: ArchiveRoomProps = {}) {
     setDetail(null);
     setFocusEvidenceId(evidenceId);
   }, []);
+
+  // 来源追溯：线索板 / 证据卡请求「回到原文」时，nonce 变化就定位一次。
+  // 目标档案不同则先切换选中档案，再由 ArchiveReader 负责高亮与滚动。
+  const lastTraceNonce = useRef(0);
+  useEffect(() => {
+    if (!traceTarget) return;
+    if (lastTraceNonce.current === traceTarget.nonce) return;
+    lastTraceNonce.current = traceTarget.nonce;
+    if (traceTarget.archiveId !== activeId && archiveById(traceTarget.archiveId)) {
+      selectArchive(traceTarget.archiveId);
+    }
+  }, [activeId, selectArchive, traceTarget]);
 
   const handleFiltersChange = useCallback((patch: Partial<ArchiveFilters>) => {
     setFilters((previous) => ({ ...previous, ...patch }));
@@ -223,6 +238,8 @@ export function ArchiveRoom({ initialArchiveId }: ArchiveRoomProps = {}) {
         onOpenPerson={openPerson}
         onOpenExperiment={openExperiment}
         onOpenTheory={openTheory}
+        traceTarget={traceTarget}
+        onOpenClueBoard={onOpenClueBoard}
       />
 
       <EvidenceRail

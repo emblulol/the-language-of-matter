@@ -19,6 +19,7 @@ import {
   type HypothesisFlowNode,
   type NoteFlowNode,
 } from './boardModel';
+import { ExcerptNode } from './ExcerptNode';
 
 /* ------------------------------------------------------------------ */
 /* 证据卡片：像一张钉在墙上的实验记录 / 论文摘录                          */
@@ -304,4 +305,5 @@ export const nodeTypes = {
   hypothesis: HypothesisNode,
   note: NoteNode,
   archive: ArchiveNode,
+  excerpt: ExcerptNode,
 };

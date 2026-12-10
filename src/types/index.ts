@@ -213,7 +213,52 @@ export interface RelationMeta {
   color: string;
 }
 
-export type BoardItemKind = 'evidence' | 'hypothesis' | 'note' | 'archive';
+export type BoardItemKind = 'evidence' | 'hypothesis' | 'note' | 'archive' | 'excerpt';
+
+/* ------------------------------------------------------------------ */
+/* ARG 式调查：玩家摘录与线索板                                         */
+/* ------------------------------------------------------------------ */
+
+/** 摘录在原文中的位置（第几个段落 + 段内字符偏移） */
+export interface ExcerptAnchor {
+  /** 译文的第几个段落块（从 0 开始） */
+  block: number;
+  /** 段内起始字符偏移 */
+  start: number;
+  /** 段内结束字符偏移 */
+  end: number;
+}
+
+/** 证据状态：帮助玩家整理，不是任务进度或评分 */
+export type ExcerptStatus = 'unverified' | 'verified' | 'contradicted' | 'used' | 'refuted';
+
+/** 玩家从文献中亲手摘录的一段文字（区别于内容预置的可提取证据） */
+export interface Excerpt {
+  id: string;
+  archiveId: string;
+  /** 玩家选中的原文片段 */
+  quote: string;
+  anchor: ExcerptAnchor;
+  /** 选中位置前后的上下文，便于日后追溯 */
+  context?: string;
+  createdAt: number;
+  /** 玩家备注 */
+  note: string;
+  status: ExcerptStatus;
+  /** 是否已经放到调查墙上 */
+  pinned: boolean;
+}
+
+/** 从线索板跳回文献原文的请求 */
+export interface TraceTarget {
+  archiveId: string;
+  quote: string;
+  /** 期望定位到的段落；不传则由阅读器自行查找 */
+  block?: number;
+  /** 每次请求递增，用于触发重复定位 */
+  nonce: number;
+}
+
 
 /** 调查墙上的一个对象 */
 export interface BoardItem {

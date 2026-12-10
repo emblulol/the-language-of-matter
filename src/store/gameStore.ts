@@ -10,12 +10,16 @@ import type {
   BoardEdge,
   BoardItem,
   BoardItemKind,
+  Excerpt,
+  ExcerptAnchor,
+  ExcerptStatus,
   Hypothesis,
   NoteKind,
   PlayerNote,
   RelationKind,
   ThoughtLogEntry,
   ThoughtLogKind,
+  TraceTarget,
 } from '../types';
 import { newId } from '../lib/id';
 
@@ -34,6 +38,10 @@ export interface GameData {
   hypotheses: Record<string, Hypothesis>;
   /** 玩家笔记 / 问题 */
   notes: Record<string, PlayerNote>;
+  /** 玩家从文献中亲手摘录的文字（ARG 式调查的核心） */
+  excerpts: Record<string, Excerpt>;
+  /** 从线索板跳到原文的定位请求（不持久化） */
+  traceTarget: TraceTarget | null;
   /** 思想日志 */
   log: ThoughtLogEntry[];
   /** 是否已看过开场说明 */
@@ -75,6 +83,22 @@ export interface GameActions {
   /** 首页交互：记录已查看的样本 / 历史阶段（不影响调查进度） */
   markSpecimenSeen: (specimenId: string) => void;
   markStageSeen: (stageId: string) => void;
+  /* ---- ARG 式调查：摘录与线索板 ---- */
+  /** 从文献中摘录一段文字；返回摘录 id */
+  addExcerpt: (input: {
+    archiveId: string;
+    quote: string;
+    anchor: ExcerptAnchor;
+    context?: string;
+  }) => string;
+  updateExcerpt: (id: string, patch: { note?: string; status?: ExcerptStatus }) => void;
+  /** 删除摘录；若已上墙则同时移除墙上卡片与关系线 */
+  deleteExcerpt: (id: string) => void;
+  /** 把摘录钉到调查墙 */
+  pinExcerpt: (id: string, position?: { x: number; y: number }) => void;
+  /** 请求回到文献原文（source tracing） */
+  requestTrace: (archiveId: string, quote: string, block?: number) => void;
+  clearTrace: () => void;
   setIntroSeen: (seen: boolean) => void;
   setInitialImpression: (text: string) => void;
   /** 清空全部玩家状态（保留内容数据） */
@@ -91,6 +115,8 @@ function initialData(): GameData {
     edges: {},
     hypotheses: {},
     notes: {},
+    excerpts: {},
+    traceTarget: null,
     log: [],
     introSeen: false,
     seenSpecimens: [],
@@ -130,6 +156,7 @@ export function nextFreePosition(
   const hypotheses = ofKind('hypothesis');
   const notes = ofKind('note');
   const archives = ofKind('archive');
+  const excerpts = ofKind('excerpt');
 
   const CARD_HEIGHT = 250;
   const ROW_GAP = 280;
@@ -158,6 +185,15 @@ export function nextFreePosition(
     return {
       x: 40 + (notes.length % 2) * 420,
       y: noteTop + Math.floor(notes.length / 2) * 200,
+    };
+  }
+
+  // 摘录卡片单独成区：排在笔记下方，3 列
+  if (kind === 'excerpt') {
+    const excerptTop = noteTop + Math.ceil(notes.length / 2) * 200 + 40;
+    return {
+      x: 40 + (excerpts.length % 3) * 300,
+      y: excerptTop + Math.floor(excerpts.length / 3) * 260,
     };
   }
 
@@ -248,12 +284,21 @@ export const useGameStore = create<GameStore>()(
 
       removeItem: (id) => {
         set((s) => {
+          const removed = s.items[id];
           const items = { ...s.items };
           delete items[id];
           const edges = Object.fromEntries(
             Object.entries(s.edges).filter(([, e]) => e.source !== id && e.target !== id),
           );
-          return { items, edges, ...touch(s) };
+          // 摘录卡片离开调查墙时，线索板里仍保留摘录本身，只把 pinned 重置。
+          let excerpts = s.excerpts;
+          if (removed?.kind === 'excerpt' && removed.refId && s.excerpts[removed.refId]) {
+            excerpts = {
+              ...s.excerpts,
+              [removed.refId]: { ...s.excerpts[removed.refId], pinned: false },
+            };
+          }
+          return { items, edges, excerpts, ...touch(s) };
         });
       },
 
@@ -471,6 +516,74 @@ export const useGameStore = create<GameStore>()(
         set((s) => ({ seenStages: [...seenStages, stageId], ...touch(s) }));
       },
 
+      addExcerpt: ({ archiveId, quote, anchor, context }) => {
+        const id = newId('excerpt');
+        const excerpt: Excerpt = {
+          id,
+          archiveId,
+          quote: quote.trim(),
+          anchor,
+          context,
+          createdAt: now(),
+          note: '',
+          status: 'unverified',
+          pinned: false,
+        };
+        set((s) => ({
+          excerpts: { ...s.excerpts, [id]: excerpt },
+          ...touch(s),
+        }));
+        return id;
+      },
+
+      updateExcerpt: (id, patch) => {
+        const excerpt = get().excerpts[id];
+        if (!excerpt) return;
+        set((s) => ({
+          excerpts: { ...s.excerpts, [id]: { ...excerpt, ...patch } },
+          ...touch(s),
+        }));
+      },
+
+      deleteExcerpt: (id) => {
+        set((s) => {
+          const excerpts = { ...s.excerpts };
+          delete excerpts[id];
+          const items = { ...s.items };
+          delete items[id];
+          const edges = Object.fromEntries(
+            Object.entries(s.edges).filter(([, e]) => e.source !== id && e.target !== id),
+          );
+          return { excerpts, items, edges, ...touch(s) };
+        });
+      },
+
+      pinExcerpt: (id, position) => {
+        const state = get();
+        const excerpt = state.excerpts[id];
+        if (!excerpt) return;
+        if (state.items[id]) return;
+        const item: BoardItem = {
+          id,
+          kind: 'excerpt',
+          refId: id,
+          position: position ?? nextFreePosition(state.items, 'excerpt'),
+        };
+        set((s) => ({
+          items: { ...s.items, [item.id]: item },
+          excerpts: { ...s.excerpts, [id]: { ...excerpt, pinned: true } },
+          ...touch(s),
+        }));
+      },
+
+      requestTrace: (archiveId, quote, block) => {
+        set((s) => ({
+          traceTarget: { archiveId, quote, block, nonce: (s.traceTarget?.nonce ?? 0) + 1 },
+        }));
+      },
+
+      clearTrace: () => set({ traceTarget: null }),
+
       setIntroSeen: (seen) => {
         set((s) => ({ introSeen: seen, startedAt: s.startedAt ?? now() }));
       },
@@ -494,6 +607,8 @@ export const useGameStore = create<GameStore>()(
         edges: state.edges,
         hypotheses: state.hypotheses,
         notes: state.notes,
+        excerpts: state.excerpts,
+        traceTarget: null,
         log: state.log,
         seenSpecimens: state.seenSpecimens,
         seenStages: state.seenStages,

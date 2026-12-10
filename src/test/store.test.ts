@@ -85,3 +85,89 @@ describe('游戏状态', () => {
     expect(raw).toContain(content.archives[0].id);
   });
 });
+
+describe('ARG 式调查：摘录与线索板', () => {
+  const archive = content.archives[0];
+  const anchor = { block: 0, start: 4, end: 12 };
+  const quote = archive.translation.text.slice(4, 12);
+
+  it('摘录会保存原文、来源、段落位置与上下文', () => {
+    const id = useGameStore.getState().addExcerpt({
+      archiveId: archive.id,
+      quote,
+      anchor,
+      context: archive.translation.text.slice(0, 60),
+    });
+    const excerpt = useGameStore.getState().excerpts[id];
+    expect(excerpt).toBeDefined();
+    expect(excerpt.archiveId).toBe(archive.id);
+    expect(excerpt.quote).toBe(quote.trim());
+    expect(excerpt.anchor).toEqual(anchor);
+    expect(excerpt.status).toBe('unverified');
+    expect(excerpt.pinned).toBe(false);
+    expect(excerpt.note).toBe('');
+  });
+
+  it('摘录的备注与证据状态可以修改', () => {
+    const id = useGameStore.getState().addExcerpt({ archiveId: archive.id, quote, anchor });
+    useGameStore.getState().updateExcerpt(id, { note: '这句话和另一份记录矛盾', status: 'contradicted' });
+    const excerpt = useGameStore.getState().excerpts[id];
+    expect(excerpt.note).toBe('这句话和另一份记录矛盾');
+    expect(excerpt.status).toBe('contradicted');
+  });
+
+  it('摘录可以钉到调查墙并可与其它卡片建立关系', () => {
+    const id = useGameStore.getState().addExcerpt({ archiveId: archive.id, quote, anchor });
+    useGameStore.getState().pinExcerpt(id);
+    const item = useGameStore.getState().items[id];
+    expect(item?.kind).toBe('excerpt');
+    expect(useGameStore.getState().excerpts[id].pinned).toBe(true);
+
+    useGameStore.getState().pinEvidence(content.evidence[0].id);
+    useGameStore.getState().addEdge(id, content.evidence[0].id, 'supports');
+    expect(Object.values(useGameStore.getState().edges)).toHaveLength(1);
+  });
+
+  it('从墙上移除摘录卡片时，线索板里的摘录仍保留', () => {
+    const id = useGameStore.getState().addExcerpt({ archiveId: archive.id, quote, anchor });
+    useGameStore.getState().pinExcerpt(id);
+    useGameStore.getState().removeItem(id);
+    const state = useGameStore.getState();
+    expect(state.excerpts[id]).toBeDefined();
+    expect(state.excerpts[id].pinned).toBe(false);
+    expect(state.items[id]).toBeUndefined();
+  });
+
+  it('删除摘录会同时清理墙上卡片与关系线', () => {
+    const store = useGameStore.getState();
+    const id = store.addExcerpt({ archiveId: archive.id, quote, anchor });
+    store.pinExcerpt(id);
+    store.pinEvidence(content.evidence[0].id);
+    store.addEdge(id, content.evidence[0].id, 'compares');
+    store.deleteExcerpt(id);
+    const state = useGameStore.getState();
+    expect(state.excerpts[id]).toBeUndefined();
+    expect(state.items[id]).toBeUndefined();
+    expect(Object.keys(state.edges)).toHaveLength(0);
+  });
+
+  it('来源追溯请求带递增 nonce，可清除', () => {
+    const store = useGameStore.getState();
+    store.requestTrace(archive.id, quote, 0);
+    const first = useGameStore.getState().traceTarget;
+    expect(first?.archiveId).toBe(archive.id);
+    expect(first?.nonce).toBe(1);
+    store.requestTrace(archive.id, quote, 1);
+    expect(useGameStore.getState().traceTarget?.nonce).toBe(2);
+    store.clearTrace();
+    expect(useGameStore.getState().traceTarget).toBeNull();
+  });
+
+  it('摘录会写入存档，但 traceTarget 不持久化', () => {
+    const id = useGameStore.getState().addExcerpt({ archiveId: archive.id, quote, anchor });
+    useGameStore.getState().requestTrace(archive.id, quote);
+    const raw = localStorage.getItem(SAVE_KEY);
+    expect(raw).toContain(id);
+    expect(raw).not.toContain('"traceTarget":{');
+  });
+});

@@ -24,6 +24,11 @@ export interface TopBarProps {
   };
   /** 返回游戏首页（设计文档：首页与内部工作区分层） */
   onGoHome?: () => void;
+  /** 打开 / 收起线索板（ARG 式调查：跨工作区常驻的侧栏） */
+  onOpenClues?: () => void;
+  /** 线索板中的卡片数（摘录 + 已提取证据） */
+  clueCount?: number;
+  clueOpen?: boolean;
 }
 
 export function TopBar({
@@ -33,6 +38,9 @@ export function TopBar({
   onOpenEnding,
   onOpenHelp,
   onGoHome,
+  onOpenClues,
+  clueCount,
+  clueOpen,
   counts,
 }: TopBarProps) {
   const percent = Math.round((report.metCount / report.total) * 100);
@@ -87,6 +95,20 @@ export function TopBar({
       </nav>
 
       <div className="topbar__actions">
+        {onOpenClues && (
+          <button
+            type="button"
+            className={`topbar__clues${clueOpen ? ' topbar__clues--open' : ''}`}
+            onClick={onOpenClues}
+            aria-expanded={clueOpen}
+            aria-controls="clue-board"
+            title="打开线索板：你摘录与提取的材料都在这里"
+            data-testid="toggle-clue-board"
+          >
+            <span className="topbar__clues-label">线索板</span>
+            <span className="topbar__clues-count">{clueCount ?? 0}</span>
+          </button>
+        )}
         <button
           type="button"
           className="topbar__progress"

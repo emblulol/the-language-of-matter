@@ -27,17 +27,19 @@ src/
 │   ├── index.ts             # 内容加载、索引、一致性校验
 │   └── content/*.json       # 章节语料（只读）
 ├── lib/
-│   ├── labels.ts            # 关系/类型/日志的中文标签
+│   ├── labels.ts            # 关系/类型/日志/摘录状态的中文标签
 │   ├── selectors.ts         # 由 store + content 派生的只读视图
 │   ├── completion.ts        # 六项完成条件判定
 │   ├── search.ts            # 跨档案检索
+│   ├── textSelection.ts     # 选区→段落锚点、引文定位、上下文提取（ARG）
 │   └── id.ts
 ├── components/
 │   ├── home/                # 游戏首页（Hero / 未知物质 / 历史旅程 / 第一章入口 / 页脚）
 │   ├── shell/               # 顶栏、帮助、错误边界
 │   ├── ui/atoms.tsx         # 共享原子组件
-│   ├── archive/             # 档案室
-│   ├── board/               # 调查墙（React Flow）
+│   ├── archive/             # 档案室（阅读、摘录、来源高亮）
+│   ├── clue/                # 线索板抽屉（摘录 / 预置证据卡片）
+│   ├── board/               # 调查墙（React Flow，含摘录节点与拖放接收）
 │   ├── indices/             # 时间线 / 人物 / 实验 / 理论索引
 │   ├── log/                 # 思想日志
 │   ├── onboarding/          # 开场引导
@@ -76,6 +78,39 @@ App（view = 'home' | 'game'）
 
 新增首页区域时：在 `HOME_SECTIONS` 注册 id → 在 `HomePage` 里插入组件 → 组件用 `.home-section` / `.home-container`
 与 `--home-*` token，nav 会自动通过 scrollspy 高亮。首页区块样式放各自的 `src/components/home/*.css`，不要改 `home.css` 的共享 token 语义。
+
+## ARG 式调查（`components/clue/` + 摘录）
+
+对应设计文档 [`ARG_DESIGN.md`](./ARG_DESIGN.md) 的 P0。两套证据体系必须区分：
+
+| | 预置证据 `Evidence` | 玩家摘录 `Excerpt` |
+|---|---|---|
+| 来源 | `src/data/content/evidence.json`（作者整理，73 条） | 玩家从译文/原文中亲手选中 |
+| 存储 | 只读内容；`extractedEvidenceIds` 记录是否提取 | `store.excerpts`（持久化） |
+| 参与完成条件 | 是（六项结构条件按 `kind` 判定） | 否（摘录是玩家自己的材料） |
+| 可上墙 | `pinEvidence` | `pinExcerpt`（`BoardItem.kind = 'excerpt'`） |
+
+数据流：
+
+```text
+ArchiveReader（段落 data-block-index + Range 选区）
+   └─ lib/textSelection.ts：selection → { quote, anchor:{block,start,end}, context }
+        └─ store.addExcerpt(...) ──► excerpts ──► ClueBoard 卡片
+                                            └──► pinExcerpt ──► 调查墙 ExcerptNode
+
+ClueBoard「回到原文」/ EvidenceRail「回到原文」
+   └─ store.requestTrace(archiveId, quote, block?)
+        └─ App 切到档案室 + ArchiveRoom 订阅 traceTarget（nonce 触发）
+             └─ ArchiveReader 定位段落 → <mark data-testid="archive-highlight">
+```
+
+- 选区计算全部放在 `src/lib/textSelection.ts`（纯函数，可单测）：跨段截断到起始块、两端空白裁剪、少于 2 字无效。
+- 右键拖动只在译文/原文文字容器上接管 `contextmenu`；普通左键选择、触屏长按、`Ctrl/Cmd+Shift+E` 走同一 `commitSelection` 路径。
+- 摘录卡片在调查墙上与证据卡同等参与八种关系；`removeItem` 只撤下卡片并把 `excerpt.pinned=false`，`deleteExcerpt` 才真正删除摘录（并清理墙上的卡片与关系线）。
+- 线索板与调查墙通过 HTML5 DnD 互操作：`application/x-clue` = `{type:'excerpt'|'evidence', id}`；调查墙另有「钉到调查墙」按钮作为键盘/触屏替代。
+- `traceTarget` 不进存档（每次定位是临时 UI 状态）；`excerpts` 进存档。
+
+新增 ARG 相关 UI 时复用这些 testid 约定：`translation-block-{i}`、`excerpt-selected`、`excerpt-toast`、`archive-highlight`、`clue-board`、`excerpt-card-{id}`、`pin-excerpt-{id}`、`trace-excerpt-{id}`、`excerpt-node-{id}`。
 
 
 ## 数据流
@@ -146,20 +181,23 @@ Chapter    { id, title, subtitle, premise, intro, questionClusters[], closingNot
 ## 测试
 
 ```bash
-npm test                 # Vitest：内容/首页数据校验、store、完成条件、各面板与首页组件（103 用例）
+npm test                 # Vitest：内容/首页数据校验、store（含摘录/追溯）、完成条件、各面板与首页组件（145 用例）
 npm run typecheck        # tsc 类型检查
 npm run build            # 生产构建
-npm run e2e              # Playwright：首页 + 完整调查旅程 + 刷新存档 + 完成状态（需先安装 chromium）
-npm run shots            # 生成 shots/*.png 视觉快照（16 张，含移动端）
+npm run e2e              # Playwright：首页 + 调查旅程 + ARG 摘录链路 + 刷新存档 + 完成状态（20 个用例，需先安装 chromium）
+npm run shots            # 生成 shots/*.png 视觉快照（19 张，含移动端与 ARG 交互）
 ```
 
-首页相关测试分布在两处：`src/test/home.test.ts`（数据/素材/版权清单完整性）与
-`src/components/home/*.test.tsx`（Header/Hero/Footer、样本区、时间线、第一章入口的交互与可访问性）。
+测试分布：`src/test/home.test.ts`（首页数据/素材/版权清单）、`src/test/store.test.ts`（含摘录与追溯状态机）、
+`src/components/home/*.test.tsx`、`src/components/archive/ArchiveExcerpt.test.tsx`（选区→摘录→追溯）、
+`src/components/clue/ClueBoard.test.tsx`、`src/components/board/board.test.tsx`（摘录节点与拖放）。
 
-## 已知限制 / 下一步（对应设计文档 P3–P4）
+## 已知限制 / 下一步（对应设计文档）
 
-- 目前只有第一章内容；多章知识网络（§9）尚未实现。
-- 调查墙支持自由布局与八种关系，但没有自动布局、无「证据袋」全局面板（证据通过档案提取后直接上墙）。
-- 玩家不能删除已建立的假设节点，只能放弃（保留历史，符合 §14.5 允许错误假设）。
+- 目前只有第一章内容；多章知识网络（主设计 §9）尚未实现。
+- ARG 尚缺：把文字**拖**到侧栏的拖影手势（已提供右键拖动 +「摘录所选」+ 键盘 + 触屏长按四条等价路径）、
+  文献交叉引用、隐藏注释与缺失片段、实验重构、数据比较计算、个人术语表（ARG §7）、按理解显现新信息（ARG §9）。
+- 调查墙支持自由布局与八种关系，但没有自动布局、无「证据袋」全局面板。
+- 玩家不能删除已建立的假设节点，只能放弃（保留历史，符合「允许错误假设」原则）。
 - 存档为本地单槽位，没有导出/导入与云同步。
 - 首页图片来源为第三方公有领域/CC BY 素材，替换素材时必须同步更新 `image-manifest.json` 与页脚致谢。

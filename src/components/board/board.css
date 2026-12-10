@@ -1334,3 +1334,175 @@
     width: 300px;
   }
 }
+
+/* ---------- 摘录卡片（玩家亲手摘录的纸片） ---------- */
+
+.board-node--excerpt {
+  width: 276px;
+  background-color: #f7edd6;
+  border-left: 3px solid #b08d3f;
+  transform: rotate(-0.45deg);
+}
+
+.board-node__kicker--excerpt {
+  color: #8a5a2b;
+  letter-spacing: 0.22em;
+}
+
+.board-node--excerpt .board-node__top {
+  gap: 5px;
+}
+
+/* 摘录状态：玩家自己的整理标签，不是任务进度（设计文档 §11）。 */
+.excerpt-status {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-items: center;
+  padding: 1px 7px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.excerpt-status--verified {
+  color: #3f5d33;
+  background: rgba(157, 179, 136, 0.2);
+  border-color: #9db388;
+}
+
+.excerpt-status--contradicted {
+  color: #8c4a22;
+  background: rgba(196, 138, 74, 0.18);
+  border-color: #c48a4a;
+}
+
+.excerpt-status--used {
+  color: #4f5d7a;
+  background: rgba(125, 143, 176, 0.18);
+  border-color: #7d8fb0;
+}
+
+.excerpt-status--refuted {
+  color: var(--refute);
+  background: rgba(140, 47, 36, 0.12);
+  border-color: rgba(140, 47, 36, 0.45);
+}
+
+.board-node__excerpt-quote {
+  display: -webkit-box;
+  margin: 3px 0 6px;
+  padding: 4px 8px;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  cursor: zoom-in;
+  background: rgba(255, 255, 255, 0.44);
+  border-left: 2px solid rgba(176, 141, 63, 0.75);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.board-node__excerpt-quote.is-expanded {
+  display: block;
+  overflow: visible;
+  cursor: zoom-out;
+  -webkit-line-clamp: unset;
+}
+
+.board-node__anchor {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--ink-4);
+  white-space: nowrap;
+}
+
+.board-node__excerpt-note {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.board-node__excerpt-note.is-empty {
+  font-style: italic;
+  color: var(--ink-4);
+}
+
+.board-node__excerpt-action {
+  padding: 1px 7px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(138, 90, 43, 0.4);
+  border-radius: 999px;
+}
+
+.board-node__excerpt-action:hover {
+  color: var(--ink);
+  background: rgba(201, 164, 106, 0.3);
+}
+
+.board-node--excerpt .board-node__foot {
+  flex-wrap: wrap;
+}
+
+/* ---------- 拖放接收提示 ---------- */
+
+.board-root.board--drop-target .board-canvas {
+  outline: 2px dashed var(--accent);
+  outline-offset: -7px;
+}
+
+.board-root.board--drop-target .board-canvas::after {
+  content: '松开即可把卡片放到调查墙上';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 20;
+  padding: 5px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(247, 240, 222, 0.94);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(-50%);
+}
+
+/* ---------- 摘录检视面板 ---------- */
+
+.inspector__quote--excerpt {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.inspector__excerpt-context {
+  margin: 0;
+  font-family: var(--font-serif);
+}
+
+.inspector__excerpt-note {
+  min-height: 64px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+}

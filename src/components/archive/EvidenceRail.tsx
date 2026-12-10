@@ -7,6 +7,7 @@
 import { useEffect, useRef } from 'react';
 import type { ArchiveDoc, BoardItem, Evidence } from '../../types';
 import { evidenceById } from '../../data';
+import { useGameStore } from '../../store/gameStore';
 import { EmptyState, KindBadge } from '../ui/atoms';
 import ArchiveDetailCard from './ArchiveDetailCard';
 import type { ArchiveDetail } from './shared';
@@ -38,6 +39,8 @@ interface EvidenceCardProps {
   onExtract: (evidenceId: string) => void;
   onPin: (evidenceId: string) => void;
   onJumpToEvidence: (archiveId: string, evidenceId: string) => void;
+  /** 回到这条引文在原文中的位置（来源追溯） */
+  onTrace: (archiveId: string, quote: string) => void;
 }
 
 function EvidenceCard({
@@ -48,6 +51,7 @@ function EvidenceCard({
   onExtract,
   onPin,
   onJumpToEvidence,
+  onTrace,
 }: EvidenceCardProps) {
   const crossLinks = (evidence.crossLinks ?? [])
     .map((id) => evidenceById(id))
@@ -109,6 +113,17 @@ function EvidenceCard({
       </div>
       <p className="evidence-card__statement">{evidence.statement}</p>
       <blockquote className="evidence-card__quote">「{evidence.quote}」</blockquote>
+      <div className="evidence-card__trace-row">
+        <button
+          type="button"
+          className="evidence-card__trace"
+          data-testid={`trace-${evidence.id}`}
+          onClick={() => onTrace(evidence.archiveId, evidence.quote)}
+          title="回到这段引文在原文中的位置"
+        >
+          回到原文
+        </button>
+      </div>
       {crossLinks.length > 0 && (
         <div className="evidence-card__cross">
           <span className="muted small">相关：</span>
@@ -151,6 +166,8 @@ export function EvidenceRail({
 }: EvidenceRailProps) {
   const asideRef = useRef<HTMLElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  /** 来源追溯：把引文请求交给阅读区定位（同一 store，不经过本地状态） */
+  const requestTrace = useGameStore((state) => state.requestTrace);
 
   // 窄屏抽屉收起时，面板视觉上移出屏幕但仍在 DOM 里：
   // 用 inert 把它的按钮/输入彻底移出 Tab 顺序与无障碍树，展开时再恢复。
@@ -224,6 +241,7 @@ export function EvidenceRail({
               onExtract={onExtract}
               onPin={onPin}
               onJumpToEvidence={onJumpToEvidence}
+              onTrace={requestTrace}
             />
           ))
         )}

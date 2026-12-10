@@ -4,7 +4,8 @@
  * 证据的检视要能回答：这条材料到底说了什么、来自哪里、谁报告/主张的、
  * 关联到什么理论/实验、还有哪些相关证据（设计文档 §6.2、§7）。
  */
-import type { BoardItem, Evidence } from '../../types';
+import { useEffect, useState } from 'react';
+import type { BoardItem, Evidence, Excerpt, ExcerptStatus } from '../../types';
 import {
   archiveById,
   authorNameOf,
@@ -16,6 +17,9 @@ import {
 import {
   AUTHENTICITY_LABELS,
   ARCHIVE_KIND_LABELS,
+  EXCERPT_STATUS_HINTS,
+  EXCERPT_STATUS_LABELS,
+  EXCERPT_STATUS_ORDER,
   HYPOTHESIS_STATUS_LABELS,
   NOTE_KIND_LABELS,
 } from '../../lib/labels';
@@ -24,7 +28,9 @@ import { useGameStore } from '../../store/gameStore';
 import { EmptyState, KindBadge, Modal, PersonChip, RelationBadge } from '../ui/atoms';
 import {
   BOARD_ITEM_KIND_LABELS,
+  cx,
   describeItemRelations,
+  excerptAnchorLabel,
   formatTimestamp,
   itemDisplayName,
   truncate,
@@ -201,6 +207,118 @@ function EvidenceDetail({
   );
 }
 
+/** 摘录的检视：全文、来源、段落位置、状态与玩家备注（可直接编辑）。 */
+function ExcerptDetail({ excerpt }: { excerpt: Excerpt }) {
+  const updateExcerpt = useGameStore((s) => s.updateExcerpt);
+  const requestTrace = useGameStore((s) => s.requestTrace);
+  const [draftNote, setDraftNote] = useState(excerpt.note);
+
+  useEffect(() => {
+    setDraftNote(excerpt.note);
+  }, [excerpt.id, excerpt.note]);
+
+  const archive = archiveById(excerpt.archiveId);
+  const commitNote = () => {
+    const next = draftNote.trim();
+    if (next !== excerpt.note) updateExcerpt(excerpt.id, { note: next });
+  };
+
+  return (
+    <div className="inspector__detail" data-testid="excerpt-inspector">
+      <div className="inspector__row">
+        <span className="board-node__kicker board-node__kicker--excerpt">摘录</span>
+        <span
+          className={cx('excerpt-status', `excerpt-status--${excerpt.status}`)}
+          title={EXCERPT_STATUS_HINTS[excerpt.status]}
+        >
+          {EXCERPT_STATUS_LABELS[excerpt.status]}
+        </span>
+        <span className="chip chip--static">{excerptAnchorLabel(excerpt.anchor)}</span>
+      </div>
+
+      <blockquote className="inspector__quote inspector__quote--excerpt">
+        「{excerpt.quote}」
+      </blockquote>
+
+      <dl className="inspector__source">
+        <div>
+          <dt>来源档案</dt>
+          <dd>{archive?.title ?? '未知档案'}</dd>
+        </div>
+        <div>
+          <dt>段落位置</dt>
+          <dd>{excerptAnchorLabel(excerpt.anchor)}</dd>
+        </div>
+        <div>
+          <dt>摘录时间</dt>
+          <dd>{formatTimestamp(excerpt.createdAt)}</dd>
+        </div>
+      </dl>
+
+      {excerpt.context && (
+        <p className="small muted inspector__excerpt-context">
+          {truncate(excerpt.context, 140)}
+        </p>
+      )}
+
+      <div className="inspector__group">
+        <label className="section-title" htmlFor={`excerpt-status-${excerpt.id}`}>
+          状态
+        </label>
+        <select
+          id={`excerpt-status-${excerpt.id}`}
+          className="select"
+          aria-label="摘录状态"
+          value={excerpt.status}
+          onChange={(event) =>
+            updateExcerpt(excerpt.id, { status: event.target.value as ExcerptStatus })
+          }
+        >
+          {EXCERPT_STATUS_ORDER.map((status) => (
+            <option key={status} value={status}>
+              {EXCERPT_STATUS_LABELS[status]}
+            </option>
+          ))}
+        </select>
+        <p className="small muted">{EXCERPT_STATUS_HINTS[excerpt.status]}</p>
+      </div>
+
+      <div className="inspector__group">
+        <label className="section-title" htmlFor={`excerpt-note-${excerpt.id}`}>
+          我的备注
+        </label>
+        <textarea
+          id={`excerpt-note-${excerpt.id}`}
+          className="textarea inspector__excerpt-note"
+          aria-label="摘录备注"
+          placeholder="这段文字让你想到什么？它和哪条证据矛盾？"
+          value={draftNote}
+          onChange={(event) => setDraftNote(event.target.value)}
+          onBlur={commitNote}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
+              event.preventDefault();
+              commitNote();
+            }
+          }}
+        />
+        <div className="inspector__row">
+          <button type="button" className="btn btn--small" onClick={commitNote}>
+            保存备注
+          </button>
+          <button
+            type="button"
+            className="btn btn--small"
+            onClick={() => requestTrace(excerpt.archiveId, excerpt.quote, excerpt.anchor.block)}
+          >
+            回到原文
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ItemDetail({
   state,
   item,
@@ -255,6 +373,12 @@ function ItemDetail({
         <p className="small muted">记于 {formatTimestamp(note.createdAt)}。在画布上点击正文即可编辑。</p>
       </div>
     );
+  }
+
+  if (item.kind === 'excerpt') {
+    const excerpt = state.excerpts[item.refId ?? item.id];
+    if (!excerpt) return <EmptyState title="找不到这条摘录" />;
+    return <ExcerptDetail excerpt={excerpt} />;
   }
 
   const archive = archiveById(item.refId ?? item.id.replace(/^archive:/, ''));

@@ -16,7 +16,7 @@ import '@xyflow/react/dist/style.css';
 import './board.css';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import type { DragEvent as ReactDragEvent, MouseEvent as ReactMouseEvent } from 'react';
 import {
   Background,
   BackgroundVariant,
@@ -35,6 +35,7 @@ import {
 } from '@xyflow/react';
 import type { BoardItem, RelationKind } from '../../types';
 import { RELATIONS, RELATION_MAP } from '../../lib/labels';
+import { evidenceById } from '../../data';
 import { useGameStore } from '../../store/gameStore';
 import { Modal } from '../ui/atoms';
 import {
@@ -43,12 +44,17 @@ import {
   buildBoardEdges,
   buildBoardNodes,
   checkConnection,
+  CLUE_DRAG_MIME,
+  clueDropPosition,
   connectionProblemMessage,
   cx,
   findTopmostNodeAtPoint,
+  hasClueDragPayload,
   itemDisplayName,
   MINIMAP_KIND_COLORS,
+  parseClueDragPayload,
   shouldShowConnectHint,
+  truncate,
   type BoardFlowNode,
   type BoardState,
   type NodeRect,
@@ -92,9 +98,12 @@ function BoardWorkspace() {
   const edges = useGameStore((s) => s.edges);
   const hypotheses = useGameStore((s) => s.hypotheses);
   const notes = useGameStore((s) => s.notes);
+  const excerpts = useGameStore((s) => s.excerpts);
   const moveItem = useGameStore((s) => s.moveItem);
   const removeItem = useGameStore((s) => s.removeItem);
   const deleteNote = useGameStore((s) => s.deleteNote);
+  const pinEvidence = useGameStore((s) => s.pinEvidence);
+  const pinExcerpt = useGameStore((s) => s.pinExcerpt);
   const addEdge = useGameStore((s) => s.addEdge);
   const updateEdgeRelation = useGameStore((s) => s.updateEdgeRelation);
   const updateEdgeNote = useGameStore((s) => s.updateEdgeNote);
@@ -102,8 +111,8 @@ function BoardWorkspace() {
   const toggleItemPinned = useGameStore((s) => s.toggleItemPinned);
 
   const state = useMemo<BoardState>(
-    () => ({ items, edges, hypotheses, notes }),
-    [items, edges, hypotheses, notes],
+    () => ({ items, edges, hypotheses, notes, excerpts }),
+    [items, edges, hypotheses, notes, excerpts],
   );
   const stats = useMemo(() => boardStats(state), [state]);
 
@@ -122,6 +131,7 @@ function BoardWorkspace() {
   const [newHypothesisOpen, setNewHypothesisOpen] = useState(false);
   const [newNoteOpen, setNewNoteOpen] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [dropActive, setDropActive] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -312,6 +322,74 @@ function BoardWorkspace() {
     setSelectedEdgeId(null);
   }, []);
 
+  /* ---------------- 从线索板拖入：摘录 / 预置证据 ---------------- */
+
+  const onBoardDragOver = useCallback((event: ReactDragEvent<HTMLDivElement>) => {
+    // dragover 阶段读不到 getData，只能靠 types 判断是不是线索板卡片。
+    if (!hasClueDragPayload(Array.from(event.dataTransfer?.types ?? []))) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    setDropActive(true);
+  }, []);
+
+  const onBoardDragLeave = useCallback((event: ReactDragEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    setDropActive(false);
+  }, []);
+
+  const onBoardDrop = useCallback(
+    (event: ReactDragEvent<HTMLDivElement>) => {
+      const isClueDrag = hasClueDragPayload(
+        Array.from(event.dataTransfer?.types ?? []),
+      );
+      const payload = parseClueDragPayload(event.dataTransfer?.getData(CLUE_DRAG_MIME));
+      // 不是线索板拖进来的内容（例如文件）保持浏览器默认行为。
+      if (!payload && !isClueDrag) return;
+
+      event.preventDefault();
+      setDropActive(false);
+
+      if (!payload) {
+        showNotice('warn', '没有读到这张卡片的信息，请从线索板重新拖一次。');
+        return;
+      }
+
+      if (state.items[payload.id]) {
+        showNotice('warn', '这张卡片已经在调查墙上了。');
+        return;
+      }
+
+      const position = clueDropPosition(
+        screenToFlowPosition({ x: event.clientX, y: event.clientY }),
+      );
+
+      if (payload.type === 'excerpt') {
+        const excerpt = excerpts[payload.id];
+        if (!excerpt) {
+          showNotice('warn', '这条摘录已经不在线索板里了，请重新摘录。');
+          return;
+        }
+        pinExcerpt(payload.id, position);
+        setSelectedNodeId(payload.id);
+        setSelectedEdgeId(null);
+        showNotice('info', `摘录已放到调查墙：「${truncate(excerpt.quote, 18)}」`);
+        return;
+      }
+
+      const evidence = evidenceById(payload.id);
+      if (!evidence) {
+        showNotice('warn', '找不到这条证据的内容，可能已被内容更新移除。');
+        return;
+      }
+      pinEvidence(payload.id, position);
+      setSelectedNodeId(payload.id);
+      setSelectedEdgeId(null);
+      showNotice('info', `证据已放到调查墙：「${truncate(evidence.label, 18)}」`);
+    },
+    [excerpts, state.items, screenToFlowPosition, pinExcerpt, pinEvidence, showNotice],
+  );
+
   /* ---------------- 连接流程：先拉线，再选关系 ---------------- */
 
   const onConnect: (connection: Connection) => void = useCallback((connection) => {
@@ -389,6 +467,10 @@ function BoardWorkspace() {
       if (item.kind === 'note') {
         deleteNote(item.refId ?? item.id);
         showNotice('info', '笔记已删除。');
+      } else if (item.kind === 'excerpt') {
+        // 只撤下墙上的卡片；摘录本身留在线索板里（pinned 由 store 置回 false）。
+        removeItem(itemId);
+        showNotice('info', '摘录已从墙上移除；它仍保留在线索板里。');
       } else if (item.kind === 'evidence') {
         removeItem(itemId);
         showNotice('info', '证据已从墙上移除；仍可在档案室里重新钉上。');
@@ -485,7 +567,11 @@ function BoardWorkspace() {
   /* ---------------- 渲染 ---------------- */
 
   return (
-    <div className="board-root" data-testid="board-root" ref={rootRef}>
+    <div
+      className={cx('board-root', dropActive && 'board--drop-target')}
+      data-testid="board-root"
+      ref={rootRef}
+    >
       <BoardToolbar
         stats={stats}
         hasSelection={Boolean(selectedNodeId || selectedEdgeId)}
@@ -498,7 +584,14 @@ function BoardWorkspace() {
       />
 
       <div className="board-main">
-        <div className="board-canvas" ref={canvasRef}>
+        <div
+          className="board-canvas"
+          ref={canvasRef}
+          onDragOver={onBoardDragOver}
+          onDragLeave={onBoardDragLeave}
+          onDrop={onBoardDrop}
+          data-testid="board-canvas"
+        >
           <ReactFlow<BoardFlowNode, RelationFlowEdge>
             nodes={nodes}
             edges={flowEdges}
@@ -802,6 +895,9 @@ function BoardEmptyState({
           </li>
           <li>
             <strong>钉到墙上</strong>：在档案里点「钉到墙上」，证据卡片就会出现在这里。
+          </li>
+          <li>
+            <strong>拖入摘录</strong>：从线索板把亲手摘录的片段拖到这面墙上，卡片会保留来源与段落位置。
           </li>
           <li>
             <strong>建立关系</strong>：从卡片边缘的圆点拉线到另一张卡片，再选择八种关系之一。
